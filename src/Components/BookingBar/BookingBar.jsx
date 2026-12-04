@@ -132,8 +132,8 @@ export default function BookingBar({ t, language, selectedSuiteId, onSelectSuite
           </select>
         </div>
 
-        <button className="btn" type="submit">
-          {t.check} <span>↗</span>
+        <button className="btn btn-amber" type="submit">
+          {t.check} <span>→</span>
         </button>
 
         <p className="booking-hint">{t.bookingHint}</p>
@@ -161,10 +161,10 @@ export default function BookingBar({ t, language, selectedSuiteId, onSelectSuite
             {!held && (
               <button
                 type="button"
-                className="btn sm"
+                className="btn btn-amber btn-sm"
                 onClick={() => setHeld(true)}
               >
-                {t.reserveNow} ↗
+                {t.reserveNow} →
               </button>
             )}
           </div>

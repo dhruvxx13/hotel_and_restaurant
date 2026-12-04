@@ -5,20 +5,25 @@
 }
 
 .why-card {
-  background: #fff;
+  background: var(--surface);
+  border-radius: 12px;
   padding: 28px 24px;
-  border: 1px solid #e7e9e0;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-top: 3px solid var(--accent);
+  box-shadow: var(--shadow-md);
 }
 
 .why-card h3 {
-  font: 500 25px 'Cormorant Garamond', Georgia, serif;
-  margin: 12px 0 10px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--secondary);
+  margin: 10px 0 10px;
 }
 
 .why-card p {
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-muted);
   margin: 0;
 }
 

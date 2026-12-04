@@ -16,21 +16,20 @@ export default function Facilities({ t, standalone = true }) {
         />
       )}
 
-      <section id="facilities" className="section">
+      <section id="facilities" className="section bg-heritage-pattern">
         <div className="wrap">
-          <div className="section-heading">
-            <div>
-              <div className="eyebrow">{f.tag}</div>
-              <h2>{f.title}</h2>
-            </div>
-            <p className="body-copy">{f.subtitle}</p>
+          <div className="section-header-center">
+            <span className="eyebrow">{f.tag}</span>
+            <h2>{f.title}</h2>
+            <div className="title-bar" />
+            <p>{f.subtitle}</p>
           </div>
 
           <div className="facility-grid">
             {f.items.map((item) => (
               <article className="facility-card" key={item.num}>
                 <div className="facility-top">
-                  <span className="card-num">{item.num}</span>
+                  <span className="facility-num">{item.num}</span>
                   <span className="facility-hours">{item.hours}</span>
                 </div>
                 <h3>{item.title}</h3>

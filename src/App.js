@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { siteData } from './Pages/Data/siteData';
 import Header from './Components/Header/Header';
@@ -16,7 +16,7 @@ import Faqs from './Pages/Faq/Faqs';
 import Contact from './Pages/Contact/Contact';
 
 function AppShell() {
-  const [language, setLanguage] = useState('en');
+  const language = 'en';
   const t = siteData[language];
   const location = useLocation();
 
@@ -38,7 +38,7 @@ function AppShell() {
 
   return (
     <>
-      <Header language={language} setLanguage={setLanguage} t={t} />
+      <Header language={language} t={t} />
       <main id="main">
         <Routes>
           <Route path="/" element={<Home t={t} language={language} />} />
