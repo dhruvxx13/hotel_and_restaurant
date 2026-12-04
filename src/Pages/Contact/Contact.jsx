@@ -1,10 +1,11 @@
+
 import React, { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import "./Contact.css";
 
-const WHATSAPP_NUMBER = "919876543210"; // Apna 10-digit WhatsApp number 91 ke saath dalein
+const WHATSAPP_NUMBER = "919876543210";
 
-export default function ContactPage() {
+export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -13,10 +14,15 @@ export default function ContactPage() {
     message: "",
   });
 
+  // Handle Input Changes
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
   };
 
+  // Handle Form Submit
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -34,6 +40,7 @@ export default function ContactPage() {
 
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
+    // Reset Form
     setFormData({
       name: "",
       phone: "",
@@ -45,15 +52,25 @@ export default function ContactPage() {
 
   return (
     <div className="elite-contact-page">
+
+      {/* Contact Banner */}
       <div className="elite-contact-banner">
-        <p className="elite-contact-breadcrumb">Home / Contact Us</p>
+        <p className="elite-contact-breadcrumb">
+          Home / Contact Us
+        </p>
+
         <h1>Contact Us &amp; Reservations</h1>
       </div>
 
-      <form onSubmit={handleSubmit} className="elite-inquiry-box">
+      {/* Inquiry Form */}
+      <form
+        onSubmit={handleSubmit}
+        className="elite-inquiry-box"
+      >
         <h2>Send Your Booking Inquiry</h2>
 
         <div className="elite-inquiry-row">
+
           <input
             type="text"
             name="name"
@@ -63,6 +80,7 @@ export default function ContactPage() {
             onChange={handleChange}
             className="elite-inquiry-input"
           />
+
           <input
             type="tel"
             name="phone"
@@ -72,9 +90,11 @@ export default function ContactPage() {
             onChange={handleChange}
             className="elite-inquiry-input"
           />
+
         </div>
 
         <div className="elite-inquiry-row">
+
           <input
             type="email"
             name="email"
@@ -83,19 +103,31 @@ export default function ContactPage() {
             onChange={handleChange}
             className="elite-inquiry-input"
           />
+
           <select
             name="subject"
             value={formData.subject}
             onChange={handleChange}
             className="elite-inquiry-input"
           >
-            <option value="Room Booking">Room Booking</option>
+            <option value="Room Booking">
+              Room Booking
+            </option>
+
             <option value="Restaurant Table Reservation">
               Restaurant Table Reservation
             </option>
-            <option value="Event / Party Inquiry">Event / Party Inquiry</option>
-            <option value="General Inquiry">General Inquiry</option>
+
+            <option value="Event / Party Inquiry">
+              Event / Party Inquiry
+            </option>
+
+            <option value="General Inquiry">
+              General Inquiry
+            </option>
+
           </select>
+
         </div>
 
         <textarea
@@ -108,17 +140,17 @@ export default function ContactPage() {
           className="elite-inquiry-input elite-inquiry-textarea"
         />
 
-        <button type="submit" className="elite-colorful-btn">
+        {/* Submit Button */}
+        <button
+          type="submit"
+          className="elite-colorful-btn"
+        >
           <span>Submit</span>
           <ArrowRight size={18} />
         </button>
+
       </form>
+
     </div>
   );
-<<<<<<< HEAD
 }
-
-export default Contact;
-=======
-}
->>>>>>> 5a71a93e8bf532f5f518aa5a94fd6d11d9b17ae2
