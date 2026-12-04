@@ -1,199 +1,118 @@
-
 import React, { useState } from "react";
-import {
-  FaMapMarkerAlt,
-  FaPhoneAlt,
-  FaEnvelope,
-  FaClock
-} from "react-icons/fa";
-
+import { ArrowRight } from "lucide-react";
 import "./Contact.css";
 
-function Contact() {
+const WHATSAPP_NUMBER = "919876543210"; // Apna 10-digit WhatsApp number 91 ke saath dalein
+
+export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
-    email: "",
     phone: "",
-    subject: "",
-    message: ""
+    email: "",
+    subject: "Room Booking",
+    message: "",
   });
 
-  const [submitted, setSubmitted] = useState(false);
-
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmitted(true);
+
+    const whatsappMessage = `*New Booking / Inquiry — Elite Escape*
+
+*Name:* ${formData.name}
+*Phone:* ${formData.phone}
+*Email:* ${formData.email || "Not provided"}
+*Inquiry Type:* ${formData.subject}
+*Message:* ${formData.message}`;
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      whatsappMessage
+    )}`;
+
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
     setFormData({
       name: "",
-      email: "",
       phone: "",
-      subject: "",
-      message: ""
+      email: "",
+      subject: "Room Booking",
+      message: "",
     });
   };
 
   return (
-    <div className="contact-page">
+    <div className="elite-contact-page">
+      <div className="elite-contact-banner">
+        <p className="elite-contact-breadcrumb">Home / Contact Us</p>
+        <h1>Contact Us &amp; Reservations</h1>
+      </div>
 
-      <section className="contact-hero">
-        <span className="contact-label">GET IN TOUCH</span>
-        <h1>Contact Us</h1>
-        <p>
-          We'd love to hear from you. Get in touch with us
-          for reservations, questions, or special requests.
-        </p>
-      </section>
+      <form onSubmit={handleSubmit} className="elite-inquiry-box">
+        <h2>Send Your Booking Inquiry</h2>
 
-      <section className="contact-section">
-        <div className="contact-grid">
-
-          {/* Contact Information */}
-          <div className="contact-info-card">
-            <h2>Contact Information</h2>
-
-            <p>
-              Have a question or need assistance?
-              Our team is always happy to help.
-            </p>
-
-            <div className="contact-info-item">
-              <FaMapMarkerAlt />
-              <div>
-                <h3>Our Location</h3>
-                <p>Ahmedabad, Gujarat, India</p>
-              </div>
-            </div>
-
-            <div className="contact-info-item">
-              <FaPhoneAlt />
-              <div>
-                <h3>Phone Number</h3>
-                <p>+91 98765 43210</p>
-              </div>
-            </div>
-
-            <div className="contact-info-item">
-              <FaEnvelope />
-              <div>
-                <h3>Email Address</h3>
-                <p>info@example.com</p>
-              </div>
-            </div>
-
-            <div className="contact-info-item">
-              <FaClock />
-              <div>
-                <h3>Opening Hours</h3>
-                <p>Monday - Sunday</p>
-                <p>10:00 AM - 10:00 PM</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Contact Form */}
-          <div className="contact-form-card">
-            <h2>Send Us a Message</h2>
-            <p className="form-subtitle">
-              Fill out the form below and we'll get back to you.
-            </p>
-
-            {submitted ? (
-              <div className="contact-success">
-                <h3>Thank You!</h3>
-                <p>Your message has been submitted successfully.</p>
-                <button
-                  onClick={() => setSubmitted(false)}
-                  className="contact-submit-btn"
-                >
-                  Send Another Message
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit}>
-
-                <div className="contact-input-row">
-                  <div className="contact-field">
-                    <label>Your Name</label>
-                    <input
-                      type="text"
-                      name="name"
-                      placeholder="Enter your name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-
-                  <div className="contact-field">
-                    <label>Email Address</label>
-                    <input
-                      type="email"
-                      name="email"
-                      placeholder="Enter your email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="contact-input-row">
-                  <div className="contact-field">
-                    <label>Phone Number</label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      placeholder="Enter your phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                    />
-                  </div>
-
-                  <div className="contact-field">
-                    <label>Subject</label>
-                    <input
-                      type="text"
-                      name="subject"
-                      placeholder="Enter subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="contact-field">
-                  <label>Your Message</label>
-                  <textarea
-                    name="message"
-                    placeholder="Write your message..."
-                    rows="5"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-
-                <button type="submit" className="contact-submit-btn">
-                  Send Message
-                </button>
-
-              </form>
-            )}
-          </div>
-
+        <div className="elite-inquiry-row">
+          <input
+            type="text"
+            name="name"
+            required
+            placeholder="Your Full Name"
+            value={formData.name}
+            onChange={handleChange}
+            className="elite-inquiry-input"
+          />
+          <input
+            type="tel"
+            name="phone"
+            required
+            placeholder="Phone Number"
+            value={formData.phone}
+            onChange={handleChange}
+            className="elite-inquiry-input"
+          />
         </div>
-      </section>
+
+        <div className="elite-inquiry-row">
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address (Optional)"
+            value={formData.email}
+            onChange={handleChange}
+            className="elite-inquiry-input"
+          />
+          <select
+            name="subject"
+            value={formData.subject}
+            onChange={handleChange}
+            className="elite-inquiry-input"
+          >
+            <option value="Room Booking">Room Booking</option>
+            <option value="Restaurant Table Reservation">
+              Restaurant Table Reservation
+            </option>
+            <option value="Event / Party Inquiry">Event / Party Inquiry</option>
+            <option value="General Inquiry">General Inquiry</option>
+          </select>
+        </div>
+
+        <textarea
+          rows="4"
+          name="message"
+          required
+          placeholder="Write check-in/out dates, number of guests, or your message..."
+          value={formData.message}
+          onChange={handleChange}
+          className="elite-inquiry-input elite-inquiry-textarea"
+        />
+
+        <button type="submit" className="elite-colorful-btn">
+          <span>Submit</span>
+          <ArrowRight size={18} />
+        </button>
+      </form>
     </div>
   );
 }
-
-export default Contact;
