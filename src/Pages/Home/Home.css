@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
 
 :root {
@@ -855,5 +854,242 @@
   .elite-btn-outline {
     padding: 13px 17px;
     font-size: 10px;
+  }
+}
+/* Reviews Grid */
+.elite-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.elite-review-card {
+  background: #fcf8f2;
+  border: 1px solid rgba(154, 91, 19, 0.2);
+  padding: 28px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.elite-stars {
+  color: #9a5b13;
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.elite-review-tag {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9a5b13;
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.elite-review-quote {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #24170e;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.elite-review-author {
+  font-size: 0.9rem;
+  color: #24170e;
+  border-top: 1px solid rgba(36, 23, 14, 0.1);
+  padding-top: 12px;
+}
+
+/* Review Form */
+.elite-review-form {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #f5ebd9;
+  padding: 32px;
+  border-radius: 12px;
+  border: 1px solid rgba(154, 91, 19, 0.25);
+}
+
+.elite-review-form h3 {
+  color: #24170e;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+}
+
+.elite-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.elite-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(36, 23, 14, 0.2);
+  border-radius: 8px;
+  background: #fcf8f2;
+  color: #24170e;
+  font-family: inherit;
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+}
+
+.elite-form-row .elite-input {
+  margin-bottom: 0;
+}
+
+.elite-input:focus {
+  outline: none;
+  border-color: #9a5b13;
+}
+
+@media (max-width: 600px) {
+  .elite-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+.elite-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.elite-hero-motion-canvas,
+.elite-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.elite-hero-motion-canvas {
+  z-index: 0;
+}
+
+.elite-hero-video {
+  z-index: 1;
+}
+
+.elite-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 7, 5, 0.88) 0%,
+    rgba(10, 7, 5, 0.58) 52%,
+    rgba(10, 7, 5, 0.25) 100%
+  );
+  pointer-events: none;
+}
+
+.elite-hero-content {
+  position: relative;
+  z-index: 3;
+}
+/* =====================================
+   HERO SECTION WITH ZOOM-OUT TO ZOOM-IN VIDEO
+   ===================================== */
+.elite-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.elite-hero-motion-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.elite-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  transform-origin: center center;
+  will-change: transform;
+  animation: heroZoomOutIn 12s ease-in-out infinite;
+}
+
+@keyframes heroZoomOutIn {
+  0% {
+    transform: scale(1.25); /* Start: Zoom-in position */
+  }
+  50% {
+    transform: scale(1);    /* Halfway: Zoom-out (normal) */
+  }
+  100% {
+    transform: scale(1.25); /* End: Wapas Zoom-in */
+  }
+}
+
+.elite-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 15, 12, 0.55),
+    rgba(20, 15, 12, 0.72)
+  );
+}
+
+.elite-hero-content {
+  position: relative;
+  z-index: 3;
+}
+
+/* Accessibility: Reduced motion preference ke liye */
+@media (prefers-reduced-motion: reduce) {
+  .elite-hero-video {
+    animation: none;
+    transform: scale(1);
+  }
+}
+.elite-hero-video {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  z-index: 1 !important;
+  transform-origin: center center;
+  will-change: transform;
+  animation: heroZoomInOut 12s ease-in-out infinite;
+}
+
+@keyframes heroZoomInOut {
+  0% {
+    transform: scale(1);    /* Start: Normal size */
+  }
+  50% {
+    transform: scale(1.25); /* Halfway: Zoom-in */
+  }
+  100% {
+    transform: scale(1);    /* End: Wapas Zoom-out */
   }
 }
