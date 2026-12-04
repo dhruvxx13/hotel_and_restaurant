@@ -1,259 +1,99 @@
-
-/* =====================================
-   ELITE ESCAPE PREMIUM HEADER
-===================================== */
-
-.elite-header {
-  width: 100%;
-  background: #fcf9f2;
-  border-bottom: 1px solid #e8d6b8;
-  position: sticky;
-  top: 0;
-  z-index: 9999;
+.topbar {
+  height: 38px;
+  background: #18372b;
+  color: #e7e9df;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.elite-header-container {
-  width: 96%;
-  max-width: 1800px;
-  min-height: 95px;
-  margin: auto;
+.topbar .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
 
+.topbar span:last-child {
+  letter-spacing: 0.08em;
+}
+
+.header {
+  height: 88px;
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid rgba(25, 58, 46, 0.07);
+}
+
+.header .wrap {
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 22px;
+  gap: 24px;
 }
 
-/* LOGO */
-
-.elite-header-logo {
+.brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  text-decoration: none;
+  gap: 12px;
+  min-width: 205px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #b99d6d;
+  display: grid;
+  place-items: center;
+  color: #a68b5a;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 24px;
+  transform: rotate(45deg);
   flex-shrink: 0;
 }
 
-.elite-header-logo img {
-  width: 55px;
-  height: 55px;
-  object-fit: contain;
+.brand-mark span {
+  transform: rotate(-45deg);
 }
 
-.elite-logo-text h2 {
-  font-family: Georgia, serif;
+.brand strong {
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 23px;
-  letter-spacing: 1.5px;
-  color: #24170f;
-  margin: 0;
+  letter-spacing: 0.12em;
+  line-height: 0.85;
 }
 
-.elite-logo-text h2 span {
-  color: #c58a13;
+.brand small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  margin-top: 7px;
+  color: #8a7960;
 }
 
-.elite-logo-text p {
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #80633b;
-  margin: 5px 0 0;
-}
-
-/* NAVIGATION */
-
-.elite-navbar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 19px;
-}
-
-.elite-nav-link {
-  color: #38291d;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: 0.3s ease;
-  position: relative;
-}
-
-.elite-nav-link::after {
-  content: "";
-  position: absolute;
-  bottom: -7px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: #c58a13;
-  transition: 0.3s ease;
-}
-
-.elite-nav-link:hover {
-  color: #c58a13;
-}
-
-.elite-nav-link:hover::after {
-  width: 100%;
-}
-
-/* BOOK NOW BUTTON */
-
-.elite-header-book {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-
-  background: #24170f;
-  color: #fff8ed;
-
-  padding: 15px 20px;
-  text-decoration: none;
-
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-
-  white-space: nowrap;
-  transition: 0.3s ease;
-}
-
-.elite-header-book:hover {
-  background: #c58a13;
-  color: #fff;
-}
-
-/* MOBILE MENU BUTTON */
-
-.elite-menu-toggle {
-  display: none;
-  background: transparent;
-  border: none;
-  color: #24170f;
-  cursor: pointer;
-}
-
-.elite-mobile-book {
-  display: none;
-}
-
-/* =====================================
-   LAPTOP RESPONSIVE
-===================================== */
-
-@media (max-width: 1450px) {
-  .elite-header-container {
-    gap: 14px;
+@media (max-width: 720px) {
+  .topbar {
+    height: 32px;
   }
-
-  .elite-navbar {
-    gap: 12px;
-  }
-
-  .elite-nav-link {
-    font-size: 12px;
-  }
-
-  .elite-header-book {
-    padding: 13px 15px;
-    font-size: 11px;
-  }
-
-  .elite-logo-text h2 {
-    font-size: 20px;
-  }
-}
-
-/* =====================================
-   TABLET & MOBILE
-===================================== */
-
-@media (max-width: 1100px) {
-
-  .elite-header-container {
-    min-height: 82px;
-  }
-
-  .elite-header-book {
+  .topbar span:last-child {
     display: none;
   }
-
-  .elite-menu-toggle {
-    display: block;
+  .header {
+    height: 72px;
   }
-
-  .elite-navbar {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-
-    background: #fcf9f2;
-    border-top: 1px solid #e8d6b8;
-
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-
-    padding: 15px 6% 25px;
-    gap: 0;
-
-    max-height: calc(100vh - 82px);
-    overflow-y: auto;
-
-    box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+  .brand {
+    min-width: 0;
   }
-
-  .elite-navbar.active {
-    display: flex;
-  }
-
-  .elite-nav-link {
-    padding: 15px 5px;
-    border-bottom: 1px solid #eee2d0;
-    font-size: 14px;
-  }
-
-  .elite-nav-link::after {
-    display: none;
-  }
-
-  .elite-mobile-book {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-
-    background: #24170f;
-    color: white;
-    text-decoration: none;
-
-    padding: 15px;
-    margin-top: 18px;
-
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-  }
-}
-
-/* SMALL MOBILE */
-
-@media (max-width: 480px) {
-
-  .elite-header-logo img {
-    width: 45px;
-    height: 45px;
-  }
-
-  .elite-logo-text h2 {
+  .brand strong {
     font-size: 19px;
   }
-
-  .elite-logo-text p {
-    font-size: 8px;
-    letter-spacing: 1.5px;
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
   }
-
 }

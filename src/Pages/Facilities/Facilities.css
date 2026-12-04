@@ -1,0 +1,52 @@
+.facility-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.facility-card {
+  background: #fff;
+  border: 1px solid #e7e9e0;
+  padding: 28px;
+}
+
+.facility-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.facility-hours {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4b5c52;
+  background: #f2f4ec;
+  padding: 4px 10px;
+}
+
+.facility-card h3 {
+  font: 500 26px 'Cormorant Garamond', Georgia, serif;
+  margin: 8px 0 10px;
+}
+
+.facility-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+@media (max-width: 1080px) {
+  .facility-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .facility-grid {
+    grid-template-columns: 1fr;
+  }
+}

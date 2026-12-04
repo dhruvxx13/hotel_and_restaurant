@@ -1,46 +1,102 @@
-.un-header-inner {
-  max-width: 1380px !important;
-  margin: 0 auto !important;
-  padding: 12px 24px !important;
+.nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-}
-
-.un-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-}
-
-.un-brand-logo {
-  width: 52px !important;
-  height: 52px !important;
-  border-radius: 50%;
-  object-fit: cover;
-  mix-blend-mode: multiply;
-}
-
-.un-tasting-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border: 1px solid #c99b52;
-  border-radius: 999px;
-  background-color: #fbf5eb;
-  color: #2b1d12;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.un-tasting-count {
-  background-color: #9e1b1b;
-  color: #ffffff;
+  gap: 24px;
   font-size: 11px;
   font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 999px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.nav a {
+  padding: 10px 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+
+.nav a.active,
+.nav a:hover {
+  border-color: #b69963;
+  color: #a08350;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lang {
+  border: 1px solid #d5d8cd;
+  background: transparent;
+  color: #43564d;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 8px 12px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.lang:hover {
+  background: #eff1e8;
+  border-color: #b69963;
+}
+
+.menu-btn {
+  display: none;
+  border: 0;
+  background: none;
+  font-size: 24px;
+  color: var(--green);
+}
+
+.mobile-nav {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .nav {
+    gap: 14px;
+  }
+  .header-actions .btn {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .nav {
+    display: none;
+  }
+  .menu-btn {
+    display: block;
+  }
+  .header-actions {
+    gap: 10px;
+  }
+  .mobile-nav {
+    display: flex;
+    position: absolute;
+    top: 88px;
+    left: 0;
+    right: 0;
+    background: #faf9f4;
+    flex-direction: column;
+    padding: 10px 24px 22px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+    z-index: 40;
+  }
+  .mobile-nav a {
+    padding: 13px 0;
+    border-bottom: 1px solid #e5e8e1;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 720px) {
+  .mobile-nav {
+    top: 72px;
+  }
 }

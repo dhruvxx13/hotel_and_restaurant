@@ -1,0 +1,32 @@
+.cta-banner {
+  background: linear-gradient(110deg, #163227, #244739);
+  color: #fff;
+  padding: 76px 0;
+}
+
+.cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.cta-inner h2 {
+  font: 500 clamp(32px, 3.6vw, 48px) / 1.08 'Cormorant Garamond', Georgia, serif;
+  margin: 14px 0 10px;
+  max-width: 680px;
+}
+
+.cta-inner p {
+  margin: 0;
+  font-size: 14px;
+  color: #dbe2d9;
+  max-width: 560px;
+}
+
+.cta-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
