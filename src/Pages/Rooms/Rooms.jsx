@@ -1,75 +1,105 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { roomsData } from "../Data/siteData";
-import "./Rooms.css";
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import PageHero from '../../Components/PageHero/PageHero';
+import BookingBar from '../../Components/BookingBar/BookingBar';
+import { images, rooms } from '../Data/siteData';
+import './Rooms.css';
 
-export default function RoomsPage() {
-  const [filter, setFilter] = useState('all');
+export default function Rooms({ t, language, standalone = true }) {
+  const [selectedSuiteId, setSelectedSuiteId] = useState(rooms[0].id);
+  const r = t.rooms;
 
-  const visibleRooms =
-    filter === 'all'
-      ? roomsData
-      : roomsData.filter((r) => r.category === filter);
+  const handleSelectSuite = (id) => {
+    setSelectedSuiteId(id);
+    document
+      .getElementById('rooms-booking')
+      ?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
-    <div>
-      <section className="inner-banner">
-        <div className="container">
-          <p className="breadcrumb">Home / Our Rooms</p>
-          <h1>Premium Heritage Rooms &amp; Suites</h1>
-          <p>
-            Spacious air-conditioned rooms blending handcrafted Indian aesthetics
-            with plush modern comfort.
-          </p>
-        </div>
-      </section>
+    <>
+      {standalone && (
+        <PageHero
+          tag={r.tag}
+          title={r.title}
+          subtitle={r.subtitle}
+          image={images.heroSlides[0]}
+        />
+      )}
 
-      <section className="container rooms-page-wrap">
-        <div className="filter-tabs-bar">
-          {[
-            { id: 'all', label: 'All Rooms (5)' },
-            { id: 'suites', label: 'Luxury Suites' },
-            { id: 'family', label: 'Family & Group Stay' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setFilter(tab.id)}
-              className={`filter-tab-btn ${filter === tab.id ? 'active' : ''}`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+      <section id="rooms" className="section">
+        <div className="wrap">
+          <div className="section-heading">
+            <div>
+              <div className="eyebrow">{r.tag}</div>
+              <h2>{r.title}</h2>
+            </div>
+            <p className="body-copy">{r.subtitle}</p>
+          </div>
 
-        <div className="rooms-full-grid">
-          {visibleRooms.map((room) => (
-            <article key={room.id} className="room-preview-card">
-              <div>
-                <div className="room-preview-img">
-                  <img src={room.img} alt={room.name} />
-                  <span className="room-badge">{room.badge}</span>
-                </div>
-                <div className="room-preview-body">
-                  <p className="room-meta-line">{room.size} • {room.guests}</p>
-                  <h3>{room.name}</h3>
-                  <p>{room.desc}</p>
-                  <div className="room-amenities-list">
-                    {room.amenities.map((a) => (
-                      <span key={a} className="amenity-chip">✓ {a}</span>
-                    ))}
+          <div className="cards">
+            {rooms.map((room) => {
+              const info = room[language];
+              return (
+                <article className="suite-card" key={room.id}>
+                  <img src={room.image} alt={info.name} loading="lazy" />
+                  <div className="suite-body">
+                    <div className="suite-meta">
+                      <span>{info.view}</span>
+                      <span>{room.size}</span>
+                    </div>
+                    <h3>{info.name}</h3>
+                    <p>{info.desc}</p>
+                    <div className="amenity-pills">
+                      {info.amenities.map((amenity) => (
+                        <span key={amenity}>{amenity}</span>
+                      ))}
+                    </div>
+                    <div className="suite-footer">
+                      <div className="suite-price">
+                        <strong>₹{room.price.toLocaleString('en-IN')}</strong>
+                        <small>{r.perNight}</small>
+                      </div>
+                      {standalone ? (
+                        <button
+                          type="button"
+                          className="btn sm"
+                          onClick={() => handleSelectSuite(room.id)}
+                        >
+                          {r.selectSuite} ↗
+                        </button>
+                      ) : (
+                        <Link className="btn sm" to="/rooms">
+                          {r.selectSuite} ↗
+                        </Link>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </div>
-              <div className="room-preview-footer">
-                <span className="room-price-tag">From {room.price}/night</span>
-                <Link to="/contact" className="btn-small-book" onClick={() => window.scrollTo(0, 0)}>
-                  Book Now
-                </Link>
-              </div>
-            </article>
-          ))}
+                </article>
+              );
+            })}
+          </div>
+
+          {!standalone && (
+            <div style={{ marginTop: 28 }}>
+              <Link className="text-link" to="/rooms">
+                {r.viewAll} <span>↗</span>
+              </Link>
+            </div>
+          )}
         </div>
       </section>
-    </div>
+
+      {standalone && (
+        <div id="rooms-booking" className="rooms-booking-band">
+          <BookingBar
+            t={t}
+            language={language}
+            selectedSuiteId={selectedSuiteId}
+            onSelectSuite={setSelectedSuiteId}
+          />
+        </div>
+      )}
+    </>
   );
 }

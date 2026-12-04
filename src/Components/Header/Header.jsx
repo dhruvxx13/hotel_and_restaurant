@@ -1,44 +1,40 @@
-
 import React from 'react';
 import { Link } from 'react-router-dom';
+import Navbar from '../Navbar/Navbar';
 import './Header.css';
 
-const Header = () => {
+export function BrandMark() {
   return (
-    <header className="header">
-
-      {/* LOGO */}
-      <Link to="/" className="logo-link">
-        <img
-          src="/Logo.png"
-          alt="Elite Escape Hotel & Restaurant"
-          className="header-logo"
-        />
-      </Link>
-
-      {/* NAVIGATION LINKS */}
-      <nav className="nav-links">
-
-        <Link to="/">Home</Link>
-        <Link to="/about">About</Link>
-        <Link to="/facilities">Facilities</Link>
-        <Link to="/menu">Menu</Link>
-        <Link to="/rooms">Rooms</Link>
-        <Link to="/gallery">Gallery</Link>
-        <Link to="/testimonials">Testimonials</Link>
-        <Link to="/faqs">FAQs</Link>
-        <Link to="/why-choose-us">Why Choose Us</Link>
-        <Link to="/contact">Contact</Link>
-
-      </nav>
-
-      {/* BOOK NOW BUTTON */}
-      <Link to="/booking" className="book-btn">
-        Book Now
-      </Link>
-
-    </header>
+    <>
+      <span className="brand-mark">
+        <span>e</span>
+      </span>
+      <span>
+        <strong>ELITE ESCAPE</strong>
+        <small>HOTEL &amp; RESTAURANT</small>
+      </span>
+    </>
   );
-};
+}
 
-export default Header;
+export default function Header({ language, setLanguage, t }) {
+  return (
+    <>
+      <div className="topbar">
+        <div className="wrap">
+          <span>{t.welcome}</span>
+          <span>{t.locationTag}</span>
+        </div>
+      </div>
+
+      <header className="header">
+        <div className="wrap">
+          <Link className="brand" to="/" aria-label="Elite Escape home">
+            <BrandMark />
+          </Link>
+          <Navbar language={language} setLanguage={setLanguage} t={t} />
+        </div>
+      </header>
+    </>
+  );
+}

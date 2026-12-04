@@ -1,48 +1,21 @@
-.elite-scroll-left-btn {
+.scroll-top-btn {
   position: fixed;
-  bottom: 24px;
-  left: 24px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background-color: #c94a38;
-  color: #ffffff;
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 1000;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.elite-scroll-left-btn:hover {
-  background-color: #9a5b13;
-  transform: translateY(-4px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-}
-
-.elite-whatsapp-btn {
-  position: fixed;
-  bottom: 24px;
   right: 24px;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background-color: #25d366;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  z-index: 1000;
-  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45);
-  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  bottom: 24px;
+  width: 46px;
+  height: 46px;
+  background: var(--green);
+  color: #fff;
+  border: 1px solid var(--gold);
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  box-shadow: 0 8px 22px rgba(20, 43, 34, 0.25);
+  transition: background 0.2s, transform 0.2s;
 }
 
-.elite-whatsapp-btn:hover {
-  background-color: #1ebe5d;
-  transform: translateY(-4px) scale(1.06);
-  box-shadow: 0 6px 22px rgba(37, 211, 102, 0.6);
+.scroll-top-btn:hover {
+  background: #2b5141;
+  transform: translateY(-2px);
 }

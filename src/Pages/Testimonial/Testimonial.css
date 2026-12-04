@@ -1,0 +1,60 @@
+.testimonial-card {
+  background: #fff;
+  border: 1px solid #e7e9e0;
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.testimonial-rating {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #a68b5a;
+}
+
+.testimonial-card blockquote {
+  margin: 16px 0 22px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.testimonial-author strong {
+  display: block;
+  font-size: 13px;
+  color: var(--green);
+}
+
+.testimonial-author span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.quote {
+  background: #233e32;
+  color: #f4f1e9;
+  text-align: center;
+  padding: 85px 20px;
+}
+
+.quote .eyebrow {
+  justify-content: center;
+}
+
+.quote h2 {
+  font: 400 clamp(32px, 4vw, 52px) / 1.15 'Cormorant Garamond', Georgia, serif;
+  max-width: 820px;
+  margin: 24px auto;
+}
+
+.quote p {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: #d2bd96;
+  text-transform: uppercase;
+}

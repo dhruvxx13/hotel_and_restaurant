@@ -1,0 +1,47 @@
+.page-hero {
+  height: 360px;
+  background: #455849 center/cover;
+  position: relative;
+  color: #fff;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(14, 29, 23, 0.78),
+    rgba(14, 29, 23, 0.36) 60%,
+    rgba(14, 29, 23, 0.14)
+  );
+}
+
+.page-hero .wrap {
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.page-hero h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  font-size: clamp(50px, 6vw, 76px);
+  margin: 18px 0 10px;
+}
+
+.page-hero p {
+  max-width: 520px;
+  line-height: 1.7;
+  color: #eef0ea;
+}
+
+@media (max-width: 720px) {
+  .page-hero {
+    height: 300px;
+  }
+}

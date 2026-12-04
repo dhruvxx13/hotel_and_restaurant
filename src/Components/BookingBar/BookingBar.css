@@ -1,0 +1,156 @@
+.booking-shell {
+  position: relative;
+  z-index: 5;
+  margin-top: -44px;
+}
+
+.booking {
+  background: #fff;
+  box-shadow: 0 14px 40px rgba(38, 56, 44, 0.11);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 0.9fr 0.8fr 1fr auto;
+  align-items: center;
+  min-height: 98px;
+  padding: 18px 20px 18px 28px;
+  gap: 0;
+}
+
+.booking-intro {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 23px;
+  line-height: 1.05;
+  padding-right: 14px;
+}
+
+.booking-intro small {
+  display: block;
+  font: 700 9px 'DM Sans', sans-serif;
+  letter-spacing: 0.18em;
+  color: #ad956e;
+  margin-bottom: 6px;
+}
+
+.field {
+  padding: 0 18px;
+  border-left: 1px solid #e6e8e1;
+}
+
+.field label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #414e46;
+  font-size: 12px;
+  min-height: 26px;
+}
+
+.booking .btn {
+  min-width: 168px;
+}
+
+.booking-hint {
+  grid-column: 1 / -1;
+  color: #7d6b4b;
+  font-size: 11px;
+  margin: 12px 0 0;
+}
+
+.booking-result {
+  background: #f9f8f2;
+  border: 1px solid #dfd7c4;
+  border-top: 0;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  box-shadow: 0 12px 30px rgba(38, 56, 44, 0.08);
+}
+
+.booking-result strong {
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px;
+  color: var(--green);
+}
+
+.booking-result p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #4f5e55;
+}
+
+.booking-price {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.booking-price div {
+  text-align: right;
+}
+
+.booking-price span {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.booking-price b {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
+  color: var(--green);
+}
+
+@media (max-width: 1080px) {
+  .booking {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px;
+  }
+  .booking-intro {
+    display: none;
+  }
+  .booking .btn {
+    grid-column: 1 / -1;
+  }
+  .field:nth-of-type(2),
+  .field:nth-of-type(5) {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .booking-shell {
+    margin-top: -32px;
+  }
+  .booking {
+    grid-template-columns: 1fr 1fr;
+    padding: 20px;
+    gap: 16px;
+  }
+  .field {
+    padding: 0;
+    border: 0;
+  }
+  .field:nth-of-type(4),
+  .field:nth-of-type(5) {
+    grid-column: 1 / -1;
+  }
+  .booking .btn {
+    grid-column: 1 / -1;
+  }
+}

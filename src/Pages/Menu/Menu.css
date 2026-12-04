@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
 
 /* =========================================
@@ -774,4 +775,87 @@
   .menu-card-content {
     padding: 18px;
   }
+=======
+.menu-tabs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.menu-tab {
+  border: 1px solid #cfd4c8;
+  background: transparent;
+  padding: 11px 22px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.menu-tab.active,
+.menu-tab:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.menu-item {
+  background: #fff;
+  padding: 24px 28px;
+  border: 1px solid #e7e9e0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.menu-item h3 {
+  font: 500 24px 'Cormorant Garamond', Georgia, serif;
+  margin: 0;
+}
+
+.menu-price {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.menu-tag {
+  align-self: flex-start;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #9b8054;
+}
+
+.menu-item p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+>>>>>>> 9d1ad56f748d7acfc912771f3724b691b951486d
 }

@@ -1,0 +1,35 @@
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.why-card {
+  background: #fff;
+  padding: 28px 24px;
+  border: 1px solid #e7e9e0;
+}
+
+.why-card h3 {
+  font: 500 25px 'Cormorant Garamond', Georgia, serif;
+  margin: 12px 0 10px;
+}
+
+.why-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0;
+}
+
+@media (max-width: 1080px) {
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+}

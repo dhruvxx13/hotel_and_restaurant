@@ -1,95 +1,105 @@
-import React, { useState } from "react";
-import { galleryPhotos } from "../Data/siteData";
-import "../innerPages.css";
+import React, { useState } from 'react';
+import PageHero from '../../Components/PageHero/PageHero';
+import { galleryItems, images } from '../Data/siteData';
+import './Gallary.css';
 
-export default function GalleryPage() {
-  const [cat, setCat] = useState("all");
-  const [selectedImg, setSelectedImg] = useState(null);
+export default function Gallary({ t, language, standalone = true }) {
+  const [filter, setFilter] = useState('all');
+  const [lightboxItem, setLightboxItem] = useState(null);
+  const g = t.gallery;
 
-  const photos =
-    cat === "all"
-      ? galleryPhotos
-      : galleryPhotos.filter((p) => p.category.toLowerCase() === cat);
+  const visibleItems =
+    filter === 'all'
+      ? galleryItems
+      : galleryItems.filter((item) => item.category === filter);
 
   return (
-    <div className="gallery-page-wrapper">
-      {/* Minimalist Top Header */}
-      <section className="inner-banner-clean">
-        <div className="container">
-          <p className="breadcrumb">Home / Gallery</p>
-          <h1>Visual Gallery &amp; Ambience</h1>
-        </div>
-      </section>
+    <>
+      {standalone && (
+        <PageHero
+          tag={g.tag}
+          title={g.title}
+          subtitle={g.subtitle}
+          image={images.pool}
+        />
+      )}
 
-      {/* Main Gallery Section */}
-      <section className="container page-section-pad">
-        {/* Centered Filter Tabs + View All Button */}
-        <div className="filter-header-row">
-          <div className="filter-spacer"></div>
-          
-          <div className="filter-pills-group">
-            {["all", "rooms", "dining", "architecture"].map((c) => (
+      <section id="gallary" className="section offerings">
+        <div className="wrap">
+          <div className="section-heading">
+            <div>
+              <div className="eyebrow">{g.tag}</div>
+              <h2>{g.title}</h2>
+            </div>
+            <p className="body-copy">{g.subtitle}</p>
+          </div>
+
+          <div className="menu-tabs" role="tablist" aria-label="Gallery filter">
+            {g.filters.map((tab) => (
               <button
-                key={c}
-                onClick={() => setCat(c)}
-                className={`filter-pill-btn ${cat === c ? "active" : ""}`}
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={filter === tab.id}
+                className={`menu-tab ${filter === tab.id ? 'active' : ''}`}
+                onClick={() => setFilter(tab.id)}
               >
-                {c}
+                {tab.label}
               </button>
             ))}
           </div>
 
-          <div className="view-all-wrapper">
-            {cat !== "all" && (
-              <button
-                onClick={() => setCat("all")}
-                className="view-all-link"
-              >
-                View All <span>&rsaquo;</span>
-              </button>
-            )}
+          <div className="gallery-grid">
+            {visibleItems.map((item) => {
+              const meta = item[language];
+              return (
+                <button
+                  type="button"
+                  className="gallery-card"
+                  key={item.id}
+                  onClick={() => setLightboxItem(item)}
+                  aria-label={`${meta.title} — ${meta.caption}`}
+                >
+                  <img src={item.image} alt={meta.title} loading="lazy" />
+                  <div className="gallery-caption">
+                    <strong>{meta.title}</strong>
+                    <span>{meta.caption}</span>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* 3-Column Bento Grid */}
-        <div className="gallery-grid-modern">
-          {photos.map((item, i) => (
-            <div
-              key={i}
-              className="gallery-card-modern"
-              onClick={() => setSelectedImg(item)}
-            >
-              <img src={item.src} alt={item.title} loading="lazy" />
-              <div className="gallery-gradient-overlay">
-                <span className="gallery-tag">{item.category}</span>
-                <h3 className="gallery-title">{item.title}</h3>
+        {lightboxItem && (
+          <div
+            className="lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightboxItem[language].title}
+            onClick={() => setLightboxItem(null)}
+          >
+            <div className="lightbox-inner" onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                className="lightbox-close"
+                aria-label="Close preview"
+                onClick={() => setLightboxItem(null)}
+              >
+                ×
+              </button>
+              <img
+                src={lightboxItem.image}
+                alt={lightboxItem[language].title}
+              />
+              <div className="lightbox-meta">
+                <strong>{lightboxItem[language].title}</strong>
+                <p>{lightboxItem[language].caption}</p>
               </div>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Lightbox Modal (Photo par click karne par badi image dikhane ke liye) */}
-      {selectedImg && (
-        <div className="lightbox-backdrop" onClick={() => setSelectedImg(null)}>
-          <div
-            className="lightbox-content"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              className="lightbox-close"
-              onClick={() => setSelectedImg(null)}
-            >
-              &times;
-            </button>
-            <img src={selectedImg.src} alt={selectedImg.title} />
-            <div className="lightbox-caption">
-              <span>{selectedImg.category}</span>
-              <h4>{selectedImg.title}</h4>
-            </div>
           </div>
-        </div>
-      )}
-    </div>
+        )}
+      </section>
+    </>
   );
 }
