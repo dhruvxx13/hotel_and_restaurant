@@ -17,29 +17,28 @@ export default function About({ t, standalone = true }) {
         />
       )}
 
-      <section id="about" className="section">
+      <section id="about" className="section bg-heritage-pattern">
         <div className="wrap intro">
           <div className="intro-media">
-            <img src={images.hotel} alt="Elite Escape courtyard surrounded by greenery" />
+            <img src={images.hotel} alt="Elite Escape heritage courtyard" />
             <div className="image-note">
-              <strong>✳</strong>
+              <strong>10+</strong>
               <span>{a.note}</span>
             </div>
           </div>
 
-          <div>
-            <div className="eyebrow">{a.tag}</div>
+          <div className="section-heading-left">
+            <span className="eyebrow">{a.tag}</span>
             <h2>
-              {a.title}
-              <br />
-              <em>{a.titleEm}</em>
+              {a.title} <em>{a.titleEm}</em>
             </h2>
+            <div className="title-bar left" />
             <p className="body-copy">{a.p1}</p>
             <p className="body-copy">{a.p2}</p>
 
-            <div className="feature-list">
+            <div className="about-features">
               {a.features.map((feat) => (
-                <span key={feat}>✳ {feat}</span>
+                <span key={feat}>✦ {feat}</span>
               ))}
             </div>
 
@@ -52,11 +51,11 @@ export default function About({ t, standalone = true }) {
               ))}
             </div>
 
-            {!standalone && (
-              <Link className="text-link" to="/about">
-                {a.cta} <span>↗</span>
+            <div style={{ marginTop: 28 }}>
+              <Link className="btn btn-amber" to="/rooms">
+                {a.cta} →
               </Link>
-            )}
+            </div>
           </div>
         </div>
       </section>

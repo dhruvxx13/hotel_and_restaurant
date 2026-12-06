@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import PageHero from '../../Components/PageHero/PageHero';
 import { galleryItems, images } from '../Data/siteData';
 import './Gallary.css';
@@ -7,6 +7,15 @@ export default function Gallary({ t, language, standalone = true }) {
   const [filter, setFilter] = useState('all');
   const [lightboxItem, setLightboxItem] = useState(null);
   const g = t.gallery;
+
+  useEffect(() => {
+    if (!lightboxItem) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxItem(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxItem]);
 
   const visibleItems =
     filter === 'all'
@@ -24,14 +33,13 @@ export default function Gallary({ t, language, standalone = true }) {
         />
       )}
 
-      <section id="gallary" className="section offerings">
+      <section id="gallary" className="section bg-heritage-pattern">
         <div className="wrap">
-          <div className="section-heading">
-            <div>
-              <div className="eyebrow">{g.tag}</div>
-              <h2>{g.title}</h2>
-            </div>
-            <p className="body-copy">{g.subtitle}</p>
+          <div className="section-header-center">
+            <span className="eyebrow">{g.tag}</span>
+            <h2>{g.title}</h2>
+            <div className="title-bar" />
+            <p>{g.subtitle}</p>
           </div>
 
           <div className="menu-tabs" role="tablist" aria-label="Gallery filter">

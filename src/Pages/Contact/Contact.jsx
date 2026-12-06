@@ -8,7 +8,7 @@ export default function Contact({ t, standalone = true }) {
   const [enquiryRef, setEnquiryRef] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [subject, setSubject] = useState('');
+  const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
 
   const handleSubmit = (e) => {
@@ -27,11 +27,12 @@ export default function Contact({ t, standalone = true }) {
         />
       )}
 
-      <section id="contact" className="page-content contact-section-wrap">
+      <section id="contact" className="page-content bg-heritage-pattern contact-section-wrap">
         <div className="wrap contact-grid">
-          <div>
-            <div className="eyebrow">{c.tag}</div>
+          <div className="section-heading-left">
+            <span className="eyebrow">{c.tag}</span>
             <h2>{c.heading}</h2>
+            <div className="title-bar left" />
             <p className="body-copy">{c.text}</p>
             <div className="contact-details">
               <p>
@@ -88,24 +89,18 @@ export default function Contact({ t, standalone = true }) {
             </div>
 
             <div className="form-field full">
-              <label htmlFor="contact-subject">{c.subject}</label>
-              <select
-                id="contact-subject"
+              <label htmlFor="contact-phone">{c.phoneInput}</label>
+              <input
+                id="contact-phone"
+                type="tel"
                 required
-                value={subject}
+                autoComplete="tel"
+                value={phone}
                 onChange={(e) => {
-                  setSubject(e.target.value);
+                  setPhone(e.target.value);
                   setEnquiryRef('');
                 }}
-              >
-                <option value="" disabled>
-                  {c.choose}
-                </option>
-                <option value="stay">{c.stayOption}</option>
-                <option value="dining">{c.diningOption}</option>
-                <option value="event">{c.eventOption}</option>
-                <option value="other">{c.other}</option>
-              </select>
+              />
             </div>
 
             <div className="form-field full">
@@ -123,8 +118,8 @@ export default function Contact({ t, standalone = true }) {
 
             <div className="form-field full">
               <p className="demo">{c.formDemo}</p>
-              <button className="btn" type="submit">
-                {c.send} ↗
+              <button className="btn btn-amber" type="submit">
+                {c.send} →
               </button>
               {enquiryRef && (
                 <p className="notice" role="status">

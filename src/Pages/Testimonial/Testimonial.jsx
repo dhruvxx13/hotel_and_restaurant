@@ -1,50 +1,46 @@
 import React from 'react';
 import PageHero from '../../Components/PageHero/PageHero';
 import { images } from '../Data/siteData';
-import './Testimonial.css';
 
-export default function Testimonial({ t, standalone = false }) {
-  const tm = t.testimonial;
+export default function Terms() {
   return (
     <>
-      {standalone && (
-        <PageHero
-          tag={tm.tag}
-          title={tm.title}
-          subtitle={tm.subtitle}
-          image={images.hotel}
-        />
-      )}
+      <PageHero
+        tag="Policies"
+        title="Terms & Conditions"
+        subtitle="Reservation guidelines, check-in policies, and guest provisions at Elite Escape Hotel & Restaurant."
+        image={images.hotel}
+      />
 
-      <section id="testimonials" className="section">
+      <section className="section bg-heritage-pattern">
         <div className="wrap">
-          <div className="section-heading">
-            <div>
-              <div className="eyebrow">{tm.tag}</div>
-              <h2>{tm.title}</h2>
-            </div>
-            <p className="body-copy">{tm.subtitle}</p>
-          </div>
+          <div
+            style={{
+              background: '#ffffff',
+              borderRadius: '14px',
+              padding: '36px',
+              border: '1px solid var(--border)',
+              boxShadow: 'var(--shadow-md)',
+              maxWidth: '880px',
+              margin: '0 auto',
+            }}
+          >
+            <h2>Check-In &amp; Check-Out</h2>
+            <p className="body-copy">
+              Standard check-in time is 14:00 and check-out time is 11:00. Valid government-issued photo identification is required for all adult guests upon arrival.
+            </p>
 
-          <div className="cards">
-            {tm.items.map((item) => (
-              <article className="testimonial-card" key={item.author}>
-                <span className="testimonial-rating">{item.rating}</span>
-                <blockquote>{item.quote}</blockquote>
-                <div className="testimonial-author">
-                  <strong>{item.author}</strong>
-                  <span>{item.origin}</span>
-                </div>
-              </article>
-            ))}
+            <h2 style={{ marginTop: 28 }}>Reservations &amp; Cancellations</h2>
+            <p className="body-copy">
+              Direct room bookings may be modified or cancelled up to 48 hours prior to arrival without penalty, subject to seasonal peak dates.
+            </p>
+
+            <h2 style={{ marginTop: 28 }}>Restaurant &amp; Event Spaces</h2>
+            <p className="body-copy">
+              Our multi-cuisine restaurant welcomes both resident and non-resident guests daily from 07:30 to 23:00. Private event lawn and banquet hall bookings require advance confirmation.
+            </p>
           </div>
         </div>
-      </section>
-
-      <section className="quote">
-        <div className="eyebrow">ELITE ESCAPE</div>
-        <h2>{tm.quote}</h2>
-        <p>{tm.quoteSub}</p>
       </section>
     </>
   );

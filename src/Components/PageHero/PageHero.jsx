@@ -7,10 +7,12 @@ export default function PageHero({ tag, title, subtitle, image }) {
       className="page-hero"
       style={{ backgroundImage: `url('${image}')` }}
     >
-      <div className="wrap">
-        <div className="eyebrow">{tag}</div>
+      <div className="page-hero-overlay" />
+      <div className="wrap page-hero-inner">
+        {tag && <span className="eyebrow">{tag}</span>}
         <h1>{title}</h1>
-        <p>{subtitle}</p>
+        <div className="title-bar" />
+        {subtitle && <p>{subtitle}</p>}
       </div>
     </section>
   );
