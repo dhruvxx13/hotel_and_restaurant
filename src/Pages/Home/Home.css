@@ -525,3 +525,122 @@
     height: 108px;
   }
 }
+
+/* =====================================
+   7. HOME TESTIMONIAL SECTION
+===================================== */
+
+.home-testimonial-section {
+  width: 100%;
+  padding: 80px 0;
+  background: #f8f5ee;
+  overflow: hidden;
+}
+
+/* Testimonial Main Container */
+
+.home-testimonial-section .testimonial-section,
+.home-testimonial-section .testimonials-section {
+  width: 100%;
+  padding: 20px 0;
+}
+
+/* Heading */
+
+.home-testimonial-section h2 {
+  font-family: var(--font-heading);
+  color: #25180f;
+  font-size: clamp(2rem, 4vw, 3rem);
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.home-testimonial-section h2 span {
+  color: #c49a4c;
+}
+
+/* Subtitle */
+
+.home-testimonial-section p {
+  line-height: 1.7;
+}
+
+/* Testimonial Cards */
+
+.home-testimonial-section .testimonial-card,
+.home-testimonial-section .review-card {
+  background: #ffffff;
+  border: 1px solid #e9dfce;
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 0 8px 25px rgba(40, 25, 12, 0.07);
+  transition: all 0.3s ease;
+}
+
+.home-testimonial-section .testimonial-card:hover,
+.home-testimonial-section .review-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(40, 25, 12, 0.12);
+  border-color: #c49a4c;
+}
+
+/* Review Text */
+
+.home-testimonial-section .testimonial-card p,
+.home-testimonial-section .review-card p {
+  color: #71675c;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Guest Name */
+
+.home-testimonial-section .testimonial-card h3,
+.home-testimonial-section .review-card h3 {
+  color: #2b1c11;
+  font-family: var(--font-heading);
+  font-size: 20px;
+}
+
+/* Stars */
+
+.home-testimonial-section .stars,
+.home-testimonial-section .rating {
+  color: #c49a4c;
+  letter-spacing: 3px;
+  font-size: 18px;
+}
+
+/* Guest Image */
+
+.home-testimonial-section img {
+  max-width: 100%;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .home-testimonial-section {
+    padding: 55px 0;
+  }
+
+  .home-testimonial-section .testimonial-card,
+  .home-testimonial-section .review-card {
+    padding: 22px;
+  }
+
+  .home-testimonial-section h2 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-testimonial-section {
+    padding: 40px 0;
+  }
+
+  .home-testimonial-section .testimonial-card,
+  .home-testimonial-section .review-card {
+    padding: 18px;
+  }
+}

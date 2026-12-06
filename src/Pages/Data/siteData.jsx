@@ -1,3 +1,4 @@
+
 export const images = {
   heroSlides: [
     'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1920&q=85',
@@ -16,6 +17,7 @@ export const images = {
   pool: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85',
   lounge: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=85',
   footerBg: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80',
+
   menuPhotos: {
     tandoori: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=85',
     paneerTikka: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=800&q=85',
@@ -48,8 +50,7 @@ export const rooms = [
     en: {
       name: 'Grand Heritage Suite',
       view: 'Aravalli & Courtyard View',
-      shortDesc:
-        'Thoughtfully crafted for guests seeking extra space, arched sandstone balconies, and timeless royal comfort.',
+      shortDesc: 'Thoughtfully crafted for guests seeking extra space, arched sandstone balconies, and timeless royal comfort.',
       desc: 'Our Grand Heritage Suite pairs carved teak furnishings and hand-painted Rajasthani motifs with a spacious living lounge, deep soaking tub, and private balcony overlooking the Aravalli greens.',
       amenities: ['King Canopy Bed', 'Private Balcony', 'Living Lounge', 'Deep Soaking Tub', 'Artisan Breakfast', 'Butler Service'],
     },
@@ -64,8 +65,7 @@ export const rooms = [
     en: {
       name: 'Heritage Canopy Suite',
       view: 'Aravalli Ridge',
-      shortDesc:
-        'Experience refined comfort in our Canopy Suite, designed for couples and travelers who appreciate quiet luxury.',
+      shortDesc: 'Experience refined comfort in our Canopy Suite, designed for couples and travelers who appreciate quiet luxury.',
       desc: 'Generous sleeping quarters, four-poster teak bed, hand-loomed linens, rain shower, and arched windows framing peaceful hill views and evening lantern glow.',
       amenities: ['Four-Poster Bed', 'Rain Shower', 'Tea & Chai Bar', 'High-Speed Wi-Fi', 'Artisan Breakfast'],
     },
@@ -80,8 +80,7 @@ export const rooms = [
     en: {
       name: 'Courtyard Pool Villa',
       view: 'Private Plunge Garden',
-      shortDesc:
-        'Designed for families and private retreats, featuring a heated plunge pool, outdoor dining alcove, and lush garden.',
+      shortDesc: 'Designed for families and private retreats, featuring a heated plunge pool, outdoor dining alcove, and lush garden.',
       desc: 'A secluded sanctuary with a heated private plunge pool, outdoor stone dining alcove, bespoke Ayurvedic bath rituals, and complimentary airport chauffeur transfers.',
       amenities: ['Private Plunge Pool', 'Outdoor Dining', '2 Bedrooms', 'Airport Transfer', 'Artisan Breakfast'],
     },
@@ -96,8 +95,7 @@ export const rooms = [
     en: {
       name: 'Garden Verandah Room',
       view: 'Frangipani Courtyard',
-      shortDesc:
-        'Sunlit sandstone room with hand-loomed cotton drapes, rain shower, and a serene morning tea verandah.',
+      shortDesc: 'Sunlit sandstone room with hand-loomed cotton drapes, rain shower, and a serene morning tea verandah.',
       desc: 'Warm, inviting, and bathed in natural light, the Garden Verandah Room opens directly onto our frangipani courtyard for unhurried mornings with freshly brewed masala chai.',
       amenities: ['King Bed', 'Private Sit-out', 'Rain Shower', 'Artisan Breakfast'],
     },
@@ -112,8 +110,7 @@ export const rooms = [
     en: {
       name: '6 Bed AC Family Suite',
       view: 'Poolside Garden',
-      shortDesc:
-        'Spacious interconnected heritage quarters built for families and groups traveling together in complete comfort.',
+      shortDesc: 'Spacious interconnected heritage quarters built for families and groups traveling together in complete comfort.',
       desc: 'Two interconnecting bedrooms with plush bedding for up to six guests, dual en-suite bathrooms, dedicated lounge seating, and direct access to the heated courtyard pool.',
       amenities: ['Interconnecting Rooms', 'Dual Bathrooms', 'Pool Access', 'Family Dining Table', 'Smart TV & Wi-Fi'],
     },
@@ -128,8 +125,7 @@ export const rooms = [
     en: {
       name: 'Deluxe Courtyard Room',
       view: 'Inner Sandstone Court',
-      shortDesc:
-        'Crisp boutique comfort with handcrafted timber accents, plush bedding, and effortless access to dining.',
+      shortDesc: 'Crisp boutique comfort with handcrafted timber accents, plush bedding, and effortless access to dining.',
       desc: 'Ideal for short retreats and business-leisure stays, combining calm sandstone tones, modern workspace amenities, and complimentary morning breakfast.',
       amenities: ['Queen Bed', 'Work Desk', 'Espresso & Chai Kit', 'Artisan Breakfast'],
     },
@@ -143,7 +139,7 @@ export const menuCategories = [
     image: images.menuPhotos.tandoori,
     items: [
       {
-        price: 680,
+        price: 340,
         tagEn: "Chef's Signature",
         photo: images.menuPhotos.paneerTikka,
         en: {
@@ -152,7 +148,7 @@ export const menuCategories = [
         },
       },
       {
-        price: 720,
+        price: 360,
         tagEn: 'Vegetarian',
         photo: images.menuPhotos.seekh,
         en: {
@@ -161,7 +157,7 @@ export const menuCategories = [
         },
       },
       {
-        price: 890,
+        price: 445,
         tagEn: 'Tandoor Special',
         photo: images.menuPhotos.tandoori,
         en: {
@@ -177,7 +173,7 @@ export const menuCategories = [
     image: images.menuPhotos.dal,
     items: [
       {
-        price: 1150,
+        price: 575,
         tagEn: "Chef's Signature",
         photo: images.menuPhotos.mains,
         en: {
@@ -186,7 +182,7 @@ export const menuCategories = [
         },
       },
       {
-        price: 920,
+        price: 460,
         tagEn: 'Vegetarian',
         photo: images.menuPhotos.paneerTikka,
         en: {
@@ -195,7 +191,7 @@ export const menuCategories = [
         },
       },
       {
-        price: 880,
+        price: 440,
         tagEn: 'Gluten-Free',
         photo: images.menuPhotos.dal,
         en: {
@@ -204,7 +200,7 @@ export const menuCategories = [
         },
       },
       {
-        price: 980,
+        price: 490,
         tagEn: 'Coastal',
         photo: images.menuPhotos.prawns,
         en: {
@@ -220,7 +216,7 @@ export const menuCategories = [
     image: images.menuPhotos.pasta,
     items: [
       {
-        price: 760,
+        price: 380,
         tagEn: 'Vegetarian',
         photo: images.menuPhotos.pasta,
         en: {
@@ -229,7 +225,7 @@ export const menuCategories = [
         },
       },
       {
-        price: 820,
+        price: 410,
         tagEn: 'House Favourite',
         photo: images.menuPhotos.alfredo,
         en: {
@@ -238,7 +234,7 @@ export const menuCategories = [
         },
       },
       {
-        price: 790,
+        price: 395,
         tagEn: 'Baked Dish',
         photo: images.menuPhotos.lasagne,
         en: {
@@ -254,7 +250,7 @@ export const menuCategories = [
     image: images.menuPhotos.chinese,
     items: [
       {
-        price: 640,
+        price: 320,
         tagEn: 'Vegetarian',
         photo: images.menuPhotos.springRoll,
         en: {
@@ -263,7 +259,7 @@ export const menuCategories = [
         },
       },
       {
-        price: 620,
+        price: 310,
         tagEn: 'Street Classic',
         photo: images.menuPhotos.chinese,
         en: {
@@ -272,7 +268,7 @@ export const menuCategories = [
         },
       },
       {
-        price: 660,
+        price: 330,
         tagEn: 'Crispy Starter',
         photo: images.menuPhotos.springRoll,
         en: {
@@ -288,7 +284,7 @@ export const menuCategories = [
     image: images.menuPhotos.morning,
     items: [
       {
-        price: 550,
+        price: 275,
         tagEn: 'Vegetarian',
         photo: images.menuPhotos.morning,
         en: {
@@ -297,7 +293,7 @@ export const menuCategories = [
         },
       },
       {
-        price: 720,
+        price: 360,
         tagEn: "Chef's Signature",
         photo: images.menuPhotos.dal,
         en: {
@@ -306,7 +302,7 @@ export const menuCategories = [
         },
       },
       {
-        price: 420,
+        price: 210,
         tagEn: 'Artisanal Brew',
         photo: images.menuPhotos.chai,
         en: {
@@ -322,7 +318,7 @@ export const menuCategories = [
     image: images.menuPhotos.desserts,
     items: [
       {
-        price: 620,
+        price: 310,
         tagEn: 'Vegetarian',
         photo: images.menuPhotos.desserts,
         en: {
@@ -331,7 +327,7 @@ export const menuCategories = [
         },
       },
       {
-        price: 540,
+        price: 270,
         tagEn: 'House Favourite',
         photo: images.menuPhotos.chocTart,
         en: {
@@ -340,7 +336,7 @@ export const menuCategories = [
         },
       },
       {
-        price: 460,
+        price: 230,
         tagEn: 'Zero-Proof',
         photo: images.menuPhotos.beverages,
         en: {
@@ -356,7 +352,7 @@ export const menuCategories = [
     image: images.menuPhotos.beverages,
     items: [
       {
-        price: 380,
+        price: 190,
         tagEn: 'Seasonal',
         photo: images.menuPhotos.mangoDrink,
         en: {
@@ -365,7 +361,7 @@ export const menuCategories = [
         },
       },
       {
-        price: 340,
+        price: 170,
         tagEn: 'Signature',
         photo: images.menuPhotos.beverages,
         en: {
@@ -442,13 +438,13 @@ export const siteData = {
       contact: 'Contact',
     },
     book: 'Book Now',
+
     hero: {
       eyebrow: 'Udaipur Luxury Sanctuary',
       headlineLead: 'Timeless Heritage Stays &',
       headlineMid: 'Fine Dining at',
       headlineAccent: 'Elite Escape',
-      subtitle:
-        'An intimate sanctuary of sandstone suites, open-fire culinary craft, and sunlit courtyards designed for effortless comfort across every season.',
+      subtitle: 'An intimate sanctuary of sandstone suites, open-fire culinary craft, and sunlit courtyards designed for effortless comfort across every season.',
       primaryBtn: 'Book Your Stay',
       secondaryBtn: 'Explore Menu',
       stats: [
@@ -457,6 +453,7 @@ export const siteData = {
         { value: '24/7', label: 'Concierge Care' },
       ],
     },
+
     highlights: [
       {
         id: 'location',
@@ -474,6 +471,7 @@ export const siteData = {
         desc: 'Hand-carved teak interiors, private plunge gardens, and warm hospitality tailored for families and couples.',
       },
     ],
+
     experience: {
       eyebrow: 'Culinary & Stay Craft',
       title: 'The Elite Escape Signature',
@@ -483,12 +481,14 @@ export const siteData = {
       badgeNum: '10+',
       badgeText: 'Years of Excellence',
     },
+
     menuSection: {
       eyebrow: 'Fresh From Our Kitchen',
       title: 'Curated Dish & Menu Showcase',
       subtitle: 'Browse signature dishes with photography or upload your own kitchen specials directly on the Menu page.',
       cta: 'Explore All Dishes & Upload Photos',
     },
+
     roomsSection: {
       eyebrow: 'Sanctuary Suites',
       title: 'Suites & Private Villas',
@@ -498,6 +498,7 @@ export const siteData = {
       fromPrefix: 'From',
       perNightSuffix: '/night',
     },
+
     availability: 'DIRECT SUITE RESERVATION',
     plan: 'Check Suite Availability',
     checkin: 'Check in',
@@ -514,6 +515,7 @@ export const siteData = {
     estimatedTotal: 'Estimated total (incl. breakfast & taxes)',
     reserveNow: 'Hold reservation',
     holdConfirmed: 'Provisional stay request saved locally! Our concierge team will reach out to confirm.',
+
     about: {
       tag: 'About Us',
       title: 'Heritage Warmth & Modern Comfort',
@@ -529,6 +531,7 @@ export const siteData = {
       cta: 'Explore Our Rooms',
       features: ['Heritage architecture', 'Warm hospitality', 'Multi-cuisine dining'],
     },
+
     whyChooseUs: {
       tag: 'Why Choose Us',
       title: 'Hospitality Measured in Every Detail',
@@ -556,6 +559,7 @@ export const siteData = {
         },
       ],
     },
+
     rooms: {
       tag: 'Our Rooms',
       title: 'Heritage Rooms & Suites',
@@ -565,6 +569,7 @@ export const siteData = {
       detailsBtn: 'Details',
       viewAll: 'View All Rooms',
     },
+
     menu: {
       tag: 'Restaurant Menu',
       title: 'Our Menu Specialties',
@@ -580,6 +585,7 @@ export const siteData = {
       resConfirmBtn: 'Confirm table request',
       resSuccess: 'Table request confirmed! Reference:',
     },
+
     facility: {
       tag: 'Facilities',
       title: 'Events, Dining & Leisure',
@@ -623,6 +629,7 @@ export const siteData = {
         },
       ],
     },
+
     gallery: {
       tag: 'Gallery',
       title: 'Glimpses of Elite Escape',
@@ -634,6 +641,7 @@ export const siteData = {
         { id: 'spaces', label: 'Courtyard & Pool' },
       ],
     },
+
     testimonial: {
       tag: 'Guest Stories',
       title: 'Words From Those Who Stayed',
@@ -661,6 +669,7 @@ export const siteData = {
         },
       ],
     },
+
     faqs: {
       tag: 'FAQs',
       title: 'Frequently Asked Questions',
@@ -684,6 +693,7 @@ export const siteData = {
         },
       ],
     },
+
     cta: {
       tag: 'BEGIN YOUR ESCAPE',
       title: 'Ready for slow mornings and unforgettable evenings?',
@@ -691,6 +701,7 @@ export const siteData = {
       primaryBtn: 'Book a Room',
       secondaryBtn: 'Reserve a Table',
     },
+
     contact: {
       tag: 'Contact Us',
       title: 'Get In Touch',
@@ -713,6 +724,7 @@ export const siteData = {
       formNotice: 'Thank you! Your message has been received. Reference:',
       formDemo: 'Our concierge responds promptly to all stay, dining, and event enquiries.',
     },
+
     footer: {
       text: 'A premier heritage hotel and multi-cuisine restaurant nestled in the Aravalli foothills of Udaipur, offering an unforgettable stay and dining experience.',
       quickLinksTitle: 'Quick Links',
