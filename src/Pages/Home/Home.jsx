@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import BookingBar from '../../Components/BookingBar/BookingBar';
 import { images, menuCategories, rooms } from '../Data/siteData';
+import Testimonial from '../Testimonial/Testimonial';
 import './Home.css';
 
 function HighlightIcon({ id }) {
@@ -365,6 +366,12 @@ export default function Home({ t, language }) {
           </div>
         </div>
       </section>
+
+      {/* 7. Guest Testimonials */}
+      <section className="home-testimonial-section">
+        <Testimonial t={t} />
+      </section>
+
     </>
   );
 }

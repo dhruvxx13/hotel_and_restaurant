@@ -1,27 +1,49 @@
+
+/* ================================
+   FIXED HEADER
+================================ */
+
 .header {
+  width: 100%;
   height: 82px;
-  background: rgba(250, 247, 240, 0.96);
-  backdrop-filter: blur(12px);
-  position: sticky;
+  position: fixed !important;
   top: 0;
-  z-index: 1000;
+  left: 0;
+  right: 0;
+  z-index: 99999;
+
+  background: rgba(250, 247, 240, 0.97);
+  backdrop-filter: blur(12px);
+
   border-bottom: 2px solid var(--accent);
-  box-shadow: 0 4px 20px rgba(34, 21, 13, 0.06);
+  box-shadow: 0 4px 20px rgba(34, 21, 13, 0.08);
 }
 
+/* Header content */
 .header .wrap {
+  max-width: 1200px;
+  width: 90%;
   height: 100%;
+  margin: auto;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
 }
 
+/* ================================
+   BRAND LOGO
+================================ */
+
 .brand {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
   min-height: 44px;
+
+  text-decoration: none;
+  color: #222;
 }
 
 .brand-wrap {
@@ -35,9 +57,11 @@
   height: 56px;
   border-radius: 50%;
   overflow: hidden;
+
   background: #ffffff;
   border: 2px solid var(--accent);
   box-shadow: 0 3px 10px rgba(34, 21, 13, 0.14);
+
   flex-shrink: 0;
   display: grid;
   place-items: center;
@@ -46,7 +70,7 @@
 .brand-crest img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transform: scale(1.06);
 }
 
@@ -54,6 +78,7 @@
   display: flex;
   flex-direction: column;
   line-height: 1.05;
+  gap: 4px;
 }
 
 .brand-stack strong {
@@ -74,6 +99,7 @@
   margin-top: 4px;
 }
 
+/* Inverse Logo */
 .brand-wrap.inverse .brand-crest {
   width: 62px;
   height: 62px;
@@ -89,106 +115,44 @@
   color: #e2d8c7;
 }
 
+/* ================================
+   PAGE CONTENT SPACING
+================================ */
+
+body {
+  padding-top: 82px;
+}
+
+/* ================================
+   MOBILE RESPONSIVE
+================================ */
+
 @media (max-width: 768px) {
   .header {
     height: 72px;
   }
+
+  .header .wrap {
+    width: 95%;
+    min-height: 72px;
+    gap: 10px;
+  }
+
   .brand-crest {
     width: 48px;
     height: 48px;
   }
-  .brand-stack strong {
-    font-size: 1.25rem;
-  }
-  .brand-stack small {
-    font-size: 0.58rem;
-    letter-spacing: 1.3px;
-  }
-}
-
-.header {
-  width: 100%;
-  background: #ffffff;
-  position: relative;
-  z-index: 1000;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-}
-
-.header .wrap {
-  max-width: 1200px;
-  width: 90%;
-  margin: auto;
-  min-height: 85px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.brand {
-  text-decoration: none;
-  color: #222;
-}
-
-.brand-wrap {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-crest {
-  width: 65px;
-  height: 65px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.brand-crest img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.brand-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.brand-stack strong {
-  font-size: 22px;
-  font-weight: 700;
-  color: #b38a45;
-}
-
-.brand-stack small {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #555;
-}
-
-.brand-wrap.inverse .brand-stack strong,
-.brand-wrap.inverse .brand-stack small {
-  color: #ffffff;
-}
-
-@media (max-width: 768px) {
-  .header .wrap {
-    width: 95%;
-    min-height: 70px;
-  }
-
-  .brand-crest {
-    width: 50px;
-    height: 50px;
-  }
 
   .brand-stack strong {
-    font-size: 18px;
+    font-size: 1.15rem;
   }
 
   .brand-stack small {
-    font-size: 8px;
+    font-size: 0.55rem;
+    letter-spacing: 1.2px;
+  }
+
+  body {
+    padding-top: 72px;
   }
 }
-
