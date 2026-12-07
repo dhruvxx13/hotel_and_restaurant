@@ -102,7 +102,7 @@ export default function Footer({ t }) {
               </a>
 
               <a
-                href="https://wa.me/918490991577"
+                href="https://wa.me/918320280558"
                 target="_blank"
                 rel="noreferrer"
                 className="social-circle wa"
@@ -164,12 +164,12 @@ export default function Footer({ t }) {
                 <span className="contact-icon-badge">☎</span>
 
                 <div className="footer-phone-numbers">
-                  <a href="tel:+918490991577">
-                    +91 84909 91577
+                  <a href="tel:+918320280558">
+                    +91 83202 80558
                   </a>
 
-                  <a href="tel:+917359973699">
-                    +91 73599 73699
+                  <a href="tel:+919016779384">
+                    +91 90167 79384
                   </a>
                 </div>
               </li>
