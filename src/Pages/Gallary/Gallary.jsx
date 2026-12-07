@@ -35,13 +35,24 @@ export default function Gallary({ t, language, standalone = true }) {
     );
   };
 
+  const isLightboxOpen = lightboxIndex !== null;
+  const itemCount = visibleItems.length;
+
   useEffect(() => {
-    if (lightboxIndex === null) return undefined;
+    if (!isLightboxOpen) return undefined;
 
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') showPrevious();
-      if (e.key === 'ArrowRight') showNext();
+      if (e.key === 'Escape') setLightboxIndex(null);
+      if (e.key === 'ArrowLeft') {
+        setLightboxIndex((current) =>
+          current === 0 ? itemCount - 1 : current - 1
+        );
+      }
+      if (e.key === 'ArrowRight') {
+        setLightboxIndex((current) =>
+          current === itemCount - 1 ? 0 : current + 1
+        );
+      }
     };
 
     document.body.style.overflow = 'hidden';
@@ -51,7 +62,7 @@ export default function Gallary({ t, language, standalone = true }) {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [lightboxIndex, visibleItems.length]);
+  }, [isLightboxOpen, itemCount]);
 
   const filters = g.filters || [
     { id: 'all', label: 'All' },
