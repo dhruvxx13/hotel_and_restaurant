@@ -475,3 +475,32 @@
     font-size: 0.72rem;
   }
 }
+
+/* WHATSAPP SOCIAL ICON */
+
+.footer-socials .social-circle.wa {
+  background: #25D366;
+  color: #ffffff;
+  border: 1px solid #25D366;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: all 0.3s ease;
+}
+
+.footer-socials .social-circle.wa:hover {
+  background: #128C7E;
+  border-color: #128C7E;
+  color: #ffffff;
+
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.3);
+}
+
+.footer-socials .social-circle.wa svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
