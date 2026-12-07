@@ -2,8 +2,13 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  MapPin, Phone, Mail, Clock,
-  ArrowUpRight, Send, CheckCircle2
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  ArrowUpRight,
+  Send,
+  CheckCircle2
 } from 'lucide-react';
 
 import PageHero from '../../Components/PageHero/PageHero';
@@ -19,12 +24,44 @@ export default function Contact({ t, standalone = true }) {
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
 
+  // WHATSAPP BOOKING REQUEST
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    setEnquiryRef(
-      `EE-MSG-${Math.floor(1000 + Math.random() * 9000)}`
-    );
+    // Your WhatsApp number with India country code
+    const whatsappNumber = '918320280558';
+
+    const reference = `EE-MSG-${Math.floor(
+      1000 + Math.random() * 9000
+    )}`;
+
+    const whatsappMessage = `
+Hello Elite Escape!
+
+I would like to make a booking enquiry.
+
+Booking Reference: ${reference}
+
+Customer Details:
+
+Name: ${name}
+Email: ${email}
+Phone: ${phone}
+
+Message:
+${message}
+
+Thank you!
+Elite Escape
+    `;
+
+    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+      whatsappMessage
+    )}`;
+
+    setEnquiryRef(reference);
+
+    window.open(whatsappURL, '_blank');
   };
 
   const details = [
@@ -63,7 +100,10 @@ export default function Contact({ t, standalone = true }) {
 
       <section id="contact" className="contact-luxury">
 
+        {/* CONTACT INTRO */}
+
         <div className="contact-top">
+
           <motion.div
             className="contact-intro"
             initial={{ opacity: 0, y: 35 }}
@@ -94,16 +134,20 @@ export default function Contact({ t, standalone = true }) {
             transition={{ delay: 0.3 }}
           >
             <span>01 — GET IN TOUCH</span>
+
             <p>
               Exceptional hospitality begins with
               a simple conversation.
             </p>
           </motion.div>
+
         </div>
+
+        {/* CONTACT LAYOUT */}
 
         <div className="contact-layout">
 
-          {/* LEFT INFORMATION */}
+          {/* LEFT INFORMATION PANEL */}
 
           <motion.div
             className="contact-info-panel"
@@ -112,9 +156,12 @@ export default function Contact({ t, standalone = true }) {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
+
             <div className="info-heading">
               <span>WE WOULD LOVE TO HEAR FROM YOU</span>
+
               <h3>Connect With Us</h3>
+
               <p>
                 Have a question or planning your next visit?
                 Our team is here to help.
@@ -122,6 +169,7 @@ export default function Contact({ t, standalone = true }) {
             </div>
 
             <div className="contact-info-list">
+
               {details.map((item, index) => {
                 const Icon = item.icon;
 
@@ -134,6 +182,7 @@ export default function Contact({ t, standalone = true }) {
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.12 }}
                   >
+
                     <div className="contact-icon">
                       <Icon size={20} strokeWidth={1.5} />
                     </div>
@@ -144,9 +193,11 @@ export default function Contact({ t, standalone = true }) {
                     </div>
 
                     <ArrowUpRight size={17} />
+
                   </motion.div>
                 );
               })}
+
             </div>
 
             <div className="contact-decoration">
@@ -156,9 +207,10 @@ export default function Contact({ t, standalone = true }) {
               <span>·</span>
               <span>EXCELLENCE</span>
             </div>
+
           </motion.div>
 
-          {/* RIGHT FORM */}
+          {/* RIGHT CONTACT FORM */}
 
           <motion.div
             className="contact-form-panel"
@@ -167,9 +219,12 @@ export default function Contact({ t, standalone = true }) {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
+
             <div className="form-heading">
               <span>02 — SEND AN ENQUIRY</span>
+
               <h3>How Can We Help?</h3>
+
               <p>
                 Fill out the form and let us know
                 how we can assist you.
@@ -178,11 +233,18 @@ export default function Contact({ t, standalone = true }) {
 
             <form onSubmit={handleSubmit}>
 
+              {/* NAME AND EMAIL */}
+
               <div className="contact-input-row">
+
                 <div className="luxury-field">
-                  <label htmlFor="contact-name">Your Name *</label>
+                  <label htmlFor="contact-name">
+                    Your Name *
+                  </label>
+
                   <input
                     id="contact-name"
+                    type="text"
                     placeholder="Enter your name"
                     autoComplete="name"
                     required
@@ -195,7 +257,10 @@ export default function Contact({ t, standalone = true }) {
                 </div>
 
                 <div className="luxury-field">
-                  <label htmlFor="contact-email">Email Address *</label>
+                  <label htmlFor="contact-email">
+                    Email Address *
+                  </label>
+
                   <input
                     id="contact-email"
                     type="email"
@@ -209,10 +274,16 @@ export default function Contact({ t, standalone = true }) {
                     }}
                   />
                 </div>
+
               </div>
 
+              {/* PHONE */}
+
               <div className="luxury-field">
-                <label htmlFor="contact-phone">Phone Number *</label>
+                <label htmlFor="contact-phone">
+                  Phone Number *
+                </label>
+
                 <input
                   id="contact-phone"
                   type="tel"
@@ -227,8 +298,13 @@ export default function Contact({ t, standalone = true }) {
                 />
               </div>
 
+              {/* MESSAGE */}
+
               <div className="luxury-field">
-                <label htmlFor="contact-message">Your Message *</label>
+                <label htmlFor="contact-message">
+                  Your Message *
+                </label>
+
                 <textarea
                   id="contact-message"
                   placeholder="Tell us how we can help..."
@@ -242,16 +318,25 @@ export default function Contact({ t, standalone = true }) {
                 />
               </div>
 
+              {/* SUBMIT BUTTON */}
+
               <div className="contact-submit-area">
-                <button type="submit" className="luxury-submit">
-                  <span>{c.send}</span>
+
+                <button
+                  type="submit"
+                  className="luxury-submit"
+                >
+                  <span>Send Booking Request</span>
                   <Send size={17} />
                 </button>
 
                 <span className="form-privacy">
                   We appreciate your interest.
                 </span>
+
               </div>
+
+              {/* SUCCESS MESSAGE */}
 
               {enquiryRef && (
                 <motion.div
@@ -261,18 +346,23 @@ export default function Contact({ t, standalone = true }) {
                   role="status"
                 >
                   <CheckCircle2 size={21} />
+
                   <div>
-                    <strong>Enquiry received!</strong>
+                    <strong>WhatsApp enquiry prepared!</strong>
+
                     <p>
                       Reference: {enquiryRef}
                     </p>
                   </div>
                 </motion.div>
               )}
+
             </form>
+
           </motion.div>
 
         </div>
+
       </section>
     </>
   );
