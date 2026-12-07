@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import PageHero from '../../Components/PageHero/PageHero';
 import { galleryItems, images } from '../Data/siteData';
 import './Gallary.css';
@@ -9,7 +9,7 @@ export default function Gallary({ t, language, standalone = true }) {
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const g = t?.gallery || {};
-  
+
   const visibleItems =
     filter === 'all'
       ? galleryItems
@@ -19,22 +19,32 @@ export default function Gallary({ t, language, standalone = true }) {
     lightboxIndex !== null ? visibleItems[lightboxIndex] : null;
 
   const getMeta = (item) =>
-    item?.[language] || item?.en || { title: 'Gallery', caption: '' };
+    item?.[language] || item?.en || {
+      title: 'Gallery',
+      caption: ''
+    };
 
   const closeLightbox = () => setLightboxIndex(null);
 
-  const showPrevious = () => {
+  // Previous image
+  const showPrevious = useCallback(() => {
+    if (visibleItems.length <= 1) return;
+
     setLightboxIndex((current) =>
       current === 0 ? visibleItems.length - 1 : current - 1
     );
-  };
+  }, [visibleItems.length]);
 
-  const showNext = () => {
+  // Next image
+  const showNext = useCallback(() => {
+    if (visibleItems.length <= 1) return;
+
     setLightboxIndex((current) =>
       current === visibleItems.length - 1 ? 0 : current + 1
     );
-  };
+  }, [visibleItems.length]);
 
+  // Keyboard navigation
   useEffect(() => {
     if (lightboxIndex === null) return undefined;
 
@@ -51,13 +61,19 @@ export default function Gallary({ t, language, standalone = true }) {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [lightboxIndex, visibleItems.length]);
+  }, [lightboxIndex, showNext, showPrevious]);
 
+  // Gallery filters
   const filters = g.filters || [
     { id: 'all', label: 'All' },
-    ...Array.from(new Set(galleryItems.map((item) => item.category)))
+    ...Array.from(
+      new Set(galleryItems.map((item) => item.category))
+    )
       .filter(Boolean)
-      .map((category) => ({ id: category, label: category }))
+      .map((category) => ({
+        id: category,
+        label: category
+      }))
   ];
 
   return (
@@ -66,31 +82,52 @@ export default function Gallary({ t, language, standalone = true }) {
         <PageHero
           tag={g.tag || 'Our Gallery'}
           title={g.title || 'Explore Our Gallery'}
-          subtitle={g.subtitle || 'Discover the Elite Escape experience.'}
+          subtitle={
+            g.subtitle || 'Discover the Elite Escape experience.'
+          }
           image={images.pool}
         />
       )}
 
-      <section id="gallery" className="section bg-heritage-pattern gallery-section">
+      <section
+        id="gallery"
+        className="section bg-heritage-pattern gallery-section"
+      >
         <div className="wrap">
+
+          {/* Gallery Heading */}
           <div className="section-header-center gallery-heading">
-            <span className="eyebrow">{g.tag || 'Our Gallery'}</span>
-            <h2>{g.title || 'Explore Our Gallery'}</h2>
+            <span className="eyebrow">
+              {g.tag || 'Our Gallery'}
+            </span>
+
+            <h2>
+              {g.title || 'Explore Our Gallery'}
+            </h2>
+
             <div className="title-bar" />
+
             <p>
               {g.subtitle ||
                 'Explore our rooms, dining, hospitality and memorable experiences.'}
             </p>
           </div>
 
-          <div className="menu-tabs gallery-tabs" role="tablist" aria-label="Gallery filter">
+          {/* Gallery Filters */}
+          <div
+            className="menu-tabs gallery-tabs"
+            role="tablist"
+            aria-label="Gallery filter"
+          >
             {filters.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 role="tab"
                 aria-selected={filter === tab.id}
-                className={`menu-tab ${filter === tab.id ? 'active' : ''}`}
+                className={`menu-tab ${
+                  filter === tab.id ? 'active' : ''
+                }`}
                 onClick={() => {
                   setFilter(tab.id);
                   setLightboxIndex(null);
@@ -101,6 +138,7 @@ export default function Gallary({ t, language, standalone = true }) {
             ))}
           </div>
 
+          {/* Gallery Images */}
           {visibleItems.length > 0 ? (
             <div className="gallery-grid">
               {visibleItems.map((item, index) => {
@@ -120,7 +158,11 @@ export default function Gallary({ t, language, standalone = true }) {
                         alt={meta.title}
                         loading="lazy"
                       />
-                      <span className="gallery-view-icon" aria-hidden="true">
+
+                      <span
+                        className="gallery-view-icon"
+                        aria-hidden="true"
+                      >
                         +
                       </span>
                     </div>
@@ -134,10 +176,13 @@ export default function Gallary({ t, language, standalone = true }) {
               })}
             </div>
           ) : (
-            <p className="gallery-empty">No images available in this category.</p>
+            <p className="gallery-empty">
+              No images available in this category.
+            </p>
           )}
         </div>
 
+        {/* Lightbox */}
         {activeItem && (
           <div
             className="lightbox"
@@ -150,6 +195,7 @@ export default function Gallary({ t, language, standalone = true }) {
               className="lightbox-inner"
               onClick={(e) => e.stopPropagation()}
             >
+              {/* Close Button */}
               <button
                 type="button"
                 className="lightbox-close"
@@ -159,6 +205,7 @@ export default function Gallary({ t, language, standalone = true }) {
                 ×
               </button>
 
+              {/* Previous and Next Buttons */}
               {visibleItems.length > 1 && (
                 <>
                   <button
@@ -181,14 +228,22 @@ export default function Gallary({ t, language, standalone = true }) {
                 </>
               )}
 
+              {/* Preview Image */}
               <img
                 src={activeItem.image}
                 alt={getMeta(activeItem).title}
               />
 
+              {/* Image Details */}
               <div className="lightbox-meta">
-                <strong>{getMeta(activeItem).title}</strong>
-                <p>{getMeta(activeItem).caption}</p>
+                <strong>
+                  {getMeta(activeItem).title}
+                </strong>
+
+                <p>
+                  {getMeta(activeItem).caption}
+                </p>
+
                 <span className="lightbox-count">
                   {lightboxIndex + 1} / {visibleItems.length}
                 </span>
