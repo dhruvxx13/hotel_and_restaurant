@@ -9,10 +9,12 @@ import {
 
 import { siteData } from './Pages/Data/siteData';
 
+// Components
 import Header from './Components/Header/Header';
 import Footer from './Components/Footer/Footer';
 import ScrollToTopButton from './Components/ScrollToTopButton/ScrollToTopButton';
 
+// Pages
 import Home from './Pages/Home/Home';
 import About from './Pages/About/About';
 import WhyChooseUs from './Pages/Why Choose As/WhyChooseUsPage';
@@ -24,15 +26,20 @@ import Testimonial from './Pages/Testimonial/Testimonial';
 import Faqs from './Pages/Faq/Faqs';
 import Contact from './Pages/Contact/Contact';
 
+// Booking Page
+import Booking from './Pages/Booking/Booking';
+
 function AppShell() {
   const language = 'en';
   const t = siteData[language];
   const location = useLocation();
 
+  // Set website language
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
 
+  // Scroll to top when route changes
   useEffect(() => {
     if (location.hash) {
       const targetId = location.hash.replace('#', '');
@@ -42,6 +49,7 @@ function AppShell() {
         setTimeout(() => {
           el.scrollIntoView({ behavior: 'smooth' });
         }, 60);
+
         return;
       }
     }
@@ -113,13 +121,19 @@ function AppShell() {
             element={<Gallary t={t} language={language} standalone />}
           />
 
+          {/* BOOKING */}
+          <Route
+            path="/booking"
+            element={<Booking t={t} standalone />}
+          />
+
           {/* TESTIMONIAL */}
           <Route
             path="/testimonials"
             element={<Testimonial t={t} standalone />}
           />
 
-          {/* FAQ PAGE */}
+          {/* FAQ */}
           <Route
             path="/faq"
             element={<Faqs t={t} standalone />}

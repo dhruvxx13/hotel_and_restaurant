@@ -1,25 +1,29 @@
-/* 1. Asymmetric Editorial Hero */
+
+/* =========================================
+   1. HERO SECTION
+========================================= */
+
 .hero {
   position: relative;
-  min-height: 600px;
+  min-height: 620px;
   background-color: #160e09;
   background-position: center;
   background-size: cover;
+  background-repeat: no-repeat;
   display: flex;
   align-items: center;
-  padding: 56px 0 88px;
+  padding: 65px 0 95px;
   overflow: hidden;
-  transition: background-image 0.7s ease-in-out;
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    110deg,
-    rgba(22, 14, 9, 0.9) 0%,
-    rgba(22, 14, 9, 0.74) 55%,
-    rgba(22, 14, 9, 0.56) 100%
+    105deg,
+    rgba(22, 14, 9, 0.92) 0%,
+    rgba(22, 14, 9, 0.78) 52%,
+    rgba(22, 14, 9, 0.45) 100%
   );
 }
 
@@ -27,127 +31,142 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 44px;
+  grid-template-columns: 1fr;
   align-items: center;
 }
 
-.hero-eyebrow {
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(197, 147, 56, 0.16);
-  border: 1px solid rgba(240, 210, 140, 0.42);
-  color: #f4d898;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  margin-bottom: 18px;
+.hero-copy {
+  width: 100%;
+  max-width: 850px;
 }
 
+/* Hero Location Badge */
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 19px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(244, 216, 152, 0.55);
+  border-radius: 50px;
+  background: rgba(197, 147, 56, 0.12);
+  color: #f4d898;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Hero Heading */
+
 .hero h1 {
+  max-width: 850px;
   font-family: var(--font-heading);
-  font-size: clamp(2.15rem, 4.2vw, 3.55rem);
+  font-size: clamp(2.5rem, 5vw, 4.4rem);
   font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: -0.4px;
+  line-height: 1.12;
+  letter-spacing: -1px;
   color: #ffffff;
-  margin: 0 0 18px;
+  margin: 0 0 22px;
 }
 
 .hero-highlight {
   color: #f4d898;
 }
 
-.hero p {
-  font-size: clamp(0.98rem, 1.2vw, 1.1rem);
-  line-height: 1.7;
+/* Hero Description */
+
+.hero p.hero-description {
+  max-width: 650px;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.8;
   color: #e7dfd1;
-  max-width: 580px;
-  margin: 0 0 28px;
+  margin: 0 0 30px;
 }
+
+/* Hero Buttons */
 
 .hero-buttons {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 15px;
   flex-wrap: wrap;
 }
 
+.hero-buttons .btn {
+  min-height: 54px;
+  padding: 15px 27px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.hero-buttons .btn-amber {
+  background: #c99c50;
+  color: #ffffff;
+  border: 1px solid #c99c50;
+  border-radius: 9px;
+}
+
+.hero-buttons .btn-amber:hover {
+  background: #b6873c;
+  border-color: #b6873c;
+  transform: translateY(-3px);
+}
+
+.hero-buttons .btn-outline-light {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 9px;
+  background: rgba(22, 14, 9, 0.25);
+}
+
+.hero-buttons .btn-outline-light:hover {
+  background: #ffffff;
+  color: #25180f;
+}
+
+/* Hero Highlights */
+
 .hero-stats {
   display: flex;
-  gap: 28px;
+  gap: 36px;
   flex-wrap: wrap;
-  margin-top: 32px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(240, 210, 140, 0.25);
+  margin-top: 38px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(240, 210, 140, 0.3);
+}
+
+.hero-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 .hero-stat-item strong {
   display: block;
   font-family: var(--font-heading);
-  font-size: 1.55rem;
+  font-size: 1.45rem;
   font-weight: 700;
   color: #f4d898;
-  line-height: 1.1;
+  line-height: 1.2;
 }
 
 .hero-stat-item span {
-  font-size: 0.8rem;
-  color: #d6cbb9;
+  font-size: 0.84rem;
+  color: #e0d5c4;
 }
 
-.hero-crest-card {
-  background: rgba(26, 17, 11, 0.84);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(240, 210, 140, 0.36);
-  border-radius: 20px;
-  padding: 28px 24px;
-  text-align: center;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
-}
+/* =========================================
+   2. QUICK BOOKING STRIP
+========================================= */
 
-.hero-crest-ring {
-  width: 148px;
-  height: 148px;
-  margin: 0 auto 16px;
-  border-radius: 50%;
-  overflow: hidden;
-  background: #ffffff;
-  border: 3px solid var(--accent);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-}
-
-.hero-crest-ring img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.05);
-}
-
-.hero-crest-caption {
-  margin: 0 0 8px !important;
-  font-family: var(--font-heading);
-  font-size: 1.05rem !important;
-  color: #f4d898 !important;
-}
-
-.hero-crest-hours {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 0.82rem;
-  color: #d6cbb9;
-  margin-bottom: 18px;
-}
-
-.hero-crest-link {
-  width: 100%;
-}
-
-/* 2. Quick Booking Strip */
 .home-booking-strip {
   position: relative;
   z-index: 10;
@@ -155,14 +174,17 @@
   padding-bottom: 20px;
 }
 
-/* 3. Highlights */
+/* =========================================
+   3. HOSPITALITY HIGHLIGHTS
+========================================= */
+
 .highlights-section {
   padding: 36px 0 72px;
 }
 
 .highlights-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -206,7 +228,10 @@
   color: var(--text-muted);
 }
 
-/* 4. Dish Showcase */
+/* =========================================
+   4. MENU & DISH SHOWCASE
+========================================= */
+
 .home-dish-filters {
   display: flex;
   justify-content: center;
@@ -224,7 +249,11 @@
   color: var(--secondary);
   font-size: 0.86rem;
   font-weight: 700;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .dish-filter-pill:hover {
@@ -240,7 +269,7 @@
 
 .home-dish-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -262,11 +291,12 @@
 
 .home-dish-photo {
   position: relative;
-  height: 210px;
+  height: 220px;
   overflow: hidden;
 }
 
 .home-dish-photo img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -281,11 +311,11 @@
   position: absolute;
   left: 12px;
   top: 12px;
-  background: rgba(22, 14, 9, 0.86);
+  background: rgba(22, 14, 9, 0.88);
   color: #f4d898;
   font-size: 0.72rem;
   font-weight: 700;
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid rgba(197, 147, 56, 0.45);
 }
@@ -328,12 +358,17 @@
   margin-top: 40px;
 }
 
-/* 5. Experience Section */
+/* =========================================
+   5. SIGNATURE EXPERIENCE
+========================================= */
+
 .experience-media {
   position: relative;
+  min-width: 0;
 }
 
 .experience-media img {
+  display: block;
   width: 100%;
   height: 410px;
   object-fit: cover;
@@ -381,7 +416,10 @@
   margin-top: 10px;
 }
 
-/* 6. Rooms Showcase */
+/* =========================================
+   6. ROOMS SHOWCASE
+========================================= */
+
 .heritage-room-card {
   background: var(--surface);
   border-radius: 14px;
@@ -405,6 +443,7 @@
 }
 
 .heritage-room-thumb img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -480,55 +519,9 @@
   color: var(--text-muted);
 }
 
-@media (max-width: 1024px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .hero-crest-card {
-    max-width: 420px;
-  }
-  .highlights-grid,
-  .home-dish-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .home-booking-strip {
-    margin-top: 0;
-    padding-top: 28px;
-  }
-}
-
-@media (max-width: 768px) {
-  .hero {
-    min-height: 0;
-    padding: 44px 0 56px;
-  }
-  .hero-crest-card {
-    max-width: 100%;
-    padding: 22px 18px;
-  }
-  .hero-crest-ring {
-    width: 116px;
-    height: 116px;
-  }
-  .highlights-grid,
-  .home-dish-grid {
-    grid-template-columns: 1fr;
-  }
-  .experience-media img {
-    height: 290px;
-  }
-  .excellence-badge {
-    right: 12px;
-    bottom: -16px;
-    width: 108px;
-    height: 108px;
-  }
-}
-
-/* =====================================
-   7. HOME TESTIMONIAL SECTION
-===================================== */
+/* =========================================
+   7. TESTIMONIAL SECTION
+========================================= */
 
 .home-testimonial-section {
   width: 100%;
@@ -537,15 +530,11 @@
   overflow: hidden;
 }
 
-/* Testimonial Main Container */
-
 .home-testimonial-section .testimonial-section,
 .home-testimonial-section .testimonials-section {
   width: 100%;
   padding: 20px 0;
 }
-
-/* Heading */
 
 .home-testimonial-section h2 {
   font-family: var(--font-heading);
@@ -559,13 +548,9 @@
   color: #c49a4c;
 }
 
-/* Subtitle */
-
 .home-testimonial-section p {
   line-height: 1.7;
 }
-
-/* Testimonial Cards */
 
 .home-testimonial-section .testimonial-card,
 .home-testimonial-section .review-card {
@@ -584,16 +569,12 @@
   border-color: #c49a4c;
 }
 
-/* Review Text */
-
 .home-testimonial-section .testimonial-card p,
 .home-testimonial-section .review-card p {
   color: #71675c;
   font-size: 15px;
   line-height: 1.9;
 }
-
-/* Guest Name */
 
 .home-testimonial-section .testimonial-card h3,
 .home-testimonial-section .review-card h3 {
@@ -602,8 +583,6 @@
   font-size: 20px;
 }
 
-/* Stars */
-
 .home-testimonial-section .stars,
 .home-testimonial-section .rating {
   color: #c49a4c;
@@ -611,15 +590,123 @@
   font-size: 18px;
 }
 
-/* Guest Image */
-
 .home-testimonial-section img {
   max-width: 100%;
 }
 
-/* Responsive */
+/* =========================================
+   8. TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+  .hero {
+    min-height: 570px;
+  }
+
+  .hero-copy {
+    max-width: 760px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 5.5vw, 3.8rem);
+  }
+
+  .highlights-grid,
+  .home-dish-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-booking-strip {
+    margin-top: 0;
+    padding-top: 28px;
+  }
+
+  .experience-media img {
+    height: 360px;
+  }
+}
+
+/* =========================================
+   9. MOBILE RESPONSIVE
+========================================= */
 
 @media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding: 65px 0 75px;
+    background-position: center;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      100deg,
+      rgba(22, 14, 9, 0.92) 0%,
+      rgba(22, 14, 9, 0.78) 100%
+    );
+  }
+
+  .hero-copy {
+    max-width: 100%;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 1.2px;
+    padding: 9px 14px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.25rem, 7vw, 3.2rem);
+    line-height: 1.16;
+    letter-spacing: -0.5px;
+  }
+
+  .hero p.hero-description {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    margin-bottom: 25px;
+  }
+
+  .hero-stats {
+    gap: 25px;
+    margin-top: 32px;
+    padding-top: 22px;
+  }
+
+  .hero-stat-item strong {
+    font-size: 1.3rem;
+  }
+
+  .hero-stat-item span {
+    font-size: 0.76rem;
+  }
+
+  .highlights-grid,
+  .home-dish-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .highlight-card {
+    padding: 25px 20px;
+  }
+
+  .home-dish-photo {
+    height: 190px;
+  }
+
+  .experience-media img {
+    height: 320px;
+  }
+
+  .excellence-badge {
+    right: 12px;
+    bottom: -16px;
+    width: 108px;
+    height: 108px;
+  }
+
   .home-testimonial-section {
     padding: 55px 0;
   }
@@ -634,7 +721,88 @@
   }
 }
 
+/* =========================================
+   10. SMALL MOBILE
+========================================= */
+
 @media (max-width: 480px) {
+  .hero {
+    padding: 48px 0 58px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.61rem;
+    letter-spacing: 0.9px;
+    padding: 8px 12px;
+  }
+
+  .hero h1 {
+    font-size: 2.15rem;
+    line-height: 1.17;
+  }
+
+  .hero p.hero-description {
+    font-size: 0.92rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 50px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+
+  .hero-stat-item strong {
+    font-size: 1.2rem;
+  }
+
+  .hero-stat-item span {
+    font-size: 0.72rem;
+  }
+
+  .highlights-grid,
+  .home-dish-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-dish-photo {
+    height: 220px;
+  }
+
+  .home-dish-top {
+    align-items: flex-start;
+  }
+
+  .experience-media img {
+    height: 270px;
+  }
+
+  .excellence-badge {
+    width: 96px;
+    height: 96px;
+    right: 8px;
+    bottom: -12px;
+  }
+
+  .excellence-badge strong {
+    font-size: 1.5rem;
+  }
+
+  .excellence-badge span {
+    font-size: 0.55rem;
+  }
+
   .home-testimonial-section {
     padding: 40px 0;
   }
@@ -642,5 +810,25 @@
   .home-testimonial-section .testimonial-card,
   .home-testimonial-section .review-card {
     padding: 18px;
+  }
+
+  .home-testimonial-section h2 {
+    font-size: 26px;
+  }
+}
+
+/* =========================================
+   11. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero *,
+  .highlight-card,
+  .home-dish-card,
+  .home-dish-photo img,
+  .heritage-room-card,
+  .heritage-room-thumb img {
+    transition: none !important;
+    animation: none !important;
   }
 }

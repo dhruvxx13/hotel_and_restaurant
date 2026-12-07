@@ -3,8 +3,7 @@ import React from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import './Navbar.css';
 
-export default function Navbar({ t }) {
-
+export default function Navbar({ onNavigate }) {
   const navItems = [
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
@@ -19,14 +18,13 @@ export default function Navbar({ t }) {
 
   return (
     <nav className="navbar">
-
       <div className="nav-links">
-
         {navItems.map((item) => (
           <NavLink
             key={item.path}
             to={item.path}
             end={item.path === '/'}
+            onClick={onNavigate}
             className={({ isActive }) =>
               `nav-link ${isActive ? 'active' : ''}`
             }
@@ -34,13 +32,15 @@ export default function Navbar({ t }) {
             {item.name}
           </NavLink>
         ))}
-
       </div>
 
-      <Link to="/booking" className="book-btn">
+      <Link
+        to="/booking"
+        className="book-btn"
+        onClick={onNavigate}
+      >
         BOOK NOW
       </Link>
-
     </nav>
   );
 }

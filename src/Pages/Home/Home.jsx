@@ -9,7 +9,15 @@ import './Home.css';
 function HighlightIcon({ id }) {
   if (id === 'location') {
     return (
-      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        width="26"
+        height="26"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        aria-hidden="true"
+      >
         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
         <circle cx="12" cy="10" r="3" />
       </svg>
@@ -18,7 +26,15 @@ function HighlightIcon({ id }) {
 
   if (id === 'restaurant') {
     return (
-      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        width="26"
+        height="26"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        aria-hidden="true"
+      >
         <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
         <path d="M7 2v20" />
         <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
@@ -27,7 +43,15 @@ function HighlightIcon({ id }) {
   }
 
   return (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      width="26"
+      height="26"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      aria-hidden="true"
+    >
       <path d="M2 4v16" />
       <path d="M2 8h18a2 2 0 0 1 2 2v10" />
       <path d="M2 17h20" />
@@ -40,115 +64,110 @@ export default function Home({ t, language }) {
   const [heroIndex, setHeroIndex] = useState(0);
   const [activeDishCat, setActiveDishCat] = useState('all');
 
-  const heroImages = images.heroSlides;
+  const heroImages = images?.heroSlides || [];
   const featuredRooms = rooms.slice(0, 3);
 
   const allDishes = menuCategories.flatMap((cat) =>
     cat.items.map((item) => ({
       ...item,
       categoryId: cat.id,
-      categoryName: cat[language],
+      categoryName: cat[language] || cat.en,
     }))
   );
 
   const visibleDishes =
     activeDishCat === 'all'
       ? allDishes.slice(0, 6)
-      : allDishes.filter((d) => d.categoryId === activeDishCat);
+      : allDishes.filter((dish) => dish.categoryId === activeDishCat);
 
   useEffect(() => {
+    if (heroImages.length <= 1) {
+      setHeroIndex(0);
+      return undefined;
+    }
+
     const heroTimer = setInterval(() => {
-      setHeroIndex((prev) => (prev + 1) % heroImages.length);
+      setHeroIndex((previous) => (previous + 1) % heroImages.length);
     }, 6500);
 
     return () => clearInterval(heroTimer);
   }, [heroImages.length]);
 
+  const currentHeroImage = heroImages.length
+    ? heroImages[heroIndex % heroImages.length]
+    : '';
+
   return (
     <>
-      {/* 1. Asymmetric Editorial Hero */}
+      {/* 1. HERO SECTION */}
       <section
         id="home"
         className="hero"
-        style={{ backgroundImage: `url('${heroImages[heroIndex]}')` }}
+        style={{
+          backgroundImage: currentHeroImage
+            ? `url("${currentHeroImage}")`
+            : 'none',
+        }}
       >
         <div className="hero-overlay" />
 
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <span className="hero-eyebrow">
-              {t.hero.eyebrow}
+              HOTEL &amp; RESTAURANT · MANDVI, GUJARAT
             </span>
 
             <h1>
-              {t.hero.headlineLead}
+              Comfortable Stays
               <br />
-              {t.hero.headlineMid}{' '}
-              <span className="hero-highlight">
-                {t.hero.headlineAccent}
-              </span>
+              &amp; Delicious Dining
+              <br />
+              at <span className="hero-highlight">Elite Escape</span>
             </h1>
 
-            <p>{t.hero.subtitle}</p>
+            <p className="hero-description">
+              Experience a welcoming stay and enjoy delicious dining at
+              Elite Escape Hotel &amp; Restaurant. Discover comfort,
+              quality food and warm hospitality in Mandvi, Gujarat.
+            </p>
 
             <div className="hero-buttons">
               <Link className="btn btn-amber" to="/rooms">
-                {t.hero.primaryBtn}
+                BOOK YOUR STAY
                 <span aria-hidden="true">→</span>
               </Link>
 
               <Link className="btn btn-outline-light" to="/menu">
-                {t.hero.secondaryBtn}
+                EXPLORE MENU
               </Link>
             </div>
 
-            <div className="hero-stats" aria-label="Property highlights">
-              {t.hero.stats.map((s) => (
-                <div className="hero-stat-item" key={s.label}>
-                  <strong>{s.value}</strong>
-                  <span>{s.label}</span>
-                </div>
-              ))}
+            <div className="hero-stats" aria-label="Our services">
+              <div className="hero-stat-item">
+                <strong>Hotel</strong>
+                <span>Comfortable Stays</span>
+              </div>
+
+              <div className="hero-stat-item">
+                <strong>Dining</strong>
+                <span>Restaurant</span>
+              </div>
+
+              <div className="hero-stat-item">
+                <strong>Service</strong>
+                <span>Warm Hospitality</span>
+              </div>
             </div>
           </div>
-
-          <aside
-            className="hero-crest-card"
-            aria-label="Elite Escape Crest & Hours"
-          >
-            <div className="hero-crest-ring">
-              <img
-                src="/Logo.png"
-                alt="Elite Escape Logo"
-              />
-            </div>
-
-            <p className="hero-crest-caption">
-              Aravalli Foothills · Udaipur, Rajasthan
-            </p>
-
-            <div className="hero-crest-hours">
-              <span>Check-in 14:00</span>
-              <span>·</span>
-              <span>Dining 07:30 – 23:00</span>
-            </div>
-
-            <Link
-              className="btn btn-amber btn-sm hero-crest-link"
-              to="/menu"
-            >
-              Upload &amp; Browse Menu Photos
-            </Link>
-          </aside>
         </div>
       </section>
 
-      {/* 2. Quick Availability Strip */}
+      {/* 2. QUICK BOOKING STRIP */}
       <section className="home-booking-strip bg-heritage-pattern">
         <BookingBar t={t} language={language} />
       </section>
 
-      {/* 3. Signature Hospitality Pillars */}
+      {/* 3. HOSPITALITY HIGHLIGHTS */}
       <section className="highlights-section bg-heritage-pattern">
         <div className="wrap">
           <div className="highlights-grid">
@@ -166,7 +185,7 @@ export default function Home({ t, language }) {
         </div>
       </section>
 
-      {/* 4. Menu & Dish Photography Showcase */}
+      {/* 4. MENU & DISH SHOWCASE */}
       <section className="section section-white">
         <div className="wrap">
           <div className="section-header-center">
@@ -207,41 +226,46 @@ export default function Home({ t, language }) {
                 }`}
                 onClick={() => setActiveDishCat(cat.id)}
               >
-                {cat[language]}
+                {cat[language] || cat.en}
               </button>
             ))}
           </div>
 
           <div className="home-dish-grid">
-            {visibleDishes.map((dish) => (
-              <article
-                className="home-dish-card"
-                key={`${dish.categoryId}-${dish.en.name}`}
-              >
-                <div className="home-dish-photo">
-                  <img
-                    src={dish.photo}
-                    alt={dish[language].name}
-                    loading="lazy"
-                  />
+            {visibleDishes.map((dish) => {
+              const dishInfo = dish[language] || dish.en;
 
-                  <span className="home-dish-badge">
-                    {dish.categoryName}
-                  </span>
-                </div>
+              return (
+                <article
+                  className="home-dish-card"
+                  key={`${dish.categoryId}-${dish.en.name}`}
+                >
+                  <div className="home-dish-photo">
+                    <img
+                      src={dish.photo}
+                      alt={dishInfo.name}
+                      loading="lazy"
+                    />
 
-                <div className="home-dish-body">
-                  <div className="home-dish-top">
-                    <h3>{dish[language].name}</h3>
-                    <span className="home-dish-price">
-                      ₹{dish.price}
+                    <span className="home-dish-badge">
+                      {dish.categoryName}
                     </span>
                   </div>
 
-                  <p>{dish[language].desc}</p>
-                </div>
-              </article>
-            ))}
+                  <div className="home-dish-body">
+                    <div className="home-dish-top">
+                      <h3>{dishInfo.name}</h3>
+
+                      <span className="home-dish-price">
+                        ₹{dish.price}
+                      </span>
+                    </div>
+
+                    <p>{dishInfo.desc}</p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
           <div className="home-section-cta">
@@ -253,13 +277,14 @@ export default function Home({ t, language }) {
         </div>
       </section>
 
-      {/* 5. The Elite Escape Signature Experience */}
+      {/* 5. SIGNATURE EXPERIENCE */}
       <section className="section section-alt experience-section">
         <div className="wrap split experience-grid">
           <div className="experience-media">
             <img
               src={images.dining}
-              alt="Elite Escape multi-cuisine courtyard dining room"
+              alt="Elite Escape Hotel and Restaurant dining area"
+              loading="lazy"
             />
 
             <div className="excellence-badge">
@@ -279,10 +304,7 @@ export default function Home({ t, language }) {
             <p className="body-copy">{t.experience.p1}</p>
             <p className="body-copy">{t.experience.p2}</p>
 
-            <Link
-              className="btn btn-amber experience-cta"
-              to="/menu"
-            >
+            <Link className="btn btn-amber experience-cta" to="/menu">
               {t.experience.cta}
               <span aria-hidden="true">→</span>
             </Link>
@@ -290,7 +312,7 @@ export default function Home({ t, language }) {
         </div>
       </section>
 
-      {/* 6. Suites & Private Villas */}
+      {/* 6. ROOMS & STAYS */}
       <section className="section bg-heritage-pattern">
         <div className="wrap">
           <div className="section-header-center">
@@ -305,13 +327,10 @@ export default function Home({ t, language }) {
 
           <div className="cards">
             {featuredRooms.map((room) => {
-              const info = room[language];
+              const info = room[language] || room.en;
 
               return (
-                <article
-                  className="heritage-room-card"
-                  key={room.id}
-                >
+                <article className="heritage-room-card" key={room.id}>
                   <div className="heritage-room-thumb">
                     <img
                       src={room.image}
@@ -356,10 +375,7 @@ export default function Home({ t, language }) {
           </div>
 
           <div className="home-section-cta">
-            <Link
-              className="btn btn-amber btn-pill"
-              to="/rooms"
-            >
+            <Link className="btn btn-amber btn-pill" to="/rooms">
               {t.roomsSection.viewAll}
               <span aria-hidden="true">→</span>
             </Link>
@@ -367,11 +383,10 @@ export default function Home({ t, language }) {
         </div>
       </section>
 
-      {/* 7. Guest Testimonials */}
+      {/* 7. GUEST TESTIMONIALS */}
       <section className="home-testimonial-section">
         <Testimonial t={t} />
       </section>
-
     </>
   );
 }

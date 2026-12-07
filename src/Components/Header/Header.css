@@ -1,55 +1,46 @@
 
-/* ================================
-   FIXED HEADER
-================================ */
+/* HEADER */
 
 .header {
   width: 100%;
   height: 82px;
-  position: fixed !important;
+  position: fixed;
   top: 0;
   left: 0;
-  right: 0;
   z-index: 99999;
-
-  background: rgba(250, 247, 240, 0.97);
+  background: rgba(250, 247, 240, 0.98);
   backdrop-filter: blur(12px);
-
   border-bottom: 2px solid var(--accent);
   box-shadow: 0 4px 20px rgba(34, 21, 13, 0.08);
 }
 
-/* Header content */
 .header .wrap {
   max-width: 1200px;
-  width: 90%;
+  width: 92%;
   height: 100%;
   margin: auto;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  position: relative;
 }
 
-/* ================================
-   BRAND LOGO
-================================ */
+/* LOGO */
 
 .brand {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  min-height: 44px;
-
   text-decoration: none;
   color: #222;
+  min-height: 44px;
 }
 
 .brand-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .brand-crest {
@@ -57,11 +48,9 @@
   height: 56px;
   border-radius: 50%;
   overflow: hidden;
-
-  background: #ffffff;
+  background: #fff;
   border: 2px solid var(--accent);
   box-shadow: 0 3px 10px rgba(34, 21, 13, 0.14);
-
   flex-shrink: 0;
   display: grid;
   place-items: center;
@@ -71,7 +60,6 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transform: scale(1.06);
 }
 
 .brand-stack {
@@ -79,6 +67,7 @@
   flex-direction: column;
   line-height: 1.05;
   gap: 4px;
+  white-space: nowrap;
 }
 
 .brand-stack strong {
@@ -86,73 +75,164 @@
   font-size: 1.45rem;
   font-weight: 700;
   color: var(--primary);
-  letter-spacing: 0.2px;
 }
 
 .brand-stack small {
   font-family: var(--font-body);
   font-size: 0.65rem;
   font-weight: 700;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
+  letter-spacing: 1.5px;
   color: var(--accent-dark);
-  margin-top: 4px;
 }
 
-/* Inverse Logo */
-.brand-wrap.inverse .brand-crest {
-  width: 62px;
-  height: 62px;
-  border-color: var(--accent);
+/* NAVIGATION WRAPPER */
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+  min-width: 0;
 }
 
-.brand-wrap.inverse .brand-stack strong {
-  font-size: 1.7rem;
-  color: #f4d898;
+/* HAMBURGER */
+
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
 
-.brand-wrap.inverse .brand-stack small {
-  color: #e2d8c7;
+.menu-toggle span {
+  display: block;
+  width: 21px;
+  height: 2px;
+  background: var(--primary);
+  border-radius: 5px;
+  transition: 0.3s ease;
 }
 
-/* ================================
-   PAGE CONTENT SPACING
-================================ */
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* BODY SPACING */
 
 body {
   padding-top: 82px;
 }
 
-/* ================================
-   MOBILE RESPONSIVE
-================================ */
+/* TABLET AND MOBILE */
 
-@media (max-width: 768px) {
+@media (max-width: 1050px) {
   .header {
     height: 72px;
   }
 
   .header .wrap {
-    width: 95%;
-    min-height: 72px;
+    width: 94%;
     gap: 10px;
   }
 
   .brand-crest {
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
   }
 
   .brand-stack strong {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
   }
 
   .brand-stack small {
-    font-size: 0.55rem;
-    letter-spacing: 1.2px;
+    font-size: 0.53rem;
+    letter-spacing: 1px;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* MOBILE DROPDOWN */
+
+  .header-nav {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: calc(100vh - 85px);
+    overflow-y: auto;
+    display: block;
+    background: #faf7f0;
+    border: 1px solid rgba(177, 135, 65, 0.35);
+    border-top: 3px solid #C49A45;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: 0.25s ease;
+  }
+
+  .header-nav.menu-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
   }
 
   body {
     padding-top: 72px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .header .wrap {
+    width: 94%;
+  }
+
+  .brand-crest {
+    width: 42px;
+    height: 42px;
+  }
+
+  .brand-wrap {
+    gap: 6px;
+  }
+
+  .brand-stack strong {
+    font-size: 1.05rem;
+  }
+
+  .brand-stack small {
+    font-size: 0.46rem;
+    letter-spacing: 0.7px;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
   }
 }

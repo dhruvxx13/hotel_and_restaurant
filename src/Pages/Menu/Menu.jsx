@@ -1,674 +1,324 @@
-
-import React, { useEffect, useRef, useState } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
-
-import PageHero from '../../Components/PageHero/PageHero';
-import { images, menuCategories } from '../Data/siteData';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { menuCategories } from '../Data/siteData';
 import './Menu.css';
 
-const STORAGE_KEY = 'elite_escape_custom_menu_items_v1';
+// Category & Dish ke naam ke hisaab se related high-res vegetarian photos
+const RELATED_FOOD_PHOTOS = {
+  tandoori:
+    'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=85',
+  paneer:
+    'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=85',
+  curry:
+    'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=85',
+  dal:
+    'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=85',
+  biryani:
+    'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=85',
+  pasta:
+    'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=900&q=85',
+  pizza:
+    'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85',
+  chinese:
+    'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=85',
+  manchurian:
+    'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=900&q=85',
+  breakfast:
+    'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=85',
+  chai:
+    'https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=900&q=85',
+  dessert:
+    'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=85',
+  sweet:
+    'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85',
+  mocktail:
+    'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=85',
+  lassi:
+    'https://images.unsplash.com/photo-1571006682889-7e6416645168?auto=format&fit=crop&w=900&q=85',
+  default:
+    'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=85',
+};
 
-function readStoredDishes() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch {
-    return [];
+const getRelatedPhoto = (title = '', categoryTitle = '') => {
+  const text = `${title} ${categoryTitle}`.toLowerCase();
+
+  if (text.includes('tandoor') || text.includes('tikka') || text.includes('kebab')) {
+    return RELATED_FOOD_PHOTOS.tandoori;
   }
-}
+  if (text.includes('paneer') || text.includes('kofta')) {
+    return RELATED_FOOD_PHOTOS.paneer;
+  }
+  if (text.includes('biryani') || text.includes('pulao') || text.includes('rice')) {
+    return RELATED_FOOD_PHOTOS.biryani;
+  }
+  if (text.includes('dal') || text.includes('kadhi')) {
+    return RELATED_FOOD_PHOTOS.dal;
+  }
+  if (text.includes('main course') || text.includes('curry') || text.includes('masala') || text.includes('sabzi')) {
+    return RELATED_FOOD_PHOTOS.curry;
+  }
+  if (text.includes('pizza') || text.includes('garlic bread')) {
+    return RELATED_FOOD_PHOTOS.pizza;
+  }
+  if (text.includes('pasta') || text.includes('italian') || text.includes('penne') || text.includes('alfredo')) {
+    return RELATED_FOOD_PHOTOS.pasta;
+  }
+  if (text.includes('manchurian') || text.includes('spring roll') || text.includes('chilli')) {
+    return RELATED_FOOD_PHOTOS.manchurian;
+  }
+  if (text.includes('chinese') || text.includes('oriental') || text.includes('noodle') || text.includes('hakka')) {
+    return RELATED_FOOD_PHOTOS.chinese;
+  }
+  if (text.includes('chai') || text.includes('tea') || text.includes('coffee')) {
+    return RELATED_FOOD_PHOTOS.chai;
+  }
+  if (text.includes('breakfast') || text.includes('dosa') || text.includes('idli') || text.includes('poha') || text.includes('paratha')) {
+    return RELATED_FOOD_PHOTOS.breakfast;
+  }
+  if (text.includes('gulab') || text.includes('jalebi') || text.includes('rasmalai') || text.includes('halwa') || text.includes('sweet')) {
+    return RELATED_FOOD_PHOTOS.sweet;
+  }
+  if (text.includes('dessert') || text.includes('brownie') || text.includes('ice cream') || text.includes('cake')) {
+    return RELATED_FOOD_PHOTOS.dessert;
+  }
+  if (text.includes('lassi') || text.includes('shake') || text.includes('smoothie')) {
+    return RELATED_FOOD_PHOTOS.lassi;
+  }
+  if (text.includes('mocktail') || text.includes('beverage') || text.includes('cooler') || text.includes('mojito') || text.includes('drink')) {
+    return RELATED_FOOD_PHOTOS.mocktail;
+  }
 
-function resizeImageToDataUrl(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
+  return RELATED_FOOD_PHOTOS.default;
+};
 
-    reader.onerror = () =>
-      reject(new Error('Could not read selected file.'));
+const getCategoryName = (category, language = 'en') => {
+  if (!category) return 'Our Special Selection';
 
-    reader.onload = () => {
-      const img = new Image();
+  const translated = category[language];
 
-      img.onerror = () =>
-        reject(new Error('Invalid image file.'));
+  if (translated && typeof translated === 'object') {
+    return translated.name || category.en?.name || category.id || 'Menu';
+  }
 
-      img.onload = () => {
-        const maxDim = 900;
-        const scale = Math.min(
-          1,
-          maxDim / Math.max(img.width, img.height)
+  if (typeof translated === 'string') {
+    return translated;
+  }
+
+  return category.en?.name || category.en || category.id || 'Menu';
+};
+
+const getDishName = (item, language = 'en') => {
+  return (
+    item?.[language]?.name ||
+    item?.en?.name ||
+    item?.name ||
+    'Vegetarian Dish'
+  );
+};
+
+const getDishDescription = (item, language = 'en') => {
+  return (
+    item?.[language]?.desc ||
+    item?.en?.desc ||
+    item?.desc ||
+    'Freshly prepared with quality ingredients.'
+  );
+};
+
+export default function Menu({
+  t,
+  language = 'en',
+  standalone = true
+}) {
+  const categories = Array.isArray(menuCategories) ? menuCategories : [];
+  const [selectedCategory, setSelectedCategory] = useState('all');
+
+  if (!categories.length) {
+    return (
+      <section className="menu-empty">
+        <h2>Menu is currently unavailable</h2>
+        <p>Please add menu categories in siteData.jsx.</p>
+      </section>
+    );
+  }
+
+  const visibleCategories =
+    selectedCategory === 'all'
+      ? categories
+      : categories.filter(
+          (cat, idx) => (cat.id || String(idx)) === selectedCategory
         );
-
-        const canvas = document.createElement('canvas');
-
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-        resolve(canvas.toDataURL('image/jpeg', 0.82));
-      };
-
-      img.src = reader.result;
-    };
-
-    reader.readAsDataURL(file);
-  });
-}
-
-export default function Menu({ t, language, standalone = true }) {
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const paramCategory = searchParams.get('category');
-
-  const [activeCategory, setActiveCategory] = useState(
-    menuCategories.some((c) => c.id === paramCategory)
-      ? paramCategory
-      : menuCategories[0].id
-  );
-
-  const [customDishes, setCustomDishes] = useState(readStoredDishes);
-  const [uploadOpen, setUploadOpen] = useState(false);
-
-  const [dishCategory, setDishCategory] = useState(
-    menuCategories.some((c) => c.id === paramCategory)
-      ? paramCategory
-      : menuCategories[0].id
-  );
-
-  const [dishName, setDishName] = useState('');
-  const [dishPrice, setDishPrice] = useState('');
-  const [dishTag, setDishTag] = useState("Chef's Special");
-  const [dishDesc, setDishDesc] = useState('');
-  const [dishPhoto, setDishPhoto] = useState('');
-
-  const [uploadError, setUploadError] = useState('');
-  const [uploadSuccess, setUploadSuccess] = useState('');
-
-  const fileInputRef = useRef(null);
-
-  const [resDate, setResDate] = useState(
-    new Date().toISOString().split('T')[0]
-  );
-
-  const [resTime, setResTime] = useState('19:30');
-  const [resGuests, setResGuests] = useState('2');
-
-  const [resSeating, setResSeating] = useState(
-    t.menu.seatingOptions[0]
-  );
-
-  const [resName, setResName] = useState('');
-  const [resRef, setResRef] = useState('');
-
-  const m = t.menu;
-
-  useEffect(() => {
-    if (
-      paramCategory &&
-      menuCategories.some((c) => c.id === paramCategory)
-    ) {
-      setActiveCategory(paramCategory);
-      setDishCategory(paramCategory);
-    }
-  }, [paramCategory]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(customDishes)
-      );
-    } catch {
-      console.warn('Unable to save custom dishes.');
-    }
-  }, [customDishes]);
-
-  const currentMenu =
-    menuCategories.find((cat) => cat.id === activeCategory) ||
-    menuCategories[0];
-
-  const categoryCustomItems = customDishes.filter(
-    (item) => item.categoryId === activeCategory
-  );
-
-  const combinedItems = [
-    ...categoryCustomItems,
-    ...currentMenu.items
-  ];
-
-  const handleSelectCategory = (id) => {
-    setActiveCategory(id);
-    setDishCategory(id);
-
-    if (standalone) {
-      setSearchParams({ category: id });
-    }
-  };
-
-  const handlePhotoChange = async (e) => {
-    const file = e.target.files?.[0];
-
-    setUploadError('');
-    setUploadSuccess('');
-
-    if (!file) return;
-
-    if (!file.type.startsWith('image/')) {
-      setUploadError(
-        'Please select a valid image file (JPG, PNG, or WebP).'
-      );
-      return;
-    }
-
-    try {
-      const dataUrl = await resizeImageToDataUrl(file);
-      setDishPhoto(dataUrl);
-    } catch (err) {
-      setUploadError(
-        err.message || 'Unable to process image.'
-      );
-    }
-  };
-
-  const handleUploadSubmit = (e) => {
-    e.preventDefault();
-
-    setUploadError('');
-    setUploadSuccess('');
-
-    if (!dishPhoto) {
-      setUploadError('Please upload a dish photo first.');
-      return;
-    }
-
-    const newItem = {
-      id: `custom-${Date.now()}`,
-      categoryId: dishCategory,
-      price: Number(dishPrice) || 550,
-      tagEn: dishTag.trim() || 'Uploaded Special',
-      photo: dishPhoto,
-      custom: true,
-      en: {
-        name: dishName.trim(),
-        desc:
-          dishDesc.trim() ||
-          'Freshly prepared kitchen specialty uploaded to the Elite Escape menu.'
-      }
-    };
-
-    setCustomDishes((prev) => [newItem, ...prev]);
-
-    setActiveCategory(dishCategory);
-
-    if (standalone) {
-      setSearchParams({ category: dishCategory });
-    }
-
-    setDishName('');
-    setDishPrice('');
-    setDishDesc('');
-    setDishPhoto('');
-
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
-
-    setUploadSuccess(
-      'Dish photo uploaded and added to the menu!'
-    );
-  };
-
-  const handleRemoveCustom = (id) => {
-    setCustomDishes((prev) =>
-      prev.filter((item) => item.id !== id)
-    );
-  };
-
-  const handleTableSubmit = (e) => {
-    e.preventDefault();
-
-    setResRef(
-      `EE-TBL-${Math.floor(1000 + Math.random() * 9000)}`
-    );
-  };
 
   return (
     <>
-      {standalone && (
-        <PageHero
-          tag={m.tag}
-          title={m.title}
-          subtitle={m.subtitle}
-          image={images.dining}
-        />
-      )}
+      <section className="mb-menu-section" id="menu">
+        <div className="mb-menu-container">
+          {/* TOP EDITORIAL HEADER */}
+          <header className="mb-menu-header">
+            <span className="mb-menu-eyebrow">
+              <span />
+              PURE VEGETARIAN RESTAURANT
+              <span />
+            </span>
 
-      <section id="menu" className="section bg-heritage-pattern">
-        <div className="wrap">
+            <h1>Our Vegetarian Menu</h1>
 
-          <div className="section-header-center">
-            <span className="eyebrow">{m.tag}</span>
-            <h2>{m.title}</h2>
-            <div className="title-bar" />
-            <p>{m.subtitle}</p>
-          </div>
+            <div className="mb-menu-divider" />
 
-          <div className="menu-toolbar">
+            <p>
+              Explore delicious pure vegetarian dishes, fresh ingredients,
+              and signature flavours crafted for every occasion.
+            </p>
 
-            <div
-              className="menu-tabs"
-              role="tablist"
-              aria-label="Menu categories"
-            >
-              {menuCategories.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeCategory === cat.id}
-                  className={`menu-tab ${
-                    activeCategory === cat.id ? 'active' : ''
-                  }`}
-                  onClick={() => handleSelectCategory(cat.id)}
-                >
-                  {cat[language]}
-                </button>
-              ))}
+            <div className="mb-pure-veg-badge">
+              <span className="veg-symbol">
+                <span />
+              </span>
+              100% PURE VEGETARIAN & JAIN OPTIONS
             </div>
+          </header>
 
+          {/* CATEGORY FILTER BAR */}
+          <nav className="mb-category-bar" aria-label="Menu categories">
             <button
               type="button"
-              className="btn btn-amber menu-upload-toggle"
-              aria-expanded={uploadOpen}
-              onClick={() => {
-                setUploadOpen((prev) => !prev);
-                setUploadSuccess('');
-                setUploadError('');
-              }}
+              className={selectedCategory === 'all' ? 'active' : ''}
+              onClick={() => setSelectedCategory('all')}
             >
-              {uploadOpen
-                ? 'Close Photo Upload'
-                : '+ Upload Menu Photo'}
+              All Specialties
             </button>
 
-          </div>
+            {categories.map((category, index) => {
+              const catKey = category.id || String(index);
+              return (
+                <button
+                  type="button"
+                  key={catKey}
+                  className={selectedCategory === catKey ? 'active' : ''}
+                  onClick={() => setSelectedCategory(catKey)}
+                >
+                  {getCategoryName(category, language)}
+                </button>
+              );
+            })}
+          </nav>
 
-          {uploadOpen && (
-            <form
-              className="menu-upload-panel"
-              onSubmit={handleUploadSubmit}
-            >
+          {/* MENU SECTIONS */}
+          <div className="mb-menu-sections">
+            {visibleCategories.map((category, catIdx) => {
+              const catName = getCategoryName(category, language);
+              const catEnglishName = category.en?.name || category.id || catName;
+              const categoryPhoto =
+                category.image || getRelatedPhoto('', catEnglishName);
+              const dishes = Array.isArray(category.items)
+                ? category.items
+                : [];
 
-              <div className="menu-upload-header">
-                <div>
-                  <h3>Upload New Menu Photo</h3>
-                  <p>
-                    Add a dish photo from your phone, tablet,
-                    or desktop. Saved locally for instant preview.
-                  </p>
-                </div>
-              </div>
+              return (
+                <div
+                  className="mb-category-block"
+                  key={category.id || catIdx}
+                >
+                  {/* CATEGORY BANNER HEADER */}
+                  <div className="mb-category-head">
+                    <div className="mb-category-title-wrap">
+                      <span className="mb-category-tag">OUR SELECTION</span>
+                      <h2>{catName}</h2>
+                      <p>
+                        A celebration of fresh ingredients, traditional
+                        flavours and carefully prepared vegetarian cuisine.
+                      </p>
+                    </div>
 
-              <div className="menu-upload-grid">
-
-                <div className="menu-upload-dropzone">
-
-                  <label
-                    htmlFor="dish-photo-input"
-                    className="dropzone-label"
-                  >
-                    {dishPhoto ? (
+                    <div className="mb-category-thumb">
                       <img
-                        src={dishPhoto}
-                        alt="Uploaded dish preview"
-                        className="dropzone-preview"
+                        src={categoryPhoto}
+                        alt={catName}
+                        onError={(e) => {
+                          e.currentTarget.src = RELATED_FOOD_PHOTOS.default;
+                        }}
                       />
-                    ) : (
-                      <div className="dropzone-placeholder">
-                        <span className="dropzone-icon">
-                          📷
-                        </span>
-                        <strong>
-                          Choose or Capture Dish Photo
-                        </strong>
-                        <small>
-                          JPG, PNG or WebP from any device
-                        </small>
-                      </div>
-                    )}
-                  </label>
-
-                  <input
-                    ref={fileInputRef}
-                    id="dish-photo-input"
-                    type="file"
-                    accept="image/*"
-                    onChange={handlePhotoChange}
-                    className="sr-file-input"
-                  />
-
-                </div>
-
-                <div className="menu-upload-fields">
-
-                  <div className="form-field">
-                    <label htmlFor="upload-cat">
-                      Category
-                    </label>
-
-                    <select
-                      id="upload-cat"
-                      value={dishCategory}
-                      onChange={(e) =>
-                        setDishCategory(e.target.value)
-                      }
-                    >
-                      {menuCategories.map((cat) => (
-                        <option key={cat.id} value={cat.id}>
-                          {cat[language]}
-                        </option>
-                      ))}
-                    </select>
+                    </div>
                   </div>
 
-                  <div className="form-field">
-                    <label htmlFor="upload-name">
-                      Dish Name
-                    </label>
+                  {/* 2-COLUMN DISHES GRID */}
+                  {dishes.length > 0 ? (
+                    <div className="mb-dishes-grid">
+                      {dishes.map((item, dishIdx) => {
+                        const dishEnglishName =
+                          item?.en?.name || item?.name || '';
+                        const dishPhoto =
+                          item.photo ||
+                          getRelatedPhoto(dishEnglishName, catEnglishName);
 
-                    <input
-                      id="upload-name"
-                      required
-                      placeholder="e.g. Royal Dal Baati Platter"
-                      value={dishName}
-                      onChange={(e) =>
-                        setDishName(e.target.value)
-                      }
-                    />
-                  </div>
+                        return (
+                          <article
+                            className="mb-dish-card"
+                            key={item.id || `${catIdx}-${dishIdx}`}
+                          >
+                            <div className="mb-dish-img">
+                              <img
+                                src={dishPhoto}
+                                alt={getDishName(item, language)}
+                                loading="lazy"
+                                onError={(e) => {
+                                  e.currentTarget.src = categoryPhoto;
+                                }}
+                              />
+                            </div>
 
-                  <div className="form-field">
-                    <label htmlFor="upload-price">
-                      Price (₹)
-                    </label>
+                            <div className="mb-dish-body">
+                              <div className="mb-dish-top">
+                                <h3>{getDishName(item, language)}</h3>
+                                <span className="mb-dish-dots" />
+                                <strong className="mb-dish-price">
+                                  ₹{item.price ?? '—'}
+                                </strong>
+                              </div>
 
-                    <input
-                      id="upload-price"
-                      type="number"
-                      min="50"
-                      required
-                      placeholder="650"
-                      value={dishPrice}
-                      onChange={(e) =>
-                        setDishPrice(e.target.value)
-                      }
-                    />
-                  </div>
+                              <p className="mb-dish-desc">
+                                {getDishDescription(item, language)}
+                              </p>
 
-                  <div className="form-field">
-                    <label htmlFor="upload-tag">
-                      Label / Tag
-                    </label>
-
-                    <input
-                      id="upload-tag"
-                      placeholder="Chef's Special"
-                      value={dishTag}
-                      onChange={(e) =>
-                        setDishTag(e.target.value)
-                      }
-                    />
-                  </div>
-
-                  <div className="form-field full">
-                    <label htmlFor="upload-desc">
-                      Short Description
-                    </label>
-
-                    <textarea
-                      id="upload-desc"
-                      rows="2"
-                      placeholder="Key ingredients and serving style..."
-                      value={dishDesc}
-                      onChange={(e) =>
-                        setDishDesc(e.target.value)
-                      }
-                    />
-                  </div>
-
-                  <div className="form-field full upload-submit-row">
-
-                    <button
-                      type="submit"
-                      className="btn btn-espresso"
-                    >
-                      Save Dish to Menu
-                    </button>
-
-                    {uploadError && (
-                      <p className="upload-error" role="alert">
-                        {uploadError}
-                      </p>
-                    )}
-
-                    {uploadSuccess && (
-                      <p className="notice" role="status">
-                        {uploadSuccess}
-                      </p>
-                    )}
-
-                  </div>
-                </div>
-              </div>
-            </form>
-          )}
-
-          <div className="menu-grid">
-
-            {combinedItems.map((item) => (
-              <article
-                className="menu-item"
-                key={item.id || `${activeCategory}-${item.en.name}`}
-              >
-
-                <div className="menu-item-photo">
-                  <img
-                    src={item.photo || currentMenu.image}
-                    alt={item[language].name}
-                    loading="lazy"
-                  />
-
-                  <span className="menu-tag">
-                    {item.tagEn}
-                  </span>
-                </div>
-
-                <div className="menu-item-body">
-
-                  <div className="menu-item-head">
-                    <h3>{item[language].name}</h3>
-                    <span className="menu-price">
-                      ₹{item.price}
-                    </span>
-                  </div>
-
-                  <p>{item[language].desc}</p>
-
-                  {item.custom && (
-                    <button
-                      type="button"
-                      className="menu-remove-btn"
-                      onClick={() => handleRemoveCustom(item.id)}
-                    >
-                      Remove uploaded photo
-                    </button>
+                              <span className="mb-dish-veg">
+                                <span className="veg-symbol small">
+                                  <span />
+                                </span>
+                                {item.tagEn || 'Pure Vegetarian'}
+                              </span>
+                            </div>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <p className="mb-no-dishes">
+                      Dishes will be added soon.
+                    </p>
                   )}
-
                 </div>
-              </article>
-            ))}
-
+              );
+            })}
           </div>
-
-          {!standalone && (
-            <div style={{ marginTop: 32 }}>
-              <Link className="btn" to="/menu#table-reservation">
-                {m.reserveTitle} <span>↗</span>
-              </Link>
-            </div>
-          )}
-
         </div>
       </section>
 
+      {/* RESERVATION CTA */}
       {standalone && (
-        <section
-          id="table-reservation"
-          className="page-content section-white"
-        >
+        <section className="menu-book-reservation">
+          <div className="menu-reservation-inner">
+            <span className="mb-menu-eyebrow">A TABLE AWAITS YOU</span>
 
-          <div className="wrap contact-grid">
+            <h2>Enjoy a Special Dining Experience</h2>
 
-            <div className="section-heading-left">
+            <p>
+              Join us for a memorable meal with fresh vegetarian flavours
+              and warm hospitality.
+            </p>
 
-              <span className="eyebrow">{m.tag}</span>
-              <h2>{m.reserveTitle}</h2>
-              <div className="title-bar left" />
-
-              <p className="body-copy">{m.reserveDesc}</p>
-
-              <div className="contact-details">
-                <p>
-                  <b>{t.contact.address}</b>
-                  <br />
-                  {t.contact.addressText}
-                </p>
-
-                <p>
-                  <b>{t.contact.email}</b>
-                  <br />
-                  {t.contact.emailText}
-                </p>
-              </div>
-
-            </div>
-
-            <form
-              className="contact-form"
-              onSubmit={handleTableSubmit}
-            >
-
-              <div className="form-field">
-                <label htmlFor="res-name">{m.resName}</label>
-
-                <input
-                  id="res-name"
-                  required
-                  value={resName}
-                  onChange={(e) => {
-                    setResName(e.target.value);
-                    setResRef('');
-                  }}
-                />
-              </div>
-
-              <div className="form-field">
-                <label htmlFor="res-guests">{m.resGuests}</label>
-
-                <select
-                  id="res-guests"
-                  value={resGuests}
-                  onChange={(e) => {
-                    setResGuests(e.target.value);
-                    setResRef('');
-                  }}
-                >
-                  {[1, 2, 3, 4, 5, 6, 8].map((n) => (
-                    <option key={n} value={n}>
-                      {n} {t.guest}{n > 1 ? 's' : ''}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="form-field">
-                <label htmlFor="res-date">{m.resDate}</label>
-
-                <input
-                  id="res-date"
-                  type="date"
-                  required
-                  min={new Date().toISOString().split('T')[0]}
-                  value={resDate}
-                  onChange={(e) => {
-                    setResDate(e.target.value);
-                    setResRef('');
-                  }}
-                />
-              </div>
-
-              <div className="form-field">
-                <label htmlFor="res-time">{m.resTime}</label>
-
-                <select
-                  id="res-time"
-                  value={resTime}
-                  onChange={(e) => {
-                    setResTime(e.target.value);
-                    setResRef('');
-                  }}
-                >
-                  {[
-                    '12:30',
-                    '13:30',
-                    '19:00',
-                    '19:30',
-                    '20:30',
-                    '21:30'
-                  ].map((slot) => (
-                    <option key={slot} value={slot}>
-                      {slot}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="form-field full">
-                <label htmlFor="res-seating">
-                  {m.resSeating}
-                </label>
-
-                <select
-                  id="res-seating"
-                  value={resSeating}
-                  onChange={(e) => {
-                    setResSeating(e.target.value);
-                    setResRef('');
-                  }}
-                >
-                  {m.seatingOptions.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="form-field full">
-
-                <button className="btn btn-amber" type="submit">
-                  {m.resConfirmBtn} →
-                </button>
-
-                {resRef && (
-                  <p className="notice" role="status">
-                    {m.resSuccess} {resRef} ({resDate} · {resTime})
-                  </p>
-                )}
-
-              </div>
-
-            </form>
+            <Link to="/contact" className="menu-reserve-button">
+              Reserve Your Table <span>→</span>
+            </Link>
           </div>
         </section>
       )}

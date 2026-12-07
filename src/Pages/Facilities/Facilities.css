@@ -1,71 +1,199 @@
-.facility-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+
+.facilities-section {
+  padding-top: 75px;
+  padding-bottom: 85px;
 }
 
+.facilities-heading {
+  max-width: 720px;
+  margin: 0 auto 42px;
+}
+
+.facilities-heading p {
+  line-height: 1.8;
+}
+
+/* Facility Grid */
+.facility-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+/* Facility Card */
 .facility-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  padding: 27px;
   background: var(--surface);
-  border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 14px;
+  border: 1px solid rgba(180, 140, 70, 0.2);
   border-top: 3px solid var(--accent);
-  padding: 28px;
   box-shadow: var(--shadow-md);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .facility-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-7px);
   box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
 }
 
 .facility-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 14px;
+  gap: 10px;
+  margin-bottom: 24px;
 }
 
 .facility-num {
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
   color: var(--primary);
 }
 
 .facility-hours {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
   color: var(--secondary);
   background: var(--accent-light);
-  padding: 4px 11px;
+  padding: 6px 12px;
   border-radius: 999px;
+  text-align: center;
+}
+
+.facility-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 17px;
+  border-radius: 12px;
+  background: var(--accent-light);
+  color: var(--primary);
+  font-size: 24px;
+  transition: transform 0.3s ease;
+}
+
+.facility-card:hover .facility-icon {
+  transform: rotate(8deg) scale(1.08);
 }
 
 .facility-card h3 {
-  font-size: 1.35rem;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
   font-weight: 700;
   color: var(--secondary);
-  margin: 0 0 10px;
+  margin: 0 0 11px;
 }
 
 .facility-card p {
   margin: 0;
   font-size: 0.92rem;
-  line-height: 1.65;
+  line-height: 1.75;
   color: var(--text-muted);
 }
 
+.facility-bottom-line {
+  display: block;
+  width: 35px;
+  height: 2px;
+  margin-top: auto;
+  padding-top: 0;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.facility-card:hover .facility-bottom-line {
+  width: 75px;
+}
+
+.facility-empty {
+  padding: 35px 15px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Tablet */
 @media (max-width: 1024px) {
   .facility-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .facility-card {
+    padding: 24px;
   }
 }
 
+/* Mobile */
 @media (max-width: 720px) {
+  .facilities-section {
+    padding-top: 45px;
+    padding-bottom: 55px;
+  }
+
+  .facilities-heading {
+    margin-bottom: 28px;
+  }
+
   .facility-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .facility-card {
+    min-height: auto;
+    padding: 22px;
+    border-radius: 12px;
+  }
+
+  .facility-top {
+    margin-bottom: 18px;
+  }
+
+  .facility-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 21px;
+    margin-bottom: 14px;
+  }
+
+  .facility-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .facility-card p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 380px) {
+  .facility-card {
+    padding: 18px;
+  }
+
+  .facility-hours {
+    font-size: 0.65rem;
+    padding: 5px 9px;
+  }
+}
+
+/* Touch Devices */
+@media (hover: none) {
+  .facility-card:hover {
+    transform: none;
   }
 }

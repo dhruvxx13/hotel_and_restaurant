@@ -1,10 +1,9 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../Navbar/Navbar';
 import './Header.css';
 
-// Brand Logo Component
 export function BrandMark({ inverse = false }) {
   return (
     <span className={`brand-wrap ${inverse ? 'inverse' : ''}`}>
@@ -20,17 +19,43 @@ export function BrandMark({ inverse = false }) {
   );
 }
 
-// Header Component
 export default function Header({ t }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <header className="header">
       <div className="wrap">
 
-        <Link className="brand" to="/" aria-label="Elite Escape home">
+        <Link
+          className="brand"
+          to="/"
+          aria-label="Elite Escape home"
+          onClick={closeMenu}
+        >
           <BrandMark />
         </Link>
 
-        <Navbar t={t} />
+        <div
+          className={`header-nav ${menuOpen ? 'menu-open' : ''}`}
+          id="header-navigation"
+        >
+          <Navbar t={t} onNavigate={closeMenu} />
+        </div>
+
+        <button
+          className={`menu-toggle ${menuOpen ? 'active' : ''}`}
+          type="button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="header-navigation"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
 
       </div>
     </header>
