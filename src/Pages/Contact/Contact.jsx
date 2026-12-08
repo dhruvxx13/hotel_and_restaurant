@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+
 import {
   MapPin,
   Phone,
@@ -16,7 +16,8 @@ import { images } from '../Data/siteData';
 import './Contact.css';
 
 export default function Contact({ t, standalone = true }) {
-  const c = t.contact;
+
+  const c = t?.contact || {};
 
   const [enquiryRef, setEnquiryRef] = useState('');
   const [name, setName] = useState('');
@@ -24,76 +25,48 @@ export default function Contact({ t, standalone = true }) {
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
 
-  // WHATSAPP BOOKING REQUEST
+  // CONTACT FORM SUBMIT
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    // Your WhatsApp number with India country code
-    const whatsappNumber = '918320280558';
 
     const reference = `EE-MSG-${Math.floor(
       1000 + Math.random() * 9000
     )}`;
 
-    const whatsappMessage = `
-Hello Elite Escape!
-
-I would like to make a booking enquiry.
-
-Booking Reference: ${reference}
-
-Customer Details:
-
-Name: ${name}
-Email: ${email}
-Phone: ${phone}
-
-Message:
-${message}
-
-Thank you!
-Elite Escape
-    `;
-
-    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-      whatsappMessage
-    )}`;
-
     setEnquiryRef(reference);
-
-    window.open(whatsappURL, '_blank');
   };
 
+  // CONTACT DETAILS
   const details = [
     {
       icon: MapPin,
-      title: c.address,
-      value: c.addressText,
+      title: c.address || 'Our Address',
+      value: c.addressText || 'Visit Elite Escape Hotel & Restaurant'
     },
     {
       icon: Phone,
-      title: c.phoneLabel,
-      value: c.phoneText,
+      title: c.phoneLabel || 'Phone Number',
+      value: c.phoneText || 'Contact Us'
     },
     {
       icon: Mail,
-      title: c.email,
-      value: c.emailText,
+      title: c.email || 'Email Address',
+      value: c.emailText || 'info@eliteescape.com'
     },
     {
       icon: Clock,
-      title: c.hours,
-      value: c.hoursText,
-    },
+      title: c.hours || 'Working Hours',
+      value: c.hoursText || 'Open 24 Hours'
+    }
   ];
 
   return (
     <>
       {standalone && (
         <PageHero
-          tag={c.tag}
-          title={c.title}
-          subtitle={c.subtitle}
+          tag={c.tag || 'Contact Us'}
+          title={c.title || 'Get In Touch'}
+          subtitle={c.subtitle || 'We would love to hear from you.'}
           image={images.hotel}
         />
       )}
@@ -104,15 +77,11 @@ Elite Escape
 
         <div className="contact-top">
 
-          <motion.div
-            className="contact-intro"
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
+          <div className="contact-intro">
+
             <span className="contact-eyebrow">
-              <span /> {c.tag}
+              <span></span>
+              {c.tag || 'Contact Us'}
             </span>
 
             <h2>
@@ -121,25 +90,25 @@ Elite Escape
               <em>Conversation.</em>
             </h2>
 
-            <div className="contact-line" />
+            <div className="contact-line"></div>
 
-            <p>{c.text}</p>
-          </motion.div>
+            <p>
+              {c.text ||
+                'We are always happy to assist you. Contact Elite Escape Hotel & Restaurant for any enquiries.'}
+            </p>
 
-          <motion.div
-            className="contact-side-note"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-          >
+          </div>
+
+          <div className="contact-side-note">
+
             <span>01 — GET IN TOUCH</span>
 
             <p>
               Exceptional hospitality begins with
               a simple conversation.
             </p>
-          </motion.div>
+
+          </div>
 
         </div>
 
@@ -149,15 +118,10 @@ Elite Escape
 
           {/* LEFT INFORMATION PANEL */}
 
-          <motion.div
-            className="contact-info-panel"
-            initial={{ opacity: 0, x: -35 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
+          <div className="contact-info-panel">
 
             <div className="info-heading">
+
               <span>WE WOULD LOVE TO HEAR FROM YOU</span>
 
               <h3>Connect With Us</h3>
@@ -166,21 +130,19 @@ Elite Escape
                 Have a question or planning your next visit?
                 Our team is here to help.
               </p>
+
             </div>
 
             <div className="contact-info-list">
 
               {details.map((item, index) => {
+
                 const Icon = item.icon;
 
                 return (
-                  <motion.div
+                  <div
                     className="contact-info-item"
-                    key={item.title}
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.12 }}
+                    key={index}
                   >
 
                     <div className="contact-icon">
@@ -194,33 +156,31 @@ Elite Escape
 
                     <ArrowUpRight size={17} />
 
-                  </motion.div>
+                  </div>
                 );
+
               })}
 
             </div>
 
             <div className="contact-decoration">
+
               <span>HOSPITALITY</span>
               <span>·</span>
               <span>COMFORT</span>
               <span>·</span>
               <span>EXCELLENCE</span>
+
             </div>
 
-          </motion.div>
+          </div>
 
           {/* RIGHT CONTACT FORM */}
 
-          <motion.div
-            className="contact-form-panel"
-            initial={{ opacity: 0, x: 35 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
+          <div className="contact-form-panel">
 
             <div className="form-heading">
+
               <span>02 — SEND AN ENQUIRY</span>
 
               <h3>How Can We Help?</h3>
@@ -229,6 +189,7 @@ Elite Escape
                 Fill out the form and let us know
                 how we can assist you.
               </p>
+
             </div>
 
             <form onSubmit={handleSubmit}>
@@ -238,6 +199,7 @@ Elite Escape
               <div className="contact-input-row">
 
                 <div className="luxury-field">
+
                   <label htmlFor="contact-name">
                     Your Name *
                   </label>
@@ -254,9 +216,11 @@ Elite Escape
                       setEnquiryRef('');
                     }}
                   />
+
                 </div>
 
                 <div className="luxury-field">
+
                   <label htmlFor="contact-email">
                     Email Address *
                   </label>
@@ -273,6 +237,7 @@ Elite Escape
                       setEnquiryRef('');
                     }}
                   />
+
                 </div>
 
               </div>
@@ -280,6 +245,7 @@ Elite Escape
               {/* PHONE */}
 
               <div className="luxury-field">
+
                 <label htmlFor="contact-phone">
                   Phone Number *
                 </label>
@@ -296,11 +262,13 @@ Elite Escape
                     setEnquiryRef('');
                   }}
                 />
+
               </div>
 
               {/* MESSAGE */}
 
               <div className="luxury-field">
+
                 <label htmlFor="contact-message">
                   Your Message *
                 </label>
@@ -316,6 +284,7 @@ Elite Escape
                     setEnquiryRef('');
                   }}
                 />
+
               </div>
 
               {/* SUBMIT BUTTON */}
@@ -326,8 +295,13 @@ Elite Escape
                   type="submit"
                   className="luxury-submit"
                 >
-                  <span>Send Booking Request</span>
+
+                  <span>
+                    {c.send || 'Send Enquiry'}
+                  </span>
+
                   <Send size={17} />
+
                 </button>
 
                 <span className="form-privacy">
@@ -339,27 +313,28 @@ Elite Escape
               {/* SUCCESS MESSAGE */}
 
               {enquiryRef && (
-                <motion.div
-                  className="luxury-success"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  role="status"
-                >
+
+                <div className="luxury-success" role="status">
+
                   <CheckCircle2 size={21} />
 
                   <div>
-                    <strong>WhatsApp enquiry prepared!</strong>
+
+                    <strong>Enquiry received!</strong>
 
                     <p>
                       Reference: {enquiryRef}
                     </p>
+
                   </div>
-                </motion.div>
+
+                </div>
+
               )}
 
             </form>
 
-          </motion.div>
+          </div>
 
         </div>
 
