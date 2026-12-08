@@ -21,6 +21,7 @@ export default function Booking({ t, standalone = true }) {
 
   const [error, setError] = useState('');
 
+  // HANDLE FORM INPUTS
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -32,19 +33,23 @@ export default function Booking({ t, standalone = true }) {
     setError('');
   };
 
+  // SEND BOOKING REQUEST TO WHATSAPP
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    // Validate name
     if (!form.name.trim()) {
       setError('Please enter your full name.');
       return;
     }
 
+    // Validate phone number
     if (!/^[0-9]{10}$/.test(form.phone)) {
       setError('Please enter a valid 10-digit mobile number.');
       return;
     }
 
+    // Validate dates
     if (!form.checkIn || !form.checkOut) {
       setError('Please select check-in and check-out dates.');
       return;
@@ -60,29 +65,46 @@ export default function Booking({ t, standalone = true }) {
       return;
     }
 
-    const message = `
+    // WHATSAPP NUMBER
+    const whatsappNumber = '918320280558';
+
+    // BOOKING MESSAGE
+    const whatsappMessage = `
 *New Booking Request - Elite Escape Hotel & Restaurant*
 
+*Guest Details*
+
 Name: ${form.name}
-Phone: ${form.phone}
+Mobile Number: ${form.phone}
 Email: ${form.email || 'Not provided'}
 
-Check-in: ${form.checkIn}
-Check-out: ${form.checkOut}
+*Booking Details*
+
+Check-in Date: ${form.checkIn}
+Check-out Date: ${form.checkOut}
 
 Room Type: ${form.roomType}
 Number of Rooms: ${form.rooms}
 Number of Guests: ${form.guests}
 
-Special Request: ${form.message || 'None'}
+*Special Request:*
+${form.message || 'None'}
 
 Please confirm availability and booking details.
+
+Thank you!
+Elite Escape Hotel & Restaurant
     `;
 
-    const whatsappURL =
-      `https://wa.me/918490991577?text=${encodeURIComponent(message)}`;
+    // CREATE WHATSAPP URL FIRST
+    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+      whatsappMessage
+    )}`;
 
-    window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+    // OPEN WHATSAPP
+    window.open(whatsappURL, '_blank');
+
+    setError('');
   };
 
   return (
@@ -99,10 +121,15 @@ Please confirm availability and booking details.
       <section className="section bg-heritage-pattern booking-section">
         <div className="wrap">
 
+          {/* BOOKING HEADING */}
+
           <div className="section-header-center booking-heading">
             <span className="eyebrow">Reservations</span>
+
             <h2>Reserve Your Stay</h2>
+
             <div className="title-bar"></div>
+
             <p>
               Fill in your details and send your booking request
               directly to our WhatsApp.
@@ -111,8 +138,10 @@ Please confirm availability and booking details.
 
           <div className="booking-layout">
 
-            {/* Booking Information */}
+            {/* LEFT BOOKING INFORMATION */}
+
             <div className="booking-info">
+
               <span className="eyebrow">Elite Escape</span>
 
               <h2>Your Comfort Is Our Priority</h2>
@@ -124,6 +153,7 @@ Please confirm availability and booking details.
 
               <div className="booking-info-item">
                 <span className="booking-info-icon">✦</span>
+
                 <div>
                   <strong>Comfortable Rooms</strong>
                   <p>Relax and enjoy a comfortable stay.</p>
@@ -132,6 +162,7 @@ Please confirm availability and booking details.
 
               <div className="booking-info-item">
                 <span className="booking-info-icon">✦</span>
+
                 <div>
                   <strong>Warm Hospitality</strong>
                   <p>Friendly service for a memorable experience.</p>
@@ -140,26 +171,36 @@ Please confirm availability and booking details.
 
               <div className="booking-info-item">
                 <span className="booking-info-icon">✦</span>
+
                 <div>
                   <strong>Easy Booking</strong>
-                  <p>Send your booking request directly through WhatsApp.</p>
+                  <p>
+                    Send your booking request directly through WhatsApp.
+                  </p>
                 </div>
               </div>
 
+              {/* UPDATED CONTACT NUMBER */}
+
               <div className="booking-contact">
                 <span>Need help with your booking?</span>
-                <a href="tel:+918490991577">
-                  +91 84909 91577
+
+                <a href="tel:+918320280558">
+                  +91 83202 80558
                 </a>
               </div>
+
             </div>
 
-            {/* Booking Form */}
+            {/* RIGHT BOOKING FORM */}
+
             <div className="booking-form-card">
 
               <div className="booking-form-title">
                 <span className="eyebrow">Booking Form</span>
+
                 <h2>Guest Information</h2>
+
                 <p>Please fill in all required details.</p>
               </div>
 
@@ -167,10 +208,13 @@ Please confirm availability and booking details.
 
                 <div className="booking-form-grid">
 
+                  {/* FULL NAME */}
+
                   <div className="booking-field">
                     <label htmlFor="booking-name">
                       Full Name *
                     </label>
+
                     <input
                       id="booking-name"
                       type="text"
@@ -182,10 +226,13 @@ Please confirm availability and booking details.
                     />
                   </div>
 
+                  {/* MOBILE NUMBER */}
+
                   <div className="booking-field">
                     <label htmlFor="booking-phone">
                       Mobile Number *
                     </label>
+
                     <input
                       id="booking-phone"
                       type="tel"
@@ -199,10 +246,13 @@ Please confirm availability and booking details.
                     />
                   </div>
 
+                  {/* EMAIL */}
+
                   <div className="booking-field booking-full">
                     <label htmlFor="booking-email">
                       Email Address
                     </label>
+
                     <input
                       id="booking-email"
                       type="email"
@@ -213,10 +263,13 @@ Please confirm availability and booking details.
                     />
                   </div>
 
+                  {/* CHECK-IN DATE */}
+
                   <div className="booking-field">
                     <label htmlFor="booking-checkin">
                       Check-in Date *
                     </label>
+
                     <input
                       id="booking-checkin"
                       type="date"
@@ -228,10 +281,13 @@ Please confirm availability and booking details.
                     />
                   </div>
 
+                  {/* CHECK-OUT DATE */}
+
                   <div className="booking-field">
                     <label htmlFor="booking-checkout">
                       Check-out Date *
                     </label>
+
                     <input
                       id="booking-checkout"
                       type="date"
@@ -243,27 +299,44 @@ Please confirm availability and booking details.
                     />
                   </div>
 
+                  {/* ROOM TYPE */}
+
                   <div className="booking-field">
                     <label htmlFor="booking-room">
                       Room Type *
                     </label>
+
                     <select
                       id="booking-room"
                       name="roomType"
                       value={form.roomType}
                       onChange={handleChange}
                     >
-                      <option value="Deluxe Room">Deluxe Room</option>
-                      <option value="Premium Room">Premium Room</option>
-                      <option value="Family Room">Family Room</option>
-                      <option value="Suite Room">Suite Room</option>
+                      <option value="Deluxe Room">
+                        Deluxe Room
+                      </option>
+
+                      <option value="Premium Room">
+                        Premium Room
+                      </option>
+
+                      <option value="Family Room">
+                        Family Room
+                      </option>
+
+                      <option value="Suite Room">
+                        Suite Room
+                      </option>
                     </select>
                   </div>
+
+                  {/* GUESTS */}
 
                   <div className="booking-field">
                     <label htmlFor="booking-guests">
                       Guests *
                     </label>
+
                     <select
                       id="booking-guests"
                       name="guests"
@@ -279,10 +352,13 @@ Please confirm availability and booking details.
                     </select>
                   </div>
 
+                  {/* NUMBER OF ROOMS */}
+
                   <div className="booking-field">
                     <label htmlFor="booking-rooms">
                       Number of Rooms
                     </label>
+
                     <select
                       id="booking-rooms"
                       name="rooms"
@@ -296,10 +372,13 @@ Please confirm availability and booking details.
                     </select>
                   </div>
 
+                  {/* SPECIAL REQUEST */}
+
                   <div className="booking-field booking-full">
                     <label htmlFor="booking-message">
                       Special Request
                     </label>
+
                     <textarea
                       id="booking-message"
                       name="message"
@@ -312,11 +391,15 @@ Please confirm availability and booking details.
 
                 </div>
 
+                {/* ERROR MESSAGE */}
+
                 {error && (
                   <p className="booking-error" role="alert">
                     {error}
                   </p>
                 )}
+
+                {/* WHATSAPP SUBMIT BUTTON */}
 
                 <button
                   type="submit"
@@ -332,6 +415,7 @@ Please confirm availability and booking details.
                 </p>
 
               </form>
+
             </div>
 
           </div>

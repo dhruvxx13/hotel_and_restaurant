@@ -25,15 +25,18 @@ export default function Contact({ t, standalone = true }) {
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
 
+  // CONTACT FORM SUBMIT
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const reference =
-      `EE-MSG-${Math.floor(1000 + Math.random() * 9000)}`;
+    const reference = `EE-MSG-${Math.floor(
+      1000 + Math.random() * 9000
+    )}`;
 
     setEnquiryRef(reference);
   };
 
+  // CONTACT DETAILS
   const details = [
     {
       icon: MapPin,
@@ -113,7 +116,7 @@ export default function Contact({ t, standalone = true }) {
 
         <div className="contact-layout">
 
-          {/* LEFT INFORMATION */}
+          {/* LEFT INFORMATION PANEL */}
 
           <div className="contact-info-panel">
 
