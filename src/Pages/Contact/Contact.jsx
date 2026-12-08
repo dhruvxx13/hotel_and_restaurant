@@ -1,343 +1,412 @@
 
-import React, { useState } from 'react';
+import React, { useState } from "react";
+import PageHero from "../../Components/PageHero/PageHero";
+import { images } from "../Data/siteData";
+import "./Contact.css";
 
-import {
-  MapPin,
-  Phone,
-  Mail,
-  Clock,
-  ArrowUpRight,
-  Send,
-  CheckCircle2
-} from 'lucide-react';
+export default function Contact({ standalone = true }) {
+  // Get today's date in local time
+  const getToday = () => {
+    const date = new Date();
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
 
-import PageHero from '../../Components/PageHero/PageHero';
-import { images } from '../Data/siteData';
-import './Contact.css';
+    return `${year}-${month}-${day}`;
+  };
 
-export default function Contact({ t, standalone = true }) {
+  const today = getToday();
 
-  const c = t?.contact || {};
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    checkIn: "",
+    checkOut: "",
+    roomType: "Deluxe Room",
+    guests: "2",
+    rooms: "1",
+    message: ""
+  });
 
-  const [enquiryRef, setEnquiryRef] = useState('');
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [message, setMessage] = useState('');
+  const [error, setError] = useState("");
 
-  // CONTACT FORM SUBMIT
+  // HANDLE FORM INPUTS
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setForm((prev) => {
+      const updated = {
+        ...prev,
+        [name]: value
+      };
+
+      // Reset checkout if it is no longer valid
+      if (
+        name === "checkIn" &&
+        updated.checkOut &&
+        updated.checkOut <= value
+      ) {
+        updated.checkOut = "";
+      }
+
+      return updated;
+    });
+
+    setError("");
+  };
+
+  // SEND BOOKING REQUEST TO WHATSAPP
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const reference = `EE-MSG-${Math.floor(
-      1000 + Math.random() * 9000
-    )}`;
-
-    setEnquiryRef(reference);
-  };
-
-  // CONTACT DETAILS
-  const details = [
-    {
-      icon: MapPin,
-      title: c.address || 'Our Address',
-      value: c.addressText || 'Visit Elite Escape Hotel & Restaurant'
-    },
-    {
-      icon: Phone,
-      title: c.phoneLabel || 'Phone Number',
-      value: c.phoneText || 'Contact Us'
-    },
-    {
-      icon: Mail,
-      title: c.email || 'Email Address',
-      value: c.emailText || 'info@eliteescape.com'
-    },
-    {
-      icon: Clock,
-      title: c.hours || 'Working Hours',
-      value: c.hoursText || 'Open 24 Hours'
+    // Validate name
+    if (!form.name.trim()) {
+      setError("Please enter your full name.");
+      return;
     }
-  ];
+
+    // Validate phone
+    if (!/^[0-9]{10}$/.test(form.phone)) {
+      setError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
+    // Validate dates
+    if (!form.checkIn || !form.checkOut) {
+      setError("Please select check-in and check-out dates.");
+      return;
+    }
+
+    if (form.checkIn < today) {
+      setError("Check-in date cannot be in the past.");
+      return;
+    }
+
+    if (form.checkOut <= form.checkIn) {
+      setError("Check-out date must be after check-in date.");
+      return;
+    }
+
+    // RESTAURANT / HOTEL WHATSAPP NUMBER
+    const whatsappNumber = "918320280558";
+
+    // BOOKING MESSAGE
+    const whatsappMessage = `
+*New Booking Request - Elite Escape Hotel & Restaurant*
+
+*Guest Details*
+
+Name: ${form.name.trim()}
+Mobile Number: ${form.phone}
+Email: ${form.email || "Not provided"}
+
+*Booking Details*
+
+Check-in Date: ${form.checkIn}
+Check-out Date: ${form.checkOut}
+Room Type: ${form.roomType}
+Number of Rooms: ${form.rooms}
+Number of Guests: ${form.guests}
+
+*Special Request:*
+${form.message.trim() || "None"}
+
+Please confirm availability and booking details.
+
+Thank you!
+Elite Escape Hotel & Restaurant
+    `;
+
+    // CREATE WHATSAPP URL
+    const whatsappURL =
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+        whatsappMessage
+      )}`;
+
+    // OPEN WHATSAPP
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
+    setError("");
+  };
 
   return (
     <>
+      {/* PAGE HERO */}
       {standalone && (
         <PageHero
-          tag={c.tag || 'Contact Us'}
-          title={c.title || 'Get In Touch'}
-          subtitle={c.subtitle || 'We would love to hear from you.'}
-          image={images.hotel}
+          tag="Reservations"
+          title="Book Your Stay"
+          subtitle="Plan your perfect stay with Elite Escape Hotel & Restaurant."
+          image={images?.hotel || images?.heroSlides?.[0]}
         />
       )}
 
-      <section id="contact" className="contact-luxury">
+      <section className="section bg-heritage-pattern booking-section">
+        <div className="wrap">
 
-        {/* CONTACT INTRO */}
-
-        <div className="contact-top">
-
-          <div className="contact-intro">
-
-            <span className="contact-eyebrow">
-              <span></span>
-              {c.tag || 'Contact Us'}
-            </span>
-
-            <h2>
-              Let's Start a
-              <br />
-              <em>Conversation.</em>
-            </h2>
-
-            <div className="contact-line"></div>
+          {/* BOOKING HEADING */}
+          <div className="section-header-center booking-heading">
+            <span className="eyebrow">Reservations</span>
+            <h2>Reserve Your Stay</h2>
+            <div className="title-bar"></div>
 
             <p>
-              {c.text ||
-                'We are always happy to assist you. Contact Elite Escape Hotel & Restaurant for any enquiries.'}
+              Fill in your details and send your booking request
+              directly to our WhatsApp.
             </p>
-
           </div>
 
-          <div className="contact-side-note">
+          <div className="booking-layout">
 
-            <span>01 — GET IN TOUCH</span>
+            {/* LEFT BOOKING INFORMATION */}
+            <div className="booking-info">
+              <span className="eyebrow">Elite Escape</span>
 
-            <p>
-              Exceptional hospitality begins with
-              a simple conversation.
-            </p>
-
-          </div>
-
-        </div>
-
-        {/* CONTACT LAYOUT */}
-
-        <div className="contact-layout">
-
-          {/* LEFT INFORMATION PANEL */}
-
-          <div className="contact-info-panel">
-
-            <div className="info-heading">
-
-              <span>WE WOULD LOVE TO HEAR FROM YOU</span>
-
-              <h3>Connect With Us</h3>
+              <h2>Your Comfort Is Our Priority</h2>
 
               <p>
-                Have a question or planning your next visit?
-                Our team is here to help.
+                Enjoy a relaxing stay with warm hospitality,
+                comfortable rooms and memorable dining experiences.
               </p>
 
+              <div className="booking-info-item">
+                <span className="booking-info-icon">✦</span>
+                <div>
+                  <strong>Comfortable Rooms</strong>
+                  <p>Relax and enjoy a comfortable stay.</p>
+                </div>
+              </div>
+
+              <div className="booking-info-item">
+                <span className="booking-info-icon">✦</span>
+                <div>
+                  <strong>Warm Hospitality</strong>
+                  <p>Friendly service for a memorable experience.</p>
+                </div>
+              </div>
+
+              <div className="booking-info-item">
+                <span className="booking-info-icon">✦</span>
+                <div>
+                  <strong>Easy Booking</strong>
+                  <p>
+                    Send your booking request directly through WhatsApp.
+                  </p>
+                </div>
+              </div>
+
+              {/* CONTACT NUMBER */}
+              <div className="booking-contact">
+                <span>Need help with your booking?</span>
+                <a href="tel:+918320280558">
+                  +91 83202 80558
+                </a>
+              </div>
             </div>
 
-            <div className="contact-info-list">
+            {/* RIGHT BOOKING FORM */}
+            <div className="booking-form-card">
 
-              {details.map((item, index) => {
+              <div className="booking-form-title">
+                <span className="eyebrow">Booking Form</span>
+                <h2>Guest Information</h2>
+                <p>Please fill in all required details.</p>
+              </div>
 
-                const Icon = item.icon;
+              <form onSubmit={handleSubmit}>
 
-                return (
-                  <div
-                    className="contact-info-item"
-                    key={index}
-                  >
+                <div className="booking-form-grid">
 
-                    <div className="contact-icon">
-                      <Icon size={20} strokeWidth={1.5} />
-                    </div>
+                  {/* FULL NAME */}
+                  <div className="booking-field">
+                    <label htmlFor="booking-name">
+                      Full Name *
+                    </label>
 
-                    <div>
-                      <span>{item.title}</span>
-                      <p>{item.value}</p>
-                    </div>
-
-                    <ArrowUpRight size={17} />
-
+                    <input
+                      id="booking-name"
+                      type="text"
+                      name="name"
+                      placeholder="Enter your full name"
+                      value={form.name}
+                      onChange={handleChange}
+                      required
+                    />
                   </div>
-                );
 
-              })}
+                  {/* MOBILE NUMBER */}
+                  <div className="booking-field">
+                    <label htmlFor="booking-phone">
+                      Mobile Number *
+                    </label>
 
-            </div>
+                    <input
+                      id="booking-phone"
+                      type="tel"
+                      name="phone"
+                      placeholder="10-digit mobile number"
+                      value={form.phone}
+                      onChange={handleChange}
+                      pattern="[0-9]{10}"
+                      maxLength={10}
+                      inputMode="numeric"
+                      required
+                    />
+                  </div>
 
-            <div className="contact-decoration">
+                  {/* EMAIL */}
+                  <div className="booking-field booking-full">
+                    <label htmlFor="booking-email">
+                      Email Address
+                    </label>
 
-              <span>HOSPITALITY</span>
-              <span>·</span>
-              <span>COMFORT</span>
-              <span>·</span>
-              <span>EXCELLENCE</span>
+                    <input
+                      id="booking-email"
+                      type="email"
+                      name="email"
+                      placeholder="Enter your email address"
+                      value={form.email}
+                      onChange={handleChange}
+                    />
+                  </div>
 
-            </div>
+                  {/* CHECK-IN DATE */}
+                  <div className="booking-field">
+                    <label htmlFor="booking-checkin">
+                      Check-in Date *
+                    </label>
 
-          </div>
+                    <input
+                      id="booking-checkin"
+                      type="date"
+                      name="checkIn"
+                      min={today}
+                      value={form.checkIn}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
 
-          {/* RIGHT CONTACT FORM */}
+                  {/* CHECK-OUT DATE */}
+                  <div className="booking-field">
+                    <label htmlFor="booking-checkout">
+                      Check-out Date *
+                    </label>
 
-          <div className="contact-form-panel">
+                    <input
+                      id="booking-checkout"
+                      type="date"
+                      name="checkOut"
+                      min={form.checkIn || today}
+                      value={form.checkOut}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
 
-            <div className="form-heading">
+                  {/* ROOM TYPE */}
+                  <div className="booking-field">
+                    <label htmlFor="booking-room">
+                      Room Type *
+                    </label>
 
-              <span>02 — SEND AN ENQUIRY</span>
+                    <select
+                      id="booking-room"
+                      name="roomType"
+                      value={form.roomType}
+                      onChange={handleChange}
+                    >
+                      <option value="Deluxe Room">Deluxe Room</option>
+                      <option value="Premium Room">Premium Room</option>
+                      <option value="Family Room">Family Room</option>
+                      <option value="Suite Room">Suite Room</option>
+                    </select>
+                  </div>
 
-              <h3>How Can We Help?</h3>
+                  {/* GUESTS */}
+                  <div className="booking-field">
+                    <label htmlFor="booking-guests">
+                      Guests *
+                    </label>
 
-              <p>
-                Fill out the form and let us know
-                how we can assist you.
-              </p>
+                    <select
+                      id="booking-guests"
+                      name="guests"
+                      value={form.guests}
+                      onChange={handleChange}
+                    >
+                      <option value="1">1 Guest</option>
+                      <option value="2">2 Guests</option>
+                      <option value="3">3 Guests</option>
+                      <option value="4">4 Guests</option>
+                      <option value="5">5 Guests</option>
+                      <option value="6">6 Guests</option>
+                    </select>
+                  </div>
 
-            </div>
+                  {/* NUMBER OF ROOMS */}
+                  <div className="booking-field">
+                    <label htmlFor="booking-rooms">
+                      Number of Rooms
+                    </label>
 
-            <form onSubmit={handleSubmit}>
+                    <select
+                      id="booking-rooms"
+                      name="rooms"
+                      value={form.rooms}
+                      onChange={handleChange}
+                    >
+                      <option value="1">1 Room</option>
+                      <option value="2">2 Rooms</option>
+                      <option value="3">3 Rooms</option>
+                      <option value="4">4 Rooms</option>
+                    </select>
+                  </div>
 
-              {/* NAME AND EMAIL */}
+                  {/* SPECIAL REQUEST */}
+                  <div className="booking-field booking-full">
+                    <label htmlFor="booking-message">
+                      Special Request
+                    </label>
 
-              <div className="contact-input-row">
-
-                <div className="luxury-field">
-
-                  <label htmlFor="contact-name">
-                    Your Name *
-                  </label>
-
-                  <input
-                    id="contact-name"
-                    type="text"
-                    placeholder="Enter your name"
-                    autoComplete="name"
-                    required
-                    value={name}
-                    onChange={(e) => {
-                      setName(e.target.value);
-                      setEnquiryRef('');
-                    }}
-                  />
+                    <textarea
+                      id="booking-message"
+                      name="message"
+                      rows={4}
+                      placeholder="Any special requirements?"
+                      value={form.message}
+                      onChange={handleChange}
+                    />
+                  </div>
 
                 </div>
 
-                <div className="luxury-field">
+                {/* ERROR MESSAGE */}
+                {error && (
+                  <p className="booking-error" role="alert">
+                    {error}
+                  </p>
+                )}
 
-                  <label htmlFor="contact-email">
-                    Email Address *
-                  </label>
-
-                  <input
-                    id="contact-email"
-                    type="email"
-                    placeholder="Enter your email"
-                    autoComplete="email"
-                    required
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      setEnquiryRef('');
-                    }}
-                  />
-
-                </div>
-
-              </div>
-
-              {/* PHONE */}
-
-              <div className="luxury-field">
-
-                <label htmlFor="contact-phone">
-                  Phone Number *
-                </label>
-
-                <input
-                  id="contact-phone"
-                  type="tel"
-                  placeholder="Enter your phone number"
-                  autoComplete="tel"
-                  required
-                  value={phone}
-                  onChange={(e) => {
-                    setPhone(e.target.value);
-                    setEnquiryRef('');
-                  }}
-                />
-
-              </div>
-
-              {/* MESSAGE */}
-
-              <div className="luxury-field">
-
-                <label htmlFor="contact-message">
-                  Your Message *
-                </label>
-
-                <textarea
-                  id="contact-message"
-                  placeholder="Tell us how we can help..."
-                  rows="5"
-                  required
-                  value={message}
-                  onChange={(e) => {
-                    setMessage(e.target.value);
-                    setEnquiryRef('');
-                  }}
-                />
-
-              </div>
-
-              {/* SUBMIT BUTTON */}
-
-              <div className="contact-submit-area">
-
+                {/* WHATSAPP BUTTON */}
                 <button
                   type="submit"
-                  className="luxury-submit"
+                  className="booking-submit"
                 >
-
-                  <span>
-                    {c.send || 'Send Enquiry'}
-                  </span>
-
-                  <Send size={17} />
-
+                  Send Booking Request on WhatsApp
+                  <span>→</span>
                 </button>
 
-                <span className="form-privacy">
-                  We appreciate your interest.
-                </span>
+                <p className="booking-disclaimer">
+                  Your booking is a request, not a confirmed reservation.
+                  Our team will contact you to confirm availability.
+                </p>
 
-              </div>
-
-              {/* SUCCESS MESSAGE */}
-
-              {enquiryRef && (
-
-                <div className="luxury-success" role="status">
-
-                  <CheckCircle2 size={21} />
-
-                  <div>
-
-                    <strong>Enquiry received!</strong>
-
-                    <p>
-                      Reference: {enquiryRef}
-                    </p>
-
-                  </div>
-
-                </div>
-
-              )}
-
-            </form>
-
+              </form>
+            </div>
           </div>
-
         </div>
-
       </section>
     </>
   );

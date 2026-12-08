@@ -6,6 +6,7 @@ import { images, menuCategories, rooms } from '../Data/siteData';
 import Testimonial from '../Testimonial/Testimonial';
 import './Home.css';
 
+
 function HighlightIcon({ id }) {
   if (id === 'location') {
     return (

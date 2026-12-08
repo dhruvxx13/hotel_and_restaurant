@@ -56,7 +56,7 @@ export default function Footer({ t }) {
             BOOK YOUR STAY <span>→</span>
           </Link>
 
-        </div>
+        </div>    
       </section>
 
       {/* MAIN FOOTER */}

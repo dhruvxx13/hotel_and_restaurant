@@ -1,0 +1,17 @@
+
+.whatsapp-booking-btn {
+  display: inline-block;
+  background-color: #25D366;
+  color: white;
+  padding: 14px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+.whatsapp-booking-btn:hover {
+  background-color: #128C7E;
+  color: white;
+}

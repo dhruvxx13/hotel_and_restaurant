@@ -236,3 +236,25 @@ body {
     height: 40px;
   }
 }
+
+.book-now-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #c99d42;
+  color: #fff;
+  padding: 20px 32px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.book-now-btn:hover {
+  background: #a77c28;
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(201, 157, 66, 0.3);
+}

@@ -25,9 +25,8 @@ import Gallary from './Pages/Gallary/Gallary';
 import Testimonial from './Pages/Testimonial/Testimonial';
 import Faqs from './Pages/Faq/Faqs';
 import Contact from './Pages/Contact/Contact';
-
-// Booking Page
 import Booking from './Pages/Booking/Booking';
+
 
 function AppShell() {
   const language = 'en';
