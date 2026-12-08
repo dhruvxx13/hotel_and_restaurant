@@ -1,555 +1,616 @@
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import "./Menu.css";
 
 const menuData = [
   {
     category: "Cold & Hot",
     items: [
-      ["Fresh Lime Soda", 90, "Refreshing sweet and salty lime soda.", "photo-1513558161293-cdaf765edfd4"],
-      ["Masala Chaas", 70, "Traditional Gujarati spiced buttermilk.", "photo-1544145945-f90425340c7e"],
-      ["Cold Coffee", 140, "Chilled creamy coffee.", "photo-1461023058943-07fcbe16d735"],
-      ["Hot Chocolate", 160, "Rich chocolate milk.", "photo-1542990253-0b8be4c7b8a9"],
-      ["Fresh Watermelon Juice", 120, "Fresh seasonal watermelon juice.", "photo-1622597467836-f3285f2131b8"],
-    ],
+      { id: 1, name: "Cold Coffee", price: 120, photo: "photo-1461023058943-07fcbe16d735" },
+      { id: 2, name: "Hot Chocolate", price: 140, photo: "photo-1542990253-0b8be7c8c6a0" }
+    ]
   },
   {
     category: "Papad & Fries",
     items: [
-      ["Masala Papad", 80, "Crispy papad with onion and tomato.", "photo-1547592180-85f173990554"],
-      ["Roasted Papad", 40, "Traditional roasted papad.", "photo-1547592180-85f173990554"],
-      ["Peri Peri Fries", 150, "Golden fries with peri peri spices.", "photo-1573080496219-bb080dd4f877"],
-      ["Cheese Fries", 180, "Crispy fries topped with cheese.", "photo-1573080496219-bb080dd4f877"],
-    ],
+      { id: 3, name: "Masala Papad", price: 70, photo: "photo-1601050690597-df0568f70950" },
+      { id: 4, name: "Peri Peri French Fries", price: 130, photo: "photo-1573080496219-bb080dd4f877" }
+    ]
   },
   {
     category: "Chinese Soup",
     items: [
-      ["Veg Manchow Soup", 130, "Spicy vegetable soup with crispy noodles.", "photo-1547592180-85f173990554"],
-      ["Sweet Corn Soup", 120, "Creamy sweet corn soup.", "photo-1547592180-85f173990554"],
-      ["Hot & Sour Soup", 130, "Classic spicy Chinese soup.", "photo-1547592180-85f173990554"],
-      ["Tomato Soup", 110, "Fresh tomato soup with herbs.", "photo-1547592180-85f173990554"],
-    ],
+      { id: 5, name: "Manchow Soup", price: 110, photo: "photo-1547592166-23ac45744acd" },
+      { id: 6, name: "Hot & Sour Soup", price: 120, photo: "photo-1547592180-85f173990554" }
+    ]
   },
   {
     category: "Salad & Raita",
     items: [
-      ["Russian Salad", 160, "Fresh vegetables with creamy dressing.", "photo-1512621776951-a57141f2eefd"],
-      ["Green Salad", 90, "Fresh seasonal garden vegetables.", "photo-1512621776951-a57141f2eefd"],
-      ["Boondi Raita", 90, "Cooling yoghurt with crispy boondi.", "photo-1547592180-85f173990554"],
-      ["Pineapple Raita", 120, "Sweet and refreshing pineapple yoghurt.", "photo-1547592180-85f173990554"],
-    ],
+      { id: 7, name: "Fresh Garden Salad", price: 100, photo: "photo-1512621776951-a57141f2eefd" },
+      { id: 8, name: "Boondi Raita", price: 90, photo: "photo-1547592180-85f173990554" }
+    ]
   },
   {
     category: "Chinese Starter",
     items: [
-      ["Veg Manchurian Dry", 190, "Crispy vegetable balls in Chinese spices.", "photo-1512058564366-18510be2db19"],
-      ["Paneer Chilli", 240, "Paneer tossed with peppers and sauces.", "photo-1567188040759-fb8a883dc6d8"],
-      ["Crispy Corn", 190, "Crunchy corn with spicy seasoning.", "photo-1512058564366-18510be2db19"],
-      ["Honey Chilli Potato", 200, "Crispy potato with sweet chilli sauce.", "photo-1512058564366-18510be2db19"],
-    ],
+      { id: 9, name: "Veg Manchurian", price: 180, photo: "photo-1512058564366-18510be2db19" },
+      { id: 10, name: "Paneer Chilli", price: 220, photo: "photo-1547592180-85f173990554" }
+    ]
   },
   {
     category: "Tandoori Khajana",
     items: [
-      ["Paneer Tikka", 260, "Smoky marinated paneer from the tandoor.", "photo-1567188040759-fb8a883dc6d8"],
-      ["Malai Paneer Tikka", 280, "Creamy paneer tikka with mild spices.", "photo-1567188040759-fb8a883dc6d8"],
-      ["Hara Bhara Kebab", 220, "Green vegetable and spinach kebabs.", "photo-1544025162-d76694265947"],
-      ["Tandoori Mushroom", 250, "Mushrooms with traditional tandoori marinade.", "photo-1544025162-d76694265947"],
-    ],
+      { id: 11, name: "Paneer Tikka", price: 240, photo: "photo-1567188040759-fb8a883dc6d8" },
+      { id: 12, name: "Tandoori Platter", price: 320, photo: "photo-1544025162-d76694265947" }
+    ]
   },
   {
     category: "Pasta",
     items: [
-      ["White Sauce Pasta", 240, "Creamy Italian-style pasta.", "photo-1473093295043-cdd812d0e601"],
-      ["Red Sauce Pasta", 230, "Pasta in rich tomato sauce.", "photo-1551183053-bf91a1d81141"],
-      ["Pink Sauce Pasta", 250, "A delicious blend of red and white sauce.", "photo-1473093295043-cdd812d0e601"],
-      ["Pesto Pasta", 280, "Pasta with aromatic basil pesto.", "photo-1473093295043-cdd812d0e601"],
-    ],
+      { id: 13, name: "White Sauce Pasta", price: 220, photo: "photo-1473093295043-cdd812d0e601" },
+      { id: 14, name: "Red Sauce Pasta", price: 210, photo: "photo-1551183053-bf91a1d81141" }
+    ]
   },
   {
     category: "Baked Dish",
     items: [
-      ["Baked Macaroni", 250, "Macaroni baked with cheese.", "photo-1473093295043-cdd812d0e601"],
-      ["Cheese Baked Vegetables", 280, "Garden vegetables with melted cheese.", "photo-1574484284002-952d92456975"],
-      ["Mexican Baked Dish", 290, "Mexican flavours with a cheesy topping.", "photo-1574484284002-952d92456975"],
-    ],
+      { id: 15, name: "Baked Macaroni", price: 240, photo: "photo-1473093295043-cdd812d0e601" },
+      { id: 16, name: "Cheese Baked Vegetables", price: 260, photo: "photo-1547592180-85f173990554" }
+    ]
   },
   {
     category: "Noodles",
     items: [
-      ["Veg Hakka Noodles", 190, "Wok-tossed vegetable noodles.", "photo-1569718212165-3a8278d5f624"],
-      ["Schezwan Noodles", 210, "Spicy noodles with Schezwan sauce.", "photo-1569718212165-3a8278d5f624"],
-      ["Singapore Noodles", 230, "Colourful noodles with Asian spices.", "photo-1569718212165-3a8278d5f624"],
-    ],
+      { id: 17, name: "Hakka Noodles", price: 170, photo: "photo-1569718212165-3a8278d5f624" },
+      { id: 18, name: "Schezwan Noodles", price: 190, photo: "photo-1569718212165-3a8278d5f624" }
+    ]
   },
   {
     category: "Chinese Rice",
     items: [
-      ["Veg Fried Rice", 190, "Classic vegetable fried rice.", "photo-1603133872878-684f208fb84b"],
-      ["Schezwan Fried Rice", 210, "Spicy rice with Schezwan sauce.", "photo-1603133872878-684f208fb84b"],
-      ["Triple Schezwan Rice", 260, "Rice, noodles and spicy gravy.", "photo-1603133872878-684f208fb84b"],
-    ],
+      { id: 19, name: "Veg Fried Rice", price: 180, photo: "photo-1512058564366-18510be2db19" },
+      { id: 20, name: "Schezwan Rice", price: 200, photo: "photo-1512058564366-18510be2db19" }
+    ]
   },
   {
     category: "Pizza",
     items: [
-      ["Margherita Pizza", 240, "Classic tomato and mozzarella pizza.", "photo-1574071318508-1cdbab80d002"],
-      ["Farmhouse Pizza", 320, "Loaded with fresh garden vegetables.", "photo-1513104890138-7c749659a591"],
-      ["Paneer Tikka Pizza", 340, "Tandoori paneer with melted cheese.", "photo-1513104890138-7c749659a591"],
-      ["Mexican Pizza", 320, "Spicy Mexican-inspired pizza.", "photo-1574071318508-1cdbab80d002"],
-    ],
+      { id: 21, name: "Margherita Pizza", price: 220, photo: "photo-1571407970349-bc81e7e96d47" },
+      { id: 22, name: "Farmhouse Pizza", price: 290, photo: "photo-1571407970349-bc81e7e96d47" }
+    ]
   },
   {
     category: "Sandwich",
     items: [
-      ["Veg Grilled Sandwich", 160, "Grilled sandwich with fresh vegetables.", "photo-1528735602780-2552fd46c7af"],
-      ["Cheese Sandwich", 180, "Toasted sandwich with cheese.", "photo-1528735602780-2552fd46c7af"],
-      ["Club Sandwich", 210, "Multi-layered vegetable sandwich.", "photo-1528735602780-2552fd46c7af"],
-    ],
+      { id: 23, name: "Veg Grill Sandwich", price: 150, photo: "photo-1528735602780-2552fd46c7af" },
+      { id: 24, name: "Cheese Sandwich", price: 170, photo: "photo-1528735602780-2552fd46c7af" }
+    ]
   },
   {
     category: "Burger",
     items: [
-      ["Classic Veg Burger", 150, "Vegetable patty with fresh toppings.", "photo-1568901346375-23c9450c58cd"],
-      ["Cheese Burger", 180, "Veg burger with melted cheese.", "photo-1568901346375-23c9450c58cd"],
-      ["Paneer Burger", 210, "Spiced paneer burger.", "photo-1568901346375-23c9450c58cd"],
-    ],
+      { id: 25, name: "Classic Veg Burger", price: 160, photo: "photo-1568901346375-23c9450c58cd" },
+      { id: 26, name: "Cheese Burger", price: 190, photo: "photo-1550547660-d9450f859349" }
+    ]
   },
   {
     category: "Special Sizzler",
     items: [
-      ["Mexican Sizzler", 390, "Mexican rice, vegetables and sauces.", "photo-1544025162-d76694265947"],
-      ["Chinese Sizzler", 380, "Chinese rice, noodles and vegetables.", "photo-1544025162-d76694265947"],
-      ["Paneer Sizzler", 420, "Paneer served with rice and vegetables.", "photo-1544025162-d76694265947"],
-    ],
+      { id: 27, name: "Veg Sizzler", price: 320, photo: "photo-1544025162-d76694265947" },
+      { id: 28, name: "Paneer Sizzler", price: 350, photo: "photo-1547592180-85f173990554" }
+    ]
   },
   {
     category: "Kathiyawadi",
     items: [
-      ["Sev Tameta", 180, "Traditional tomato curry with sev.", "photo-1546833999-b9f581a1996d"],
-      ["Ringan No Oro", 190, "Smoky Gujarati roasted brinjal.", "photo-1546833999-b9f581a1996d"],
-      ["Lasaniya Batata", 190, "Potatoes cooked in garlic masala.", "photo-1546833999-b9f581a1996d"],
-      ["Bharela Ringan", 210, "Stuffed brinjal Gujarati style.", "photo-1546833999-b9f581a1996d"],
-      ["Bajra Rotla", 70, "Traditional millet flatbread.", "photo-1547058881-aa0edd92aab3"],
-    ],
+      { id: 29, name: "Sev Tameta", price: 180, photo: "photo-1547592180-85f173990554" },
+      { id: 30, name: "Ringan No Oro", price: 190, photo: "photo-1567188040759-fb8a883dc6d8" }
+    ]
   },
   {
     category: "Indian Veg Garden",
     items: [
-      ["Veg Kolhapuri", 230, "Mixed vegetables in spicy gravy.", "photo-1546833999-b9f581a1996d"],
-      ["Mix Veg", 210, "Seasonal vegetables in Indian masala.", "photo-1546833999-b9f581a1996d"],
-      ["Veg Handi", 250, "Mixed vegetables in rich handi gravy.", "photo-1546833999-b9f581a1996d"],
-      ["Veg Jaipuri", 240, "Vegetables in a rich aromatic gravy.", "photo-1546833999-b9f581a1996d"],
-    ],
+      { id: 31, name: "Mix Veg", price: 200, photo: "photo-1547592180-85f173990554" },
+      { id: 32, name: "Veg Kolhapuri", price: 220, photo: "photo-1567188040759-fb8a883dc6d8" }
+    ]
   },
   {
     category: "Indian Paneer Surprise",
     items: [
-      ["Paneer Butter Masala", 280, "Paneer in creamy tomato gravy.", "photo-1567188040759-fb8a883dc6d8"],
-      ["Kadai Paneer", 270, "Paneer with capsicum and kadai masala.", "photo-1567188040759-fb8a883dc6d8"],
-      ["Paneer Tikka Masala", 290, "Tandoori paneer in rich gravy.", "photo-1567188040759-fb8a883dc6d8"],
-      ["Palak Paneer", 260, "Paneer in fresh spinach gravy.", "photo-1567188040759-fb8a883dc6d8"],
-    ],
+      { id: 33, name: "Paneer Butter Masala", price: 240, photo: "photo-1631452180519-c014fe946bc7" },
+      { id: 34, name: "Paneer Lababdar", price: 250, photo: "photo-1567188040759-fb8a883dc6d8" }
+    ]
   },
   {
     category: "Kofta Curry",
     items: [
-      ["Malai Kofta", 280, "Soft kofta in creamy gravy.", "photo-1546833999-b9f581a1996d"],
-      ["Veg Kofta Curry", 250, "Vegetable dumplings in Indian gravy.", "photo-1546833999-b9f581a1996d"],
-      ["Nargisi Kofta", 290, "Special kofta in rich curry.", "photo-1546833999-b9f581a1996d"],
-    ],
+      { id: 35, name: "Malai Kofta", price: 240, photo: "photo-1631452180519-c014fe946bc7" },
+      { id: 36, name: "Veg Kofta Curry", price: 220, photo: "photo-1547592180-85f173990554" }
+    ]
   },
   {
     category: "Kaju & Cheese Curry",
     items: [
-      ["Kaju Curry", 290, "Cashews in rich creamy gravy.", "photo-1546833999-b9f581a1996d"],
-      ["Kaju Masala", 300, "Cashews cooked in special masala.", "photo-1546833999-b9f581a1996d"],
-      ["Cheese Butter Masala", 290, "Cheese cubes in buttery gravy.", "photo-1546833999-b9f581a1996d"],
-      ["Kaju Paneer Masala", 320, "Cashews and paneer in rich gravy.", "photo-1546833999-b9f581a1996d"],
-    ],
+      { id: 37, name: "Kaju Curry", price: 260, photo: "photo-1631452180519-c014fe946bc7" },
+      { id: 38, name: "Cheese Butter Masala", price: 270, photo: "photo-1567188040759-fb8a883dc6d8" }
+    ]
   },
   {
     category: "Indian Tandoori Roti",
     items: [
-      ["Butter Naan", 70, "Soft tandoori naan with butter.", "photo-1547058881-aa0edd92aab3"],
-      ["Garlic Naan", 90, "Naan topped with garlic and herbs.", "photo-1547058881-aa0edd92aab3"],
-      ["Tandoori Roti", 40, "Traditional whole wheat tandoori roti.", "photo-1547058881-aa0edd92aab3"],
-      ["Lachha Paratha", 80, "Flaky layered Indian bread.", "photo-1547058881-aa0edd92aab3"],
-    ],
+      { id: 39, name: "Butter Naan", price: 55, photo: "photo-1626082927389-6cd097cdc6ec" },
+      { id: 40, name: "Tandoori Roti", price: 35, photo: "photo-1626082927389-6cd097cdc6ec" }
+    ]
   },
   {
-    category: "Dal & Punjabi",
+    category: "Dal",
     items: [
-      ["Dal Tadka", 190, "Yellow lentils with aromatic tempering.", "photo-1546833999-b9f581a1996d"],
-      ["Dal Makhani", 240, "Slow-cooked black lentils and cream.", "photo-1546833999-b9f581a1996d"],
-      ["Chole Masala", 200, "Chickpeas in Punjabi masala.", "photo-1546833999-b9f581a1996d"],
-      ["Punjabi Kadhi", 190, "Traditional yoghurt and gram flour curry.", "photo-1546833999-b9f581a1996d"],
-    ],
+      { id: 41, name: "Dal Fry", price: 160, photo: "photo-1546833999-b9f581a1996d" },
+      { id: 42, name: "Dal Tadka", price: 180, photo: "photo-1546833999-b9f581a1996d" }
+    ]
   },
   {
-    category: "Rice & Biryani",
+    category: "Rice",
     items: [
-      ["Jeera Rice", 160, "Fragrant basmati rice with cumin.", "photo-1516684732162-798a0062be99"],
-      ["Veg Pulao", 200, "Basmati rice with fresh vegetables.", "photo-1516684732162-798a0062be99"],
-      ["Veg Biryani", 240, "Aromatic vegetable dum biryani.", "photo-1516684732162-798a0062be99"],
-      ["Steam Rice", 130, "Plain steamed basmati rice.", "photo-1516684732162-798a0062be99"],
-    ],
+      { id: 43, name: "Jeera Rice", price: 150, photo: "photo-1512058564366-18510be2db19" },
+      { id: 44, name: "Veg Pulao", price: 190, photo: "photo-1512058564366-18510be2db19" }
+    ]
   },
   {
-    category: "Thali & Combos",
+    category: "Dosa",
     items: [
-      ["Gujarati Special Thali", 280, "Traditional Gujarati meal selection.", "photo-1546833999-b9f581a1996d"],
-      ["Punjabi Thali", 320, "North Indian curry, bread and rice.", "photo-1546833999-b9f581a1996d"],
-      ["Mini Meal Combo", 220, "A satisfying meal combination.", "photo-1546833999-b9f581a1996d"],
-    ],
+      { id: 45, name: "Masala Dosa", price: 140, photo: "photo-1668236543090-82eba5ee5976" },
+      { id: 46, name: "Cheese Dosa", price: 170, photo: "photo-1630384060421-cb20d0e0649d" }
+    ]
   },
   {
-    category: "Desserts",
+    category: "Uttapam",
     items: [
-      ["Gulab Jamun", 100, "Soft milk dumplings in sugar syrup.", "photo-1488477181946-6428a0291777"],
-      ["Sizzling Brownie", 220, "Warm brownie with ice cream.", "photo-1563805042-7684c019e1cb"],
-      ["Vanilla Ice Cream", 100, "Classic creamy vanilla ice cream.", "photo-1563805042-7684c019e1cb"],
-      ["Chocolate Brownie", 160, "Rich chocolate brownie.", "photo-1563805042-7684c019e1cb"],
-    ],
+      { id: 47, name: "Onion Uttapam", price: 140, photo: "photo-1630384060421-cb20d0e0649d" },
+      { id: 48, name: "Mix Veg Uttapam", price: 160, photo: "photo-1668236543090-82eba5ee5976" }
+    ]
   },
+  {
+    category: "Punjabi Fix Thali",
+    items: [
+      { id: 49, name: "Punjabi Special Thali", price: 280, photo: "photo-1547592180-85f173990554" },
+      { id: 50, name: "Gujarati Special Thali", price: 250, photo: "photo-1547592180-85f173990554" }
+    ]
+  },
+  {
+    category: "Milkshake",
+    items: [
+      { id: 51, name: "Chocolate Milkshake", price: 140, photo: "photo-1572490122747-3968b75cc699" },
+      { id: 52, name: "Strawberry Milkshake", price: 150, photo: "photo-1572490122747-3968b75cc699" }
+    ]
+  },
+  {
+    category: "Juice & Mocktail",
+    items: [
+      { id: 53, name: "Fresh Lime Soda", price: 90, photo: "photo-1513558161293-cdaf765edfd4" },
+      { id: 54, name: "Watermelon Juice", price: 110, photo: "photo-1622597467836-f3285f2131b8" }
+    ]
+  },
+  {
+    category: "Dessert",
+    items: [
+      { id: 55, name: "Gulab Jamun", price: 100, photo: "photo-1666190092159-3b6c1b1b1a1a" },
+      { id: 56, name: "Chocolate Brownie", price: 150, photo: "photo-1606313564200-e75d5e30476c" }
+    ]
+  }
 ];
 
-const money = (amount) => `₹${amount.toLocaleString("en-IN")}`;
+const categories = ["All", ...menuData.map((group) => group.category)];
 
 export default function Menu() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
   const [cart, setCart] = useState({});
-  const [showCart, setShowCart] = useState(false);
+  const [showBooking, setShowBooking] = useState(false);
 
-  const categories = ["All", ...menuData.map((section) => section.category)];
+  const searchInputRef = useRef(null);
+
+  // Explore button: scroll to menu and focus search
+  const handleExploreMenu = () => {
+    document.getElementById("ee-food-menu")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+    setTimeout(() => {
+      searchInputRef.current?.focus();
+    }, 600);
+  };
 
   const allItems = useMemo(
-    () =>
-      menuData.flatMap((section) =>
-        section.items.map(([name, price, desc, photo]) => ({
-          name,
-          price,
-          desc,
-          photo,
-          category: section.category,
-        }))
-      ),
+    () => menuData.flatMap((group) => group.items),
     []
   );
 
-  const filteredItems = allItems.filter((item) => {
-    const matchesCategory =
-      activeCategory === "All" || item.category === activeCategory;
+  const filteredItems = useMemo(() => {
+    return allItems.filter((item) => {
+      const category = menuData.find((group) =>
+        group.items.some((food) => food.id === item.id)
+      )?.category;
 
-    const matchesSearch = `${item.name} ${item.category}`
-      .toLowerCase()
-      .includes(search.toLowerCase());
+      const matchesCategory =
+        activeCategory === "All" || category === activeCategory;
 
-    return matchesCategory && matchesSearch;
-  });
+      const matchesSearch = item.name
+        .toLowerCase()
+        .includes(search.trim().toLowerCase());
 
-  const cartItems = allItems.filter((item) => cart[item.name] > 0);
+      return matchesCategory && matchesSearch;
+    });
+  }, [activeCategory, search, allItems]);
 
-  const cartCount = Object.values(cart).reduce(
-    (total, quantity) => total + quantity,
+  const cartItems = Object.values(cart);
+
+  const cartCount = cartItems.reduce(
+    (sum, item) => sum + item.quantity,
     0
   );
 
   const total = cartItems.reduce(
-    (sum, item) => sum + item.price * cart[item.name],
+    (sum, item) => sum + item.price * item.quantity,
     0
   );
 
-  const updateQuantity = (name, change) => {
-    setCart((previous) => {
-      const next = { ...previous };
-      const quantity = (next[name] || 0) + change;
+  const addToCart = (item) => {
+    setCart((previous) => ({
+      ...previous,
+      [item.id]: previous[item.id]
+        ? {
+            ...previous[item.id],
+            quantity: previous[item.id].quantity + 1
+          }
+        : { ...item, quantity: 1 }
+    }));
+  };
 
-      if (quantity <= 0) {
-        delete next[name];
-      } else {
-        next[name] = quantity;
+  const updateQuantity = (id, change) => {
+    setCart((previous) => {
+      const updated = { ...previous };
+
+      if (!updated[id]) return previous;
+
+      updated[id] = {
+        ...updated[id],
+        quantity: updated[id].quantity + change
+      };
+
+      if (updated[id].quantity <= 0) {
+        delete updated[id];
       }
 
-      return next;
+      return updated;
     });
   };
 
-  const addToCart = (name) => updateQuantity(name, 1);
+  const sendBooking = () => {
+    if (cartItems.length === 0) {
+      alert("Please select at least one dish.");
+      return;
+    }
 
-  const handleBooking = () => {
-    if (!cartCount) return;
-
-    const message = [
-      "Hello Elite Escape!",
-      "I would like to enquire about these menu items:",
-      "",
-      ...cartItems.map(
+    const message = cartItems
+      .map(
         (item) =>
-          `${item.name} x ${cart[item.name]} = ${money(
-            item.price * cart[item.name]
-          )}`
-      ),
-      "",
-      `Total: ${money(total)}`,
-      "",
-      "Please confirm availability.",
-    ].join("\n");
+          `${item.name} x ${item.quantity} = ₹${item.price * item.quantity}`
+      )
+      .join("\n");
 
-    window.open(
-      `https://wa.me/?text=${encodeURIComponent(message)}`,
-      "_blank"
+    const text = encodeURIComponent(
+      `Hello Elite Escape!\nI would like to enquire about these menu items:\n\n${message}\n\nTotal: ₹${total}`
     );
+
+    window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
   };
 
   return (
     <main className="ee-menu-page">
-      <section className="ee-menu-hero">
-        <div className="ee-menu-hero-image" />
-        <div className="ee-menu-hero-overlay" />
 
-        <div className="ee-menu-hero-content">
-          <span className="ee-eyebrow">WELCOME TO ELITE ESCAPE</span>
-          <div className="ee-hero-line" />
+      {/* HERO */}
+      <section className="ee-top-hero">
+        <div className="ee-top-hero-content">
+          <span className="ee-hero-label">
+            <i></i> OUR EXCLUSIVE MENU <i></i>
+          </span>
+
           <h1>
             Discover the Art of
             <br />
             <em>Fine Vegetarian Dining</em>
           </h1>
-          <p>
-            Exquisite flavours, beautiful ingredients and memorable
-            dining experiences.
-          </p>
-          <a href="#ee-food-menu" className="ee-hero-button">
-            EXPLORE OUR MENU <span>↗</span>
-          </a>
-        </div>
 
-        <span className="ee-hero-side-text">THE ART OF GOOD FOOD</span>
-        <div className="ee-hero-bottom">EST. WITH PASSION · MADE WITH LOVE</div>
+          <div className="ee-hero-line"></div>
+
+          <p>
+            Experience exceptional flavours and unforgettable
+            dining at Elite Escape Hotel & Restaurant.
+          </p>
+
+          <button
+            type="button"
+            className="ee-explore-btn"
+            onClick={handleExploreMenu}
+          >
+            EXPLORE OUR MENU <span>→</span>
+          </button>
+        </div>
       </section>
 
+      {/* INTRO */}
       <section className="ee-menu-intro" id="ee-food-menu">
-        <span className="ee-eyebrow ee-dark-eyebrow">
-          A WORLD OF FLAVOURS
-        </span>
+        <div className="ee-section-divider">
+          <span></span> ✦ <span></span>
+        </div>
+
+        <span className="ee-intro-label">A TASTE OF EXCELLENCE</span>
+
         <h2>
           Our Culinary <em>Collection</em>
         </h2>
+
         <p>
           From authentic Indian favourites to global inspirations,
           every dish is made to delight.
         </p>
-        <div className="ee-intro-decoration">✦</div>
       </section>
 
-      <section className="ee-menu-toolbar">
-        <div className="ee-menu-search">
-          <span>⌕</span>
-          <input
-            type="search"
-            placeholder="Search your favourite dish..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+      {/* MENU CONTENT */}
+      <section className="ee-menu-content">
+        <div className="ee-menu-toolbar">
+          <div>
+            <span className="ee-toolbar-label">DISCOVER OUR FLAVOURS</span>
+            <h2>Explore The Menu</h2>
+          </div>
+
+          <div className="ee-menu-search">
+            <span>⌕</span>
+            <input
+              ref={searchInputRef}
+              type="text"
+              placeholder="Search your favourite dish..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              aria-label="Search menu dishes"
+            />
+
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+                aria-label="Clear search"
+              >
+                ×
+              </button>
+            )}
+          </div>
         </div>
 
-        <button
-          className="ee-cart-toggle"
-          onClick={() => setShowCart(!showCart)}
-        >
-          <span>♧</span>
-          My Selection
-          <b>{cartCount}</b>
-        </button>
-      </section>
-
-      <section className="ee-menu-layout">
-        <aside className="ee-category-sidebar">
-          <span className="ee-sidebar-title">EXPLORE CATEGORIES</span>
-
+        {/* CATEGORY FILTERS */}
+        <div className="ee-category-list">
           {categories.map((category) => (
             <button
+              type="button"
               key={category}
               className={
-                activeCategory === category ? "ee-category active" : "ee-category"
+                activeCategory === category
+                  ? "ee-category-btn active"
+                  : "ee-category-btn"
               }
               onClick={() => setActiveCategory(category)}
             >
-              <span>{category}</span>
-              <span>↗</span>
+              {category}
             </button>
           ))}
-        </aside>
+        </div>
 
-        <div className="ee-menu-results">
-          <div className="ee-results-heading">
-            <div>
-              <span className="ee-eyebrow ee-dark-eyebrow">
-                HANDCRAFTED WITH LOVE
-              </span>
-              <h3>{activeCategory === "All" ? "Explore Our Dishes" : activeCategory}</h3>
-            </div>
-            <span className="ee-results-count">
-              {filteredItems.length} DISHES
-            </span>
-          </div>
+        {/* FOOD CARDS */}
+        <div className="ee-food-grid">
+          {filteredItems.map((item) => {
+            const selected = cart[item.id];
 
-          {filteredItems.length > 0 ? (
-            <div className="ee-food-grid">
-              {filteredItems.map((item) => (
-                <article className="ee-food-card" key={item.name}>
-                  <div className="ee-food-image-wrap">
-                    <img
-                      src={`https://images.unsplash.com/${item.photo}?auto=format&fit=crop&w=700&q=85`}
-                      alt={item.name}
-                      loading="lazy"
-                    />
-                    <span className="ee-food-category">{item.category}</span>
-                  </div>
+            return (
+              <article className="ee-food-card" key={item.id}>
+                <div className="ee-food-image">
+                  <img
+                    src={`https://images.unsplash.com/${item.photo}?auto=format&fit=crop&w=700&q=85`}
+                    alt={item.name}
+                    loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src =
+                        "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85";
+                    }}
+                  />
 
-                  <div className="ee-food-info">
-                    <div className="ee-food-title-row">
-                      <h4>{item.name}</h4>
-                      <span className="ee-veg-mark" title="Vegetarian">●</span>
-                    </div>
-                    <p>{item.desc}</p>
+                  <span className="ee-veg-tag">
+                    <i></i> PURE VEG
+                  </span>
+                </div>
 
-                    <div className="ee-food-bottom">
-                      <strong>{money(item.price)}</strong>
+                <div className="ee-food-info">
+                  <h3>{item.name}</h3>
 
-                      {cart[item.name] ? (
-                        <div className="ee-quantity">
-                          <button onClick={() => updateQuantity(item.name, -1)}>
-                            −
-                          </button>
-                          <span>{cart[item.name]}</span>
-                          <button onClick={() => updateQuantity(item.name, 1)}>
-                            +
-                          </button>
-                        </div>
-                      ) : (
+                  <div className="ee-food-bottom">
+                    <strong>₹{item.price}</strong>
+
+                    {selected ? (
+                      <div className="ee-quantity">
                         <button
-                          className="ee-add-button"
-                          onClick={() => addToCart(item.name)}
+                          type="button"
+                          onClick={() => updateQuantity(item.id, -1)}
+                          aria-label={`Remove one ${item.name}`}
                         >
-                          + ADD
+                          −
                         </button>
-                      )}
-                    </div>
+
+                        <span>{selected.quantity}</span>
+
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(item.id, 1)}
+                          aria-label={`Add one ${item.name}`}
+                        >
+                          +
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        className="ee-add-btn"
+                        onClick={() => addToCart(item)}
+                      >
+                        + ADD
+                      </button>
+                    )}
                   </div>
-                </article>
-              ))}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {filteredItems.length === 0 && (
+          <div className="ee-empty">
+            <h3>No dishes found</h3>
+            <p>Try another search or choose a different category.</p>
+
+            <button
+              type="button"
+              onClick={() => {
+                setSearch("");
+                setActiveCategory("All");
+              }}
+            >
+              SHOW ALL DISHES
+            </button>
+          </div>
+        )}
+      </section>
+
+      {/* BOOKING SUMMARY */}
+      <section className="ee-booking-section" id="ee-booking">
+        <div className="ee-booking-heading">
+          <span>YOUR FAVOURITES</span>
+          <h2>Your Selection</h2>
+          <p>Review your selected dishes before sending your enquiry.</p>
+        </div>
+
+        <div className="ee-booking-card">
+          {cartItems.length === 0 ? (
+            <div className="ee-empty-cart">
+              <span className="ee-cart-icon">♧</span>
+              <h3>Your selection is empty</h3>
+              <p>Add your favourite dishes to see your summary here.</p>
+              <a href="#ee-food-menu">EXPLORE DISHES</a>
             </div>
           ) : (
-            <div className="ee-no-results">
-              <span>✦</span>
-              <h3>No dishes found</h3>
-              <p>Try searching with another dish name.</p>
+            <>
+              <div className="ee-cart-items">
+                {cartItems.map((item) => (
+                  <div className="ee-cart-item" key={item.id}>
+                    <div>
+                      <h4>{item.name}</h4>
+                      <span>₹{item.price} × {item.quantity}</span>
+                    </div>
+
+                    <div className="ee-cart-controls">
+                      <button
+                        type="button"
+                        onClick={() => updateQuantity(item.id, -1)}
+                      >
+                        −
+                      </button>
+
+                      <strong>{item.quantity}</strong>
+
+                      <button
+                        type="button"
+                        onClick={() => updateQuantity(item.id, 1)}
+                      >
+                        +
+                      </button>
+                    </div>
+
+                    <strong>₹{item.price * item.quantity}</strong>
+                  </div>
+                ))}
+              </div>
+
+              <div className="ee-cart-total">
+                <span>Estimated Total</span>
+                <strong>₹{total}</strong>
+              </div>
+
               <button
-                onClick={() => {
-                  setSearch("");
-                  setActiveCategory("All");
-                }}
+                type="button"
+                className="ee-booking-btn"
+                onClick={sendBooking}
               >
-                View All Dishes
+                SEND ENQUIRY ON WHATSAPP →
               </button>
-            </div>
+
+              <button
+                type="button"
+                className="ee-clear-btn"
+                onClick={() => setCart({})}
+              >
+                CLEAR SELECTION
+              </button>
+            </>
           )}
         </div>
       </section>
 
-      {showCart && (
-        <div
-          className="ee-cart-backdrop"
-          onClick={() => setShowCart(false)}
+      {/* FOOTER */}
+      <footer className="ee-menu-footer">
+        <div className="ee-footer-brand">Elite Escape</div>
+        <p>Hotel & Restaurant</p>
+        <span>
+          © {new Date().getFullYear()} Elite Escape. All Rights Reserved.
+        </span>
+      </footer>
+
+      {/* FLOATING SELECTION BUTTON */}
+      {cartCount > 0 && (
+        <button
+          type="button"
+          className="ee-floating-cart"
+          onClick={() => setShowBooking(!showBooking)}
         >
-          <aside
-            className="ee-cart-panel"
-            onClick={(e) => e.stopPropagation()}
+          ♧ {cartCount} ITEMS · ₹{total}
+        </button>
+      )}
+
+      {/* CART POPUP */}
+      {showBooking && (
+        <div className="ee-cart-popup">
+          <button
+            type="button"
+            className="ee-popup-close"
+            onClick={() => setShowBooking(false)}
+            aria-label="Close selection popup"
           >
-            <div className="ee-cart-heading">
-              <div>
-                <span className="ee-eyebrow ee-dark-eyebrow">YOUR SELECTION</span>
-                <h3>Booking Summary</h3>
-              </div>
-              <button onClick={() => setShowCart(false)}>✕</button>
-            </div>
+            ×
+          </button>
 
-            {cartItems.length ? (
-              <>
-                <div className="ee-cart-items">
-                  {cartItems.map((item) => (
-                    <div className="ee-cart-item" key={item.name}>
-                      <div>
-                        <h4>{item.name}</h4>
-                        <span>{money(item.price)} each</span>
-                      </div>
-                      <div className="ee-quantity">
-                        <button onClick={() => updateQuantity(item.name, -1)}>
-                          −
-                        </button>
-                        <span>{cart[item.name]}</span>
-                        <button onClick={() => updateQuantity(item.name, 1)}>
-                          +
-                        </button>
-                      </div>
-                      <strong>{money(item.price * cart[item.name])}</strong>
-                    </div>
-                  ))}
-                </div>
+          <h3>Your Selection</h3>
+          <p>{cartCount} items selected</p>
+          <strong>₹{total}</strong>
 
-                <div className="ee-cart-total">
-                  <span>Total Amount</span>
-                  <strong>{money(total)}</strong>
-                </div>
-
-                <p className="ee-cart-note">
-                  Final pricing and availability will be confirmed by the restaurant.
-                </p>
-
-                <button className="ee-book-button" onClick={handleBooking}>
-                  SEND ENQUIRY ON WHATSAPP ↗
-                </button>
-
-                <button
-                  className="ee-clear-button"
-                  onClick={() => setCart({})}
-                >
-                  Clear Selection
-                </button>
-              </>
-            ) : (
-              <div className="ee-empty-cart">
-                <span>♧</span>
-                <h3>Your selection is empty</h3>
-                <p>Add some delicious dishes to get started.</p>
-                <button onClick={() => setShowCart(false)}>
-                  EXPLORE MENU
-                </button>
-              </div>
-            )}
-          </aside>
+          <a
+            href="#ee-booking"
+            onClick={() => setShowBooking(false)}
+          >
+            VIEW SUMMARY
+          </a>
         </div>
       )}
 
-      <section className="ee-menu-footer">
-        <span>ELITE ESCAPE</span>
-        <h2>Good Food. Beautiful Moments.</h2>
-        <p>Where every meal becomes a memory.</p>
-        <a href="#ee-food-menu">EXPLORE MENU ↑</a>
-      </section>
-
-      {cartCount > 0 && !showCart && (
-        <button
-          className="ee-floating-cart"
-          onClick={() => setShowCart(true)}
-        >
-          MY SELECTION · {cartCount} ITEMS · {money(total)} ↗
-        </button>
-      )}
     </main>
   );
 }
