@@ -1,6 +1,11 @@
 
-<<<<<<< HEAD
-import React, { useEffect, useState, useCallback, useMemo } from "react";
+import React, {
+  useEffect,
+  useState,
+  useCallback,
+  useMemo
+} from "react";
+
 import PageHero from "../../Components/PageHero/PageHero";
 import { galleryItems, images } from "../Data/siteData";
 import "./Gallary.css";
@@ -107,7 +112,7 @@ const extraGalleryItems = [
     en: { title: "Chef Special Dish", caption: "Discover our delicious food collection." }
   },
 
-  // HOTEL SPACES — ONLY HOTEL INTERIORS & FACILITIES
+  // HOTEL SPACES
   {
     id: "space-1",
     category: "Hotel Spaces",
@@ -158,9 +163,10 @@ const extraGalleryItems = [
   }
 ];
 
-// REMOVE NATURE / LANDSCAPE PHOTOS FROM OLD GALLERY
+// REMOVE NATURE PHOTOS FROM OLD GALLERY
 const isNaturePhoto = (item) => {
   const meta = item.en || item;
+
   const value = [
     item.category,
     meta.title,
@@ -175,6 +181,7 @@ const isNaturePhoto = (item) => {
 // AUTOMATICALLY GROUP OLD GALLERY PHOTOS
 const getGalleryGroup = (item) => {
   const meta = item.en || item;
+
   const value = `${item.category || ""} ${meta.title || ""} ${meta.caption || ""}`.toLowerCase();
 
   if (/food|restaurant|dining|pizza|burger|dish|salad|meal|cafe|kitchen|menu/.test(value)) {
@@ -188,31 +195,16 @@ const getGalleryGroup = (item) => {
   return "Hotel Spaces";
 };
 
-export default function Gallary({ t, language, standalone = true }) {
-  const [filter, setFilter] = useState("all");
-=======
-import React, { useEffect, useState, useCallback } from 'react';
-import PageHero from '../../Components/PageHero/PageHero';
-
-import {
-  galleryItems,
-  images
-} from '../Data/siteData';
-
-import './Gallary.css';
-
 export default function Gallary({
   t,
   language,
   standalone = true
 }) {
-  const [filter, setFilter] = useState('all');
->>>>>>> e026f8aff4a2fbef397e6090e8b2b6e0c6905003
+  const [filter, setFilter] = useState("all");
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const g = t?.gallery || {};
 
-<<<<<<< HEAD
   // COMBINE OLD HOTEL PHOTOS + NEW PHOTOS
   const allGalleryItems = useMemo(() => {
     const oldPhotos = galleryItems
@@ -233,34 +225,20 @@ export default function Gallary({
           (item) => (item.galleryGroup || item.category) === filter
         );
   }, [filter, allGalleryItems]);
-=======
-  // Combine existing and new gallery photos
-  const allGalleryItems = [
-    ...galleryItems,
-  ];
-
-  // Filter gallery images
-  const visibleItems =
-    filter === 'all'
-      ? allGalleryItems
-      : allGalleryItems.filter(
-          (item) => item.category === filter
-        );
->>>>>>> e026f8aff4a2fbef397e6090e8b2b6e0c6905003
 
   const activeItem =
     lightboxIndex !== null
       ? visibleItems[lightboxIndex]
       : null;
 
-  // Language support
+  // LANGUAGE SUPPORT
   const getMeta = (item) =>
     item?.[language] || item?.en || {
       title: "Gallery",
       caption: ""
     };
 
-  // Close preview
+  // CLOSE PREVIEW
   const closeLightbox = () => {
     setLightboxIndex(null);
   };
@@ -295,8 +273,8 @@ export default function Gallary({
       if (e.key === "ArrowRight") showNext();
     };
 
-<<<<<<< HEAD
     document.body.style.overflow = "hidden";
+
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
@@ -311,67 +289,35 @@ export default function Gallary({
     { id: "Hotel & Rooms", label: "Hotel & Rooms", number: "02" },
     { id: "Restaurant & Food", label: "Restaurant & Food", number: "03" },
     { id: "Hotel Spaces", label: "Hotel Spaces", number: "04" }
-=======
-    document.body.style.overflow = 'hidden';
-
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      document.body.style.overflow = '';
-
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [lightboxIndex, showNext, showPrevious]);
-
-  // Gallery filters
-  const filters = g.filters || [
-    { id: 'all', label: 'All' },
-
-    ...Array.from(
-      new Set(
-        allGalleryItems.map((item) => item.category)
-      )
-    )
-      .filter(Boolean)
-      .map((category) => ({
-        id: category,
-        label: category
-      }))
->>>>>>> e026f8aff4a2fbef397e6090e8b2b6e0c6905003
   ];
 
   return (
     <>
-      {/* Page Hero */}
+      {/* PAGE HERO */}
       {standalone && (
         <PageHero
-<<<<<<< HEAD
           tag={g.tag || "Our Gallery"}
           title={g.title || "Explore Our Gallery"}
           subtitle={g.subtitle || "Discover the Elite Escape experience."}
-=======
-          tag={g.tag || 'Our Gallery'}
-          title={g.title || 'Explore Our Gallery'}
-          subtitle={
-            g.subtitle ||
-            'Discover the Elite Escape experience.'
-          }
->>>>>>> e026f8aff4a2fbef397e6090e8b2b6e0c6905003
           image={images.pool}
         />
       )}
 
-      <section id="gallery" className="section bg-heritage-pattern gallery-section">
+      <section
+        id="gallery"
+        className="section bg-heritage-pattern gallery-section"
+      >
         <div className="wrap">
 
           {/* GALLERY HEADING */}
           <div className="section-header-center gallery-heading">
-
             <span className="eyebrow">
               {g.tag || "OUR VISUAL JOURNEY"}
             </span>
 
-            <h2>{g.title || "Explore Our Gallery"}</h2>
+            <h2>
+              {g.title || "Explore Our Gallery"}
+            </h2>
 
             <div className="title-bar" />
 
@@ -379,12 +325,15 @@ export default function Gallary({
               {g.subtitle ||
                 "Explore our luxury rooms, elegant interiors, delicious dining and beautiful hotel spaces."}
             </p>
-
           </div>
 
           {/* PREMIUM CATEGORY FILTERS */}
           <div className="gallery-filter-wrapper">
-            <div className="gallery-filter-bar" role="tablist" aria-label="Gallery categories">
+            <div
+              className="gallery-filter-bar"
+              role="tablist"
+              aria-label="Gallery categories"
+            >
               {filters.map((tab) => (
                 <button
                   key={tab.id}
@@ -399,9 +348,17 @@ export default function Gallary({
                     setLightboxIndex(null);
                   }}
                 >
-                  <span className="filter-number">{tab.number}</span>
-                  <span className="filter-label">{tab.label}</span>
-                  <span className="filter-arrow">↗</span>
+                  <span className="filter-number">
+                    {tab.number}
+                  </span>
+
+                  <span className="filter-label">
+                    {tab.label}
+                  </span>
+
+                  <span className="filter-arrow">
+                    ↗
+                  </span>
                 </button>
               ))}
             </div>
@@ -410,13 +367,15 @@ export default function Gallary({
           {/* GALLERY COUNT */}
           <div className="gallery-results">
             <span>OUR COLLECTION</span>
-            <span>{String(visibleItems.length).padStart(2, "0")} PHOTOGRAPHS</span>
+
+            <span>
+              {String(visibleItems.length).padStart(2, "0")} PHOTOGRAPHS
+            </span>
           </div>
 
           {/* GALLERY GRID */}
           {visibleItems.length > 0 ? (
             <div className="gallery-grid">
-
               {visibleItems.map((item, index) => {
                 const meta = getMeta(item);
 
@@ -429,49 +388,36 @@ export default function Gallary({
                     aria-label={`View ${meta.title}`}
                   >
                     <div className="gallery-image-wrap">
-
                       <img
                         src={item.image}
                         alt={meta.title}
                         loading="lazy"
                       />
 
-<<<<<<< HEAD
-                      <span className="gallery-view-icon">↗</span>
-=======
                       <span
                         className="gallery-view-icon"
                         aria-hidden="true"
                       >
-                        +
+                        ↗
                       </span>
-
->>>>>>> e026f8aff4a2fbef397e6090e8b2b6e0c6905003
                     </div>
 
                     <div className="gallery-caption">
                       <strong>{meta.title}</strong>
                       <span>{meta.caption}</span>
                     </div>
-
                   </button>
                 );
               })}
-
             </div>
           ) : (
             <p className="gallery-empty">
               No images available in this category.
             </p>
           )}
-
         </div>
 
-<<<<<<< HEAD
         {/* LIGHTBOX */}
-=======
-        {/* Lightbox Preview */}
->>>>>>> e026f8aff4a2fbef397e6090e8b2b6e0c6905003
         {activeItem && (
           <div
             className="lightbox"
@@ -484,11 +430,7 @@ export default function Gallary({
               className="lightbox-inner"
               onClick={(e) => e.stopPropagation()}
             >
-<<<<<<< HEAD
-=======
-
-              {/* Close Button */}
->>>>>>> e026f8aff4a2fbef397e6090e8b2b6e0c6905003
+              {/* CLOSE BUTTON */}
               <button
                 type="button"
                 className="lightbox-close"
@@ -498,10 +440,7 @@ export default function Gallary({
                 ×
               </button>
 
-<<<<<<< HEAD
-=======
-              {/* Previous / Next */}
->>>>>>> e026f8aff4a2fbef397e6090e8b2b6e0c6905003
+              {/* PREVIOUS / NEXT */}
               {visibleItems.length > 1 && (
                 <>
                   <button
@@ -530,11 +469,6 @@ export default function Gallary({
               />
 
               <div className="lightbox-meta">
-<<<<<<< HEAD
-                <strong>{getMeta(activeItem).title}</strong>
-                <p>{getMeta(activeItem).caption}</p>
-=======
-
                 <strong>
                   {getMeta(activeItem).title}
                 </strong>
@@ -542,18 +476,14 @@ export default function Gallary({
                 <p>
                   {getMeta(activeItem).caption}
                 </p>
->>>>>>> e026f8aff4a2fbef397e6090e8b2b6e0c6905003
 
                 <span className="lightbox-count">
                   {lightboxIndex + 1} / {visibleItems.length}
                 </span>
-
               </div>
-
             </div>
           </div>
         )}
-
       </section>
     </>
   );
