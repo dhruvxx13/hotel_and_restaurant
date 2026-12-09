@@ -1,11 +1,59 @@
+
 import React, { useState } from "react";
 import "./Menu.css";
 
+const FALLBACK_IMAGE =
+  "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1000&q=85";
+
 const menuData = [
   {
+    category: "Cold & Hot",
+    image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Cold Coffee", price: "₹120.00" },
+      { name: "Hot Coffee", price: "₹90.00" },
+      { name: "Masala Tea", price: "₹40.00" },
+      { name: "Fresh Lime Soda", price: "₹90.00" },
+      { name: "Chocolate Milkshake", price: "₹140.00" },
+      { name: "Oreo Milkshake", price: "₹150.00" },
+    ],
+  },
+  {
+    category: "Papad & Fries",
+    image: "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Roasted Papad", price: "₹40.00" },
+      { name: "Masala Papad", price: "₹70.00" },
+      { name: "French Fries", price: "₹120.00" },
+      { name: "Peri Peri Fries", price: "₹140.00" },
+      { name: "Cheese Fries", price: "₹160.00" },
+    ],
+  },
+  {
+    category: "Chinese Soup",
+    image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Veg Manchow Soup", price: "₹110.00" },
+      { name: "Hot & Sour Soup", price: "₹120.00" },
+      { name: "Sweet Corn Soup", price: "₹110.00" },
+      { name: "Tomato Soup", price: "₹100.00" },
+      { name: "Clear Vegetable Soup", price: "₹100.00" },
+    ],
+  },
+  {
+    category: "Salad & Raita",
+    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Green Salad", price: "₹90.00" },
+      { name: "Russian Salad", price: "₹150.00" },
+      { name: "Boondi Raita", price: "₹90.00" },
+      { name: "Pineapple Raita", price: "₹120.00" },
+      { name: "Mix Vegetable Raita", price: "₹110.00" },
+    ],
+  },
+  {
     category: "Chinese Starter",
-    image:
-      "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=800&q=80",
     items: [
       { name: "Veg Manchurian Dry", price: "₹180.00" },
       { name: "Veg Manchurian Gravy", price: "₹190.00" },
@@ -19,8 +67,7 @@ const menuData = [
   },
   {
     category: "Tandoori Khajana",
-    image:
-      "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80",
     items: [
       { name: "Paneer Tikka", price: "₹250.00" },
       { name: "Malai Paneer Tikka", price: "₹270.00" },
@@ -34,8 +81,7 @@ const menuData = [
   },
   {
     category: "Pasta",
-    image:
-      "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80",
     items: [
       { name: "White Sauce Pasta", price: "₹180.00" },
       { name: "Red Sauce Pasta", price: "₹170.00" },
@@ -46,128 +92,192 @@ const menuData = [
       { name: "Pesto Pasta", price: "₹200.00" },
     ],
   },
-];
-
-const allCategories = [
   {
-    name: "Cold & Hot",
-    image:
-      "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=400&q=80",
+    category: "Baked Dish",
+    image: "https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Veg Baked Dish", price: "₹220.00" },
+      { name: "Cheese Baked Dish", price: "₹250.00" },
+      { name: "Mexican Baked Dish", price: "₹240.00" },
+      { name: "Italian Baked Dish", price: "₹250.00" },
+    ],
   },
   {
-    name: "Papad & Fries",
-    image:
-      "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=400&q=80",
+    category: "Noodles",
+    image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Veg Hakka Noodles", price: "₹160.00" },
+      { name: "Schezwan Noodles", price: "₹180.00" },
+      { name: "Chilli Garlic Noodles", price: "₹180.00" },
+      { name: "Singapore Noodles", price: "₹200.00" },
+      { name: "Paneer Noodles", price: "₹210.00" },
+    ],
   },
   {
-    name: "Chinese Soup",
-    image:
-      "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=80",
+    category: "Chinese Rice",
+    image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Veg Fried Rice", price: "₹160.00" },
+      { name: "Schezwan Fried Rice", price: "₹180.00" },
+      { name: "Triple Schezwan Rice", price: "₹220.00" },
+      { name: "Paneer Fried Rice", price: "₹200.00" },
+      { name: "Garlic Fried Rice", price: "₹180.00" },
+    ],
   },
   {
-    name: "Salad & Raita",
-    image:
-      "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80",
+    category: "Pizza",
+    image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Margherita Pizza", price: "₹180.00" },
+      { name: "Farmhouse Pizza", price: "₹250.00" },
+      { name: "Paneer Tikka Pizza", price: "₹260.00" },
+      { name: "Mexican Pizza", price: "₹240.00" },
+      { name: "Cheese Burst Pizza", price: "₹280.00" },
+    ],
   },
   {
-    name: "Chinese Starter",
-    image:
-      "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=400&q=80",
+    category: "Sandwich",
+    image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Veg Sandwich", price: "₹100.00" },
+      { name: "Cheese Sandwich", price: "₹130.00" },
+      { name: "Club Sandwich", price: "₹170.00" },
+      { name: "Grilled Sandwich", price: "₹140.00" },
+      { name: "Paneer Sandwich", price: "₹160.00" },
+    ],
   },
   {
-    name: "Tandoori Khajana",
-    image:
-      "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=400&q=80",
+    category: "Burger",
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Veg Burger", price: "₹100.00" },
+      { name: "Cheese Burger", price: "₹130.00" },
+      { name: "Paneer Burger", price: "₹150.00" },
+      { name: "Crispy Burger", price: "₹140.00" },
+      { name: "Double Cheese Burger", price: "₹180.00" },
+    ],
   },
   {
-    name: "Pasta",
-    image:
-      "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=400&q=80",
+    category: "Special Sizzler",
+    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Chinese Sizzler", price: "₹320.00" },
+      { name: "Paneer Sizzler", price: "₹350.00" },
+      { name: "Mexican Sizzler", price: "₹340.00" },
+      { name: "Italian Sizzler", price: "₹360.00" },
+    ],
   },
   {
-    name: "Baked Dish",
-    image:
-      "https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=400&q=80",
+    category: "Kathiyawadi",
+    image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Sev Tameta", price: "₹160.00" },
+      { name: "Ringan Bharta", price: "₹180.00" },
+      { name: "Lasaniya Batata", price: "₹170.00" },
+      { name: "Bharela Ringan", price: "₹190.00" },
+      { name: "Kathiyawadi Thali", price: "₹250.00" },
+    ],
   },
   {
-    name: "Noodles",
-    image:
-      "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=400&q=80",
+    category: "Indian Veg Garden",
+    image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Mix Veg", price: "₹190.00" },
+      { name: "Veg Kolhapuri", price: "₹200.00" },
+      { name: "Veg Handi", price: "₹210.00" },
+      { name: "Veg Jaipuri", price: "₹210.00" },
+      { name: "Navratan Korma", price: "₹220.00" },
+    ],
   },
   {
-    name: "Chinese Rice",
-    image:
-      "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=400&q=80",
+    category: "Indian Paneer Surprise",
+    image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Paneer Butter Masala", price: "₹230.00" },
+      { name: "Kadai Paneer", price: "₹220.00" },
+      { name: "Shahi Paneer", price: "₹240.00" },
+      { name: "Paneer Lababdar", price: "₹250.00" },
+      { name: "Palak Paneer", price: "₹210.00" },
+    ],
   },
   {
-    name: "Pizza",
-    image:
-      "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80",
+    category: "Kofta Curry",
+    image: "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Malai Kofta", price: "₹220.00" },
+      { name: "Veg Kofta Curry", price: "₹200.00" },
+      { name: "Nargisi Kofta", price: "₹230.00" },
+      { name: "Cheese Kofta", price: "₹240.00" },
+    ],
   },
   {
-    name: "Sandwich",
-    image:
-      "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&q=80",
+    category: "Kaju & Cheese Curry",
+    image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Kaju Curry", price: "₹250.00" },
+      { name: "Kaju Masala", price: "₹260.00" },
+      { name: "Kaju Paneer", price: "₹270.00" },
+      { name: "Cheese Butter Masala", price: "₹250.00" },
+      { name: "Kaju Cheese Curry", price: "₹280.00" },
+    ],
   },
   {
-    name: "Burger",
-    image:
-      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80",
+    category: "Indian Tandoori Roti",
+    image: "/tandoori-naan.png",
+    items: [
+      { name: "Butter Roti", price: "₹30.00" },
+      { name: "Plain Naan", price: "₹45.00" },
+      { name: "Tandoori Naan", price: "₹50.00" },
+      { name: "Butter Naan", price: "₹55.00" },
+      { name: "Garlic Naan", price: "₹70.00" },
+      { name: "Butter Garlic Naan", price: "₹80.00" },
+      { name: "Cheese Naan", price: "₹90.00" },
+      { name: "Stuffed Naan", price: "₹100.00" },
+      { name: "Lachha Paratha", price: "₹60.00" },
+    ],
   },
   {
-    name: "Special Sizzler",
-    image:
-      "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80",
+    category: "Dal",
+    image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Dal Fry", price: "₹150.00" },
+      { name: "Dal Tadka", price: "₹170.00" },
+      { name: "Dal Makhani", price: "₹200.00" },
+      { name: "Gujarati Dal", price: "₹130.00" },
+    ],
   },
   {
-    name: "Kathiyawadi",
-    image:
-      "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=400&q=80",
+    category: "Rice",
+    image: "https://images.unsplash.com/photo-1516714435131-44d6b64dc6a2?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Steam Rice", price: "₹110.00" },
+      { name: "Jeera Rice", price: "₹140.00" },
+      { name: "Veg Pulao", price: "₹170.00" },
+      { name: "Peas Pulao", price: "₹160.00" },
+      { name: "Veg Biryani", price: "₹190.00" },
+    ],
   },
   {
-    name: "Indian Veg Garden",
-    image:
-      "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=400&q=80",
+    category: "Dosa",
+    image: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Plain Dosa", price: "₹100.00" },
+      { name: "Masala Dosa", price: "₹130.00" },
+      { name: "Mysore Masala Dosa", price: "₹150.00" },
+      { name: "Cheese Dosa", price: "₹160.00" },
+      { name: "Paper Dosa", price: "₹140.00" },
+    ],
   },
   {
-    name: "Indian Paneer Surprise",
-    image:
-      "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=400&q=80",
-  },
-  {
-    name: "Kofta Curry",
-    image:
-      "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=400&q=80",
-  },
-  {
-    name: "Kaju & Cheese Curry",
-    image:
-      "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=400&q=80",
-  },
-  {
-    name: "Indian Tandoori Roti",
-    image:
-      "https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=400&q=80",
-  },
-  {
-    name: "Dal",
-    image:
-      "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=400&q=80",
-  },
-  {
-    name: "Rice",
-    image:
-      "https://images.unsplash.com/photo-1516714435131-44d6b64dc6a2?auto=format&fit=crop&w=400&q=80",
-  },
-  {
-    name: "Dosa",
-    image:
-      "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=400&q=80",
-  },
-  {
-    name: "Uttapam",
-    image:
-      "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=400&q=80",
+    category: "Uttapam",
+    image: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=800&q=80",
+    items: [
+      { name: "Plain Uttapam", price: "₹110.00" },
+      { name: "Onion Uttapam", price: "₹130.00" },
+      { name: "Tomato Uttapam", price: "₹130.00" },
+      { name: "Mix Veg Uttapam", price: "₹150.00" },
+      { name: "Cheese Uttapam", price: "₹170.00" },
+    ],
   },
 ];
 
@@ -176,12 +286,14 @@ export default function Menu() {
   const [isFlipping, setIsFlipping] = useState(false);
 
   const changePage = (newIndex) => {
-    if (isFlipping) return;
+    if (isFlipping || newIndex === currentIndex) return;
+
     setIsFlipping(true);
-    setTimeout(() => {
+
+    window.setTimeout(() => {
       setCurrentIndex(newIndex);
       setIsFlipping(false);
-    }, 300);
+    }, 450);
   };
 
   const handlePrev = () => {
@@ -194,77 +306,159 @@ export default function Menu() {
     changePage(next);
   };
 
-  const handleCategoryClick = (categoryName) => {
-    const foundIndex = menuData.findIndex(
-      (item) => item.category.toLowerCase() === categoryName.toLowerCase()
-    );
-    if (foundIndex !== -1) {
-      changePage(foundIndex);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
-
   const currentMenu = menuData[currentIndex];
 
   return (
-    <div className="menu-page">
-      {/* 1. Interactive Flipbook Slider */}
-      <div className="flipbook-wrapper">
+    <main className="menu-page">
+      <section className="menu-intro">
+        <span className="menu-eyebrow">ELITE ESCAPE</span>
+        <h1>Our Food Menu</h1>
+        <p>Discover delicious flavours in every page.</p>
+      </section>
+
+      {/* 3D FLIPBOOK */}
+      <section className="flipbook-wrapper">
         <button
           className="nav-btn"
           onClick={handlePrev}
-          aria-label="Previous Category"
+          aria-label="Previous menu category"
+          disabled={isFlipping}
+          type="button"
         >
           &#8249;
         </button>
 
-        <div className="book-container">
-          <div className="book-left">
-            <img src={currentMenu.image} alt={currentMenu.category} />
-            <div className="left-title">{currentMenu.category}</div>
-          </div>
+        <div className="book-shell">
+          <div className="book-spine"></div>
 
-          <div className={`book-right ${isFlipping ? "flipping" : ""}`}>
-            <h2 className="menu-category-title">{currentMenu.category}</h2>
-            <ul className="menu-list">
-              {currentMenu.items.map((item, idx) => (
-                <li className="menu-item" key={idx}>
-                  <span className="item-name">{item.name}</span>
-                  <span className="item-dots"></span>
-                  <span className="item-price">{item.price}</span>
-                </li>
-              ))}
-            </ul>
+          <div className="book-container">
+            <div className="book-left">
+              <img
+                key={currentMenu.category}
+                src={currentMenu.image || FALLBACK_IMAGE}
+                alt={`${currentMenu.category} food`}
+                loading="eager"
+                onError={(event) => {
+                  event.currentTarget.onerror = null;
+                  event.currentTarget.src = FALLBACK_IMAGE;
+                }}
+              />
+
+              <div className="left-overlay"></div>
+
+              <div className="left-content">
+                <span>ELITE ESCAPE</span>
+                <h2>{currentMenu.category}</h2>
+                <p>Fresh • Delicious • Special</p>
+              </div>
+
+              <div className="left-page-number">
+                {String(currentIndex * 2 + 1).padStart(2, "0")}
+              </div>
+            </div>
+
+            <div className={`book-right ${isFlipping ? "flipping" : ""}`}>
+              <div className="right-page-content">
+                <span className="page-label">OUR SPECIAL SELECTION</span>
+
+                <h2 className="menu-category-title">
+                  {currentMenu.category}
+                </h2>
+
+                <div className="menu-title-line"></div>
+
+                <ul className="menu-list">
+                  {currentMenu.items.map((item, idx) => (
+                    <li className="menu-item" key={`${item.name}-${idx}`}>
+                      <span className="item-name">{item.name}</span>
+                      <span className="item-dots"></span>
+                      <span className="item-price">{item.price}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="page-footer">
+                  <span>Thank you for dining with us</span>
+                  <span>
+                    {String(currentIndex * 2 + 2).padStart(2, "0")}
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
         <button
           className="nav-btn"
           onClick={handleNext}
-          aria-label="Next Category"
+          aria-label="Next menu category"
+          disabled={isFlipping}
+          type="button"
         >
           &#8250;
         </button>
+      </section>
+
+      {/* BOOK CONTROLS */}
+      <div className="book-controls">
+        <button onClick={handlePrev} disabled={isFlipping} type="button">
+          &#8592; Previous
+        </button>
+
+        <span>
+          Category {currentIndex + 1} / {menuData.length}
+        </span>
+
+        <button onClick={handleNext} disabled={isFlipping} type="button">
+          Next &#8594;
+        </button>
       </div>
 
-      {/* 2. "Our Delicious Menu" Spiral Notebook Grid */}
-      <div className="grid-section">
-        <h2 className="section-heading">Our Delicious Menu</h2>
-        <div className="category-grid">
-          {allCategories.map((cat, idx) => (
-            <div
-              className="notebook-card"
-              key={idx}
-              onClick={() => handleCategoryClick(cat.name)}
+      {/* MENU ITEMS BELOW THE BOOK */}
+      <section className="all-menu-section">
+        <div className="menu-section-heading">
+          <span className="menu-eyebrow">EXPLORE OUR TASTE</span>
+          <h2>OUR DELICIOUS MENU</h2>
+          <p>Choose your favourite category</p>
+        </div>
+
+        <div className="menu-category-grid">
+          {menuData.map((item, index) => (
+            <button
+              type="button"
+              key={item.category}
+              className={`category-book-card ${
+                currentIndex === index ? "selected" : ""
+              }`}
+              onClick={() => {
+                changePage(index);
+                document.querySelector(".flipbook-wrapper")?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "center",
+                });
+              }}
             >
-              <div className="notebook-cover">
-                <img src={cat.image} alt={cat.name} />
+              <div className="category-book-image">
+                <img
+                  src={item.image || FALLBACK_IMAGE}
+                  alt={item.category}
+                  loading="lazy"
+                  onError={(event) => {
+                    event.currentTarget.onerror = null;
+                    event.currentTarget.src = FALLBACK_IMAGE;
+                  }}
+                />
+
+                <span className="category-book-number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
               </div>
-              <p className="notebook-label">{cat.name}</p>
-            </div>
+
+              <h3>{item.category}</h3>
+            </button>
           ))}
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

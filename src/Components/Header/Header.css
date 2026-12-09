@@ -15,8 +15,8 @@
 }
 
 .header .wrap {
-  max-width: 1200px;
-  width: 92%;
+  max-width: 1500px;
+  width: 96%;
   height: 100%;
   margin: auto;
   display: flex;
@@ -85,7 +85,7 @@
   color: var(--accent-dark);
 }
 
-/* NAVIGATION WRAPPER */
+/* NAVIGATION */
 
 .header-nav {
   display: flex;
@@ -93,6 +93,39 @@
   justify-content: flex-end;
   flex: 1;
   min-width: 0;
+}
+
+/* Keep all desktop nav items on one line */
+
+.header-nav .navbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  width: 100%;
+  gap: 16px;
+}
+
+.header-nav .nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 18px;
+  white-space: nowrap;
+}
+
+.header-nav .nav-link {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.header-nav .book-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* HAMBURGER */
@@ -170,8 +203,6 @@ body {
     display: flex;
   }
 
-  /* MOBILE DROPDOWN */
-
   .header-nav {
     position: absolute;
     top: 72px;
@@ -186,7 +217,6 @@ body {
     border-top: 3px solid #C49A45;
     border-radius: 0 0 12px 12px;
     box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
-
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -199,6 +229,36 @@ body {
     visibility: visible;
     pointer-events: auto;
     transform: translateY(0);
+  }
+
+  .header-nav .navbar {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .header-nav .nav-links {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .header-nav .nav-link {
+    display: block;
+    width: 100%;
+    padding: 13px 10px;
+    white-space: normal;
+  }
+
+  .header-nav .book-btn {
+    width: 100%;
+    margin-top: 10px;
+    text-align: center;
   }
 
   body {
@@ -235,26 +295,4 @@ body {
     width: 40px;
     height: 40px;
   }
-}
-
-.book-now-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #c99d42;
-  color: #fff;
-  padding: 20px 32px;
-  border-radius: 50px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 15px;
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-.book-now-btn:hover {
-  background: #a77c28;
-  color: #fff;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(201, 157, 66, 0.3);
 }

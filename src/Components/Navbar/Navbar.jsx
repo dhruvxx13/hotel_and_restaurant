@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import './Navbar.css';
 
 export default function Navbar({ onNavigate }) {
@@ -15,6 +15,14 @@ export default function Navbar({ onNavigate }) {
     { name: 'Gallery', path: '/gallery' },
     { name: 'Contact', path: '/contact' }
   ];
+
+  const whatsappNumber = '918320280558';
+
+  const message = encodeURIComponent(
+    'Hello Elite Escape! I want to make a booking inquiry. Please share the details.'
+  );
+
+  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${message}`;
 
   return (
     <nav className="navbar">
@@ -34,13 +42,15 @@ export default function Navbar({ onNavigate }) {
         ))}
       </div>
 
-      <Link
-        to="/booking"
+      <a
+        href={whatsappLink}
         className="book-btn"
+        target="_blank"
+        rel="noopener noreferrer"
         onClick={onNavigate}
       >
         BOOK NOW
-      </Link>
+      </a>
     </nav>
   );
 }
