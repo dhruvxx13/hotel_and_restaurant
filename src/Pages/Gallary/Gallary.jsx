@@ -1,37 +1,62 @@
 
 import React, { useEffect, useState, useCallback } from 'react';
 import PageHero from '../../Components/PageHero/PageHero';
-import { galleryItems, images } from '../Data/siteData';
+
+import {
+  galleryItems,
+  images
+} from '../Data/siteData';
+
 import './Gallary.css';
 
-export default function Gallary({ t, language, standalone = true }) {
+export default function Gallary({
+  t,
+  language,
+  standalone = true
+}) {
   const [filter, setFilter] = useState('all');
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const g = t?.gallery || {};
 
+  // Combine existing and new gallery photos
+  const allGalleryItems = [
+    ...galleryItems,
+  ];
+
+  // Filter gallery images
   const visibleItems =
     filter === 'all'
-      ? galleryItems
-      : galleryItems.filter((item) => item.category === filter);
+      ? allGalleryItems
+      : allGalleryItems.filter(
+          (item) => item.category === filter
+        );
 
   const activeItem =
-    lightboxIndex !== null ? visibleItems[lightboxIndex] : null;
+    lightboxIndex !== null
+      ? visibleItems[lightboxIndex]
+      : null;
 
+  // Language support
   const getMeta = (item) =>
     item?.[language] || item?.en || {
       title: 'Gallery',
       caption: ''
     };
 
-  const closeLightbox = () => setLightboxIndex(null);
+  // Close preview
+  const closeLightbox = () => {
+    setLightboxIndex(null);
+  };
 
   // Previous image
   const showPrevious = useCallback(() => {
     if (visibleItems.length <= 1) return;
 
     setLightboxIndex((current) =>
-      current === 0 ? visibleItems.length - 1 : current - 1
+      current === 0
+        ? visibleItems.length - 1
+        : current - 1
     );
   }, [visibleItems.length]);
 
@@ -40,7 +65,9 @@ export default function Gallary({ t, language, standalone = true }) {
     if (visibleItems.length <= 1) return;
 
     setLightboxIndex((current) =>
-      current === visibleItems.length - 1 ? 0 : current + 1
+      current === visibleItems.length - 1
+        ? 0
+        : current + 1
     );
   }, [visibleItems.length]);
 
@@ -55,10 +82,12 @@ export default function Gallary({ t, language, standalone = true }) {
     };
 
     document.body.style.overflow = 'hidden';
+
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
       document.body.style.overflow = '';
+
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [lightboxIndex, showNext, showPrevious]);
@@ -66,8 +95,11 @@ export default function Gallary({ t, language, standalone = true }) {
   // Gallery filters
   const filters = g.filters || [
     { id: 'all', label: 'All' },
+
     ...Array.from(
-      new Set(galleryItems.map((item) => item.category))
+      new Set(
+        allGalleryItems.map((item) => item.category)
+      )
     )
       .filter(Boolean)
       .map((category) => ({
@@ -78,12 +110,14 @@ export default function Gallary({ t, language, standalone = true }) {
 
   return (
     <>
+      {/* Page Hero */}
       {standalone && (
         <PageHero
           tag={g.tag || 'Our Gallery'}
           title={g.title || 'Explore Our Gallery'}
           subtitle={
-            g.subtitle || 'Discover the Elite Escape experience.'
+            g.subtitle ||
+            'Discover the Elite Escape experience.'
           }
           image={images.pool}
         />
@@ -97,6 +131,7 @@ export default function Gallary({ t, language, standalone = true }) {
 
           {/* Gallery Heading */}
           <div className="section-header-center gallery-heading">
+
             <span className="eyebrow">
               {g.tag || 'Our Gallery'}
             </span>
@@ -111,6 +146,7 @@ export default function Gallary({ t, language, standalone = true }) {
               {g.subtitle ||
                 'Explore our rooms, dining, hospitality and memorable experiences.'}
             </p>
+
           </div>
 
           {/* Gallery Filters */}
@@ -141,6 +177,7 @@ export default function Gallary({ t, language, standalone = true }) {
           {/* Gallery Images */}
           {visibleItems.length > 0 ? (
             <div className="gallery-grid">
+
               {visibleItems.map((item, index) => {
                 const meta = getMeta(item);
 
@@ -153,6 +190,7 @@ export default function Gallary({ t, language, standalone = true }) {
                     aria-label={`View ${meta.title}`}
                   >
                     <div className="gallery-image-wrap">
+
                       <img
                         src={item.image}
                         alt={meta.title}
@@ -165,24 +203,28 @@ export default function Gallary({ t, language, standalone = true }) {
                       >
                         +
                       </span>
+
                     </div>
 
                     <div className="gallery-caption">
                       <strong>{meta.title}</strong>
                       <span>{meta.caption}</span>
                     </div>
+
                   </button>
                 );
               })}
+
             </div>
           ) : (
             <p className="gallery-empty">
               No images available in this category.
             </p>
           )}
+
         </div>
 
-        {/* Lightbox */}
+        {/* Lightbox Preview */}
         {activeItem && (
           <div
             className="lightbox"
@@ -195,6 +237,7 @@ export default function Gallary({ t, language, standalone = true }) {
               className="lightbox-inner"
               onClick={(e) => e.stopPropagation()}
             >
+
               {/* Close Button */}
               <button
                 type="button"
@@ -205,7 +248,7 @@ export default function Gallary({ t, language, standalone = true }) {
                 ×
               </button>
 
-              {/* Previous and Next Buttons */}
+              {/* Previous / Next */}
               {visibleItems.length > 1 && (
                 <>
                   <button
@@ -236,6 +279,7 @@ export default function Gallary({ t, language, standalone = true }) {
 
               {/* Image Details */}
               <div className="lightbox-meta">
+
                 <strong>
                   {getMeta(activeItem).title}
                 </strong>
@@ -247,10 +291,13 @@ export default function Gallary({ t, language, standalone = true }) {
                 <span className="lightbox-count">
                   {lightboxIndex + 1} / {visibleItems.length}
                 </span>
+
               </div>
+
             </div>
           </div>
         )}
+
       </section>
     </>
   );
