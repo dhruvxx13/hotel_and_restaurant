@@ -1,82 +1,342 @@
 
-import React from 'react';
-import PageHero from '../../Components/PageHero/PageHero';
-import { images } from '../Data/siteData';
-import './WhyChooseUsPage.css';
+import React from "react";
+import PageHero from "../../Components/PageHero/PageHero";
+import { images } from "../Data/siteData";
+import "./WhyChooseUsPage.css";
+
+const defaultItems = [
+  {
+    num: "01",
+    icon: "✧",
+    title: "Luxury Accommodation",
+    desc: "Relax in beautifully designed rooms with elegant interiors, comfortable bedding and modern amenities.",
+    detail: "COMFORT & ELEGANCE"
+  },
+  {
+    num: "02",
+    icon: "◇",
+    title: "Warm Hospitality",
+    desc: "Experience friendly service, personal attention and a welcoming atmosphere throughout your visit.",
+    detail: "PERSONAL ATTENTION"
+  },
+  {
+    num: "03",
+    icon: "✦",
+    title: "Exceptional Dining",
+    desc: "Enjoy delicious food prepared with quality ingredients, delightful flavours and beautiful presentation.",
+    detail: "TASTE & QUALITY"
+  },
+  {
+    num: "04",
+    icon: "♧",
+    title: "Modern Facilities",
+    desc: "Enjoy convenient facilities and thoughtfully designed spaces that make every visit comfortable.",
+    detail: "MODERN AMENITIES"
+  },
+  {
+    num: "05",
+    icon: "☆",
+    title: "Beautiful Interiors",
+    desc: "Discover elegant interiors and welcoming spaces created to make you feel relaxed and comfortable.",
+    detail: "STYLE & DESIGN"
+  },
+  {
+    num: "06",
+    icon: "❖",
+    title: "Perfect Celebrations",
+    desc: "Make family gatherings and special occasions more memorable in our welcoming surroundings.",
+    detail: "SPECIAL MOMENTS"
+  },
+  {
+    num: "07",
+    icon: "♢",
+    title: "Quality & Cleanliness",
+    desc: "We value clean surroundings, well-maintained spaces and attention to every little detail.",
+    detail: "CARE & HYGIENE"
+  },
+  {
+    num: "08",
+    icon: "✺",
+    title: "Memorable Experiences",
+    desc: "From relaxing stays to delightful dining, every visit is an opportunity to create beautiful memories.",
+    detail: "EVERY VISIT MATTERS"
+  }
+];
 
 export default function WhyChooseUs({ t, standalone = false }) {
   const w = t?.whyChooseUs || {};
-  const items = w.items || [];
+  const items = w.items?.length ? w.items : defaultItems;
+
+  const highlights = [
+    { number: "01", title: "Thoughtful Service", desc: "Care in every detail", icon: "✧" },
+    { number: "02", title: "Elegant Spaces", desc: "Comfort with style", icon: "◇" },
+    { number: "03", title: "Quality Dining", desc: "Flavours to remember", icon: "✦" },
+    { number: "04", title: "Special Moments", desc: "Memories that last", icon: "☆" }
+  ];
 
   return (
     <>
       {standalone && (
         <PageHero
-          tag={w.tag || 'Why Choose Us'}
-          title={w.title || 'The Elite Escape Experience'}
+          tag={w.tag || "WHY CHOOSE US"}
+          title={w.title || "The Elite Escape Experience"}
           subtitle={
             w.subtitle ||
-            'Discover the difference of comfort, care and warm hospitality.'
+            "Discover the difference of comfort, care and warm hospitality."
           }
           image={images.lounge}
         />
       )}
 
-      <section
-        id="why-choose-us"
-        className="section offerings why-section"
-      >
+      <section id="why-choose-us" className="section why-section">
         <div className="wrap">
 
-          <div className="section-heading why-heading">
+          {/* TOP INTRODUCTION */}
+          <div className="why-heading">
+
             <div className="why-heading-content">
-              <span className="eyebrow">
-                {w.tag || 'Why Choose Us'}
+              <div className="why-top-decoration">
+                <span className="why-top-line"></span>
+                <span className="why-top-star">✦</span>
+                <span className="why-top-line"></span>
+              </div>
+
+              <span className="why-eyebrow">
+                <span></span>
+                {w.tag || "THE ELITE DIFFERENCE"}
+                <span></span>
               </span>
 
               <h2>
-                {w.title || 'Why Stay With Us?'}
+                {w.title || "Why Choose"} <em>Us?</em>
               </h2>
 
-              <div className="title-bar left" />
+              <div className="why-title-decoration">
+                <span></span>
+                <i>✦</i>
+                <span></span>
+              </div>
+
+              <span className="why-heading-note">
+                COMFORT · CARE · EXPERIENCE
+              </span>
             </div>
 
-            <p className="body-copy">
-              {w.subtitle ||
-                'We bring together comfort, quality and thoughtful hospitality to make every visit special.'}
+            <div className="why-intro-text">
+              <span className="why-intro-mark">“</span>
+              <p>
+                {w.subtitle ||
+                  "At Elite Escape, we believe a great hotel experience is about more than just a place to stay. It is about comfort, thoughtful service, delicious dining and the little details that make every visit special."}
+              </p>
+              <p>
+                Our aim is to bring together elegant surroundings, quality
+                hospitality and welcoming experiences for every guest.
+              </p>
+              <div className="why-intro-bottom">
+                <span></span>
+                <small>THE ELITE EXPERIENCE</small>
+              </div>
+            </div>
+
+          </div>
+
+          {/* HIGHLIGHTS */}
+          <div className="why-highlights">
+            {highlights.map((item) => (
+              <div className="why-highlight" key={item.number}>
+                <span className="why-highlight-icon">{item.icon}</span>
+                <div>
+                  <span className="why-highlight-number">{item.number}</span>
+                  <h4>{item.title}</h4>
+                  <p>{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* MIDDLE DECORATIVE DIVIDER */}
+          <div className="why-middle-divider">
+            <span></span>
+            <div className="why-divider-center">
+              <i>✧</i>
+              <span>THE EXPERIENCE</span>
+              <i>✧</i>
+            </div>
+            <span></span>
+          </div>
+
+          {/* FEATURE HEADING */}
+          <div className="why-feature-heading">
+            <div>
+              <span className="why-small-label">
+                <i></i> THE REASONS TO LOVE US
+              </span>
+              <h3>Designed Around Your Experience</h3>
+            </div>
+
+            <p>
+              Every little detail matters. Explore what makes your stay and
+              dining experience special.
             </p>
           </div>
 
+          {/* FEATURE CARDS */}
           <div className="why-grid">
             {items.map((item, index) => (
               <article
                 className="why-card"
                 key={item.num || index}
+                style={{ "--card-index": index }}
               >
                 <div className="why-card-top">
-                  <span className="card-num">
-                    {item.num || String(index + 1).padStart(2, '0')}
+                  <span className="why-number">
+                    {item.num || String(index + 1).padStart(2, "0")}
                   </span>
-
-                  <span className="why-card-icon" aria-hidden="true">
-                    {['✦', '◇', '✧', '◆', '★', '❖', '✥', '✺'][index % 8]}
+                  <span className="why-card-icon">
+                    {item.icon || "✧"}
                   </span>
                 </div>
 
-                <h3>{item.title}</h3>
+                <div className="why-card-content">
+                  <span className="why-card-detail">
+                    {item.detail || "THE ELITE EXPERIENCE"}
+                  </span>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                </div>
 
-                <p>{item.desc}</p>
-
-                <span className="why-card-line" />
+                <div className="why-card-bottom">
+                  <span className="why-card-line"></span>
+                  <span className="why-card-arrow">↗</span>
+                </div>
               </article>
             ))}
           </div>
 
-          {items.length === 0 && (
-            <p className="why-empty">
-              Information will be available soon.
-            </p>
-          )}
+          {/* MIDDLE IMAGE EXPERIENCE */}
+          <section className="why-experience">
+
+            <div className="why-experience-image">
+              <img
+                src={
+                  images.lounge ||
+                  "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85"
+                }
+                alt="Elegant hotel interior"
+              />
+
+              <div className="why-image-overlay"></div>
+
+              <div className="why-image-caption">
+                <span>THE ELITE ESCAPE</span>
+                <p>A place to feel at home.</p>
+              </div>
+
+              <div className="why-image-number">01 / 04</div>
+
+              <div className="why-image-frame"></div>
+            </div>
+
+            <div className="why-experience-content">
+
+              <span className="why-small-label">
+                <i></i> A DIFFERENT KIND OF EXPERIENCE
+              </span>
+
+              <h3>
+                Where Every
+                <br />
+                Moment Feels <em>Special.</em>
+              </h3>
+
+              <div className="why-experience-divider">
+                <span></span>
+                <i>✦</i>
+                <span></span>
+              </div>
+
+              <p>
+                We believe the best experiences are created through thoughtful
+                hospitality, beautiful surroundings and attention to the
+                smallest details.
+              </p>
+
+              <p>
+                Whether you visit for a relaxing stay, a delicious meal or a
+                special celebration, we look forward to making your time
+                memorable.
+              </p>
+
+              <div className="why-experience-points">
+                <div>
+                  <span>✦</span>
+                  <p>Comfortable & welcoming atmosphere</p>
+                </div>
+                <div>
+                  <span>✦</span>
+                  <p>Thoughtful service at every step</p>
+                </div>
+                <div>
+                  <span>✦</span>
+                  <p>Experiences worth remembering</p>
+                </div>
+              </div>
+
+              <div className="why-experience-sign">
+                <span className="why-sign-line"></span>
+                <span>THE ART OF HOSPITALITY</span>
+              </div>
+
+            </div>
+          </section>
+
+          {/* BOTTOM DECORATIVE MESSAGE */}
+          <div className="why-message-strip">
+            <div className="why-message-icon">✧</div>
+            <div>
+              <span>A WARM WELCOME AWAITS</span>
+              <h4>Beautiful moments begin with a wonderful experience.</h4>
+            </div>
+            <div className="why-message-star">✦</div>
+          </div>
+
+          {/* FINAL LUXURY BANNER */}
+          <div className="why-bottom-banner">
+
+            <div className="why-banner-decoration">✦</div>
+
+            <div className="why-banner-content">
+              <span className="why-banner-eyebrow">
+                WELCOME TO ELITE ESCAPE
+              </span>
+
+              <h3>
+                Your Comfort.
+                <br />
+                <em>Our Commitment.</em>
+              </h3>
+
+              <p>
+                More than a destination, it is an experience shaped by comfort,
+                care and moments you will always remember.
+              </p>
+
+              <a href="/contact" className="why-banner-button">
+                DISCOVER MORE <span>↗</span>
+              </a>
+            </div>
+
+            <div className="why-banner-side">
+              <span>ELITE</span>
+              <span className="why-banner-side-line"></span>
+              <span>ESCAPE</span>
+              <i>✧</i>
+            </div>
+
+            <div className="why-banner-watermark">E</div>
+
+            <div className="why-banner-corner">✧</div>
+          </div>
 
         </div>
       </section>
