@@ -1,3 +1,4 @@
+
 /* =========================================
    ELITE ESCAPE PREMIUM FOOTER
 ========================================= */
@@ -26,7 +27,7 @@
 }
 
 /* =========================================
-   BOOKING CTA
+   BOOKING CTA - HOME PAGE ONLY
 ========================================= */
 
 .footer-cta {
@@ -39,6 +40,16 @@
     rgba(15, 11, 8, 0.3)
   );
   border-bottom: 1px solid rgba(197, 147, 56, 0.25);
+}
+
+/* Hide CTA on all inner pages */
+.footer-inner-page .footer-cta {
+  display: none !important;
+}
+
+/* Show CTA only on Home */
+.footer-home .footer-cta {
+  display: block;
 }
 
 .footer-cta-inner {
@@ -441,6 +452,22 @@
   .footer-bottom p {
     font-size: 0.76rem;
   }
+
+  /* HOME PAGE CTA MOBILE */
+  .footer-home .footer-cta {
+    display: block;
+    padding: 38px 0;
+  }
+
+  .footer-home .footer-cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .footer-home .footer-booking-btn {
+    width: 100%;
+  }
 }
 
 /* =========================================
@@ -475,17 +502,17 @@
   }
 }
 
-/* WHATSAPP SOCIAL ICON */
+/* =========================================
+   WHATSAPP SOCIAL ICON
+========================================= */
 
 .footer-socials .social-circle.wa {
   background: #25D366;
   color: #ffffff;
   border: 1px solid #25D366;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   transition: all 0.3s ease;
 }
 
@@ -493,7 +520,6 @@
   background: #128C7E;
   border-color: #128C7E;
   color: #ffffff;
-
   transform: translateY(-5px);
   box-shadow: 0 6px 18px rgba(37, 211, 102, 0.3);
 }
@@ -502,7 +528,4 @@
   width: 22px;
   height: 22px;
   display: block;
-
 }
-
-

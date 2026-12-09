@@ -1,9 +1,6 @@
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import "./Menu.css";
-
-const FALLBACK_IMAGE =
-  "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1000&q=85";
 
 const menuData = [
   {
@@ -15,8 +12,8 @@ const menuData = [
       { name: "Masala Tea", price: "₹40.00" },
       { name: "Fresh Lime Soda", price: "₹90.00" },
       { name: "Chocolate Milkshake", price: "₹140.00" },
-      { name: "Oreo Milkshake", price: "₹150.00" },
-    ],
+      { name: "Oreo Milkshake", price: "₹150.00" }
+    ]
   },
   {
     category: "Papad & Fries",
@@ -26,8 +23,8 @@ const menuData = [
       { name: "Masala Papad", price: "₹70.00" },
       { name: "French Fries", price: "₹120.00" },
       { name: "Peri Peri Fries", price: "₹140.00" },
-      { name: "Cheese Fries", price: "₹160.00" },
-    ],
+      { name: "Cheese Fries", price: "₹160.00" }
+    ]
   },
   {
     category: "Chinese Soup",
@@ -37,8 +34,8 @@ const menuData = [
       { name: "Hot & Sour Soup", price: "₹120.00" },
       { name: "Sweet Corn Soup", price: "₹110.00" },
       { name: "Tomato Soup", price: "₹100.00" },
-      { name: "Clear Vegetable Soup", price: "₹100.00" },
-    ],
+      { name: "Clear Vegetable Soup", price: "₹100.00" }
+    ]
   },
   {
     category: "Salad & Raita",
@@ -48,8 +45,8 @@ const menuData = [
       { name: "Russian Salad", price: "₹150.00" },
       { name: "Boondi Raita", price: "₹90.00" },
       { name: "Pineapple Raita", price: "₹120.00" },
-      { name: "Mix Vegetable Raita", price: "₹110.00" },
-    ],
+      { name: "Mix Vegetable Raita", price: "₹110.00" }
+    ]
   },
   {
     category: "Chinese Starter",
@@ -62,8 +59,8 @@ const menuData = [
       { name: "Crispy Corn", price: "₹180.00" },
       { name: "Spring Roll", price: "₹160.00" },
       { name: "Veg 65", price: "₹170.00" },
-      { name: "Honey Chilli Potato", price: "₹180.00" },
-    ],
+      { name: "Honey Chilli Potato", price: "₹180.00" }
+    ]
   },
   {
     category: "Tandoori Khajana",
@@ -76,8 +73,8 @@ const menuData = [
       { name: "Hara Bhara Kebab", price: "₹200.00" },
       { name: "Veg Seekh Kebab", price: "₹210.00" },
       { name: "Tandoori Aloo", price: "₹180.00" },
-      { name: "Paneer Shashlik", price: "₹280.00" },
-    ],
+      { name: "Paneer Shashlik", price: "₹280.00" }
+    ]
   },
   {
     category: "Pasta",
@@ -89,8 +86,8 @@ const menuData = [
       { name: "Arrabiata Pasta", price: "₹190.00" },
       { name: "Alfredo Pasta", price: "₹200.00" },
       { name: "Mac & Cheese Pasta", price: "₹210.00" },
-      { name: "Pesto Pasta", price: "₹200.00" },
-    ],
+      { name: "Pesto Pasta", price: "₹200.00" }
+    ]
   },
   {
     category: "Baked Dish",
@@ -99,8 +96,8 @@ const menuData = [
       { name: "Veg Baked Dish", price: "₹220.00" },
       { name: "Cheese Baked Dish", price: "₹250.00" },
       { name: "Mexican Baked Dish", price: "₹240.00" },
-      { name: "Italian Baked Dish", price: "₹250.00" },
-    ],
+      { name: "Italian Baked Dish", price: "₹250.00" }
+    ]
   },
   {
     category: "Noodles",
@@ -110,8 +107,8 @@ const menuData = [
       { name: "Schezwan Noodles", price: "₹180.00" },
       { name: "Chilli Garlic Noodles", price: "₹180.00" },
       { name: "Singapore Noodles", price: "₹200.00" },
-      { name: "Paneer Noodles", price: "₹210.00" },
-    ],
+      { name: "Paneer Noodles", price: "₹210.00" }
+    ]
   },
   {
     category: "Chinese Rice",
@@ -121,8 +118,8 @@ const menuData = [
       { name: "Schezwan Fried Rice", price: "₹180.00" },
       { name: "Triple Schezwan Rice", price: "₹220.00" },
       { name: "Paneer Fried Rice", price: "₹200.00" },
-      { name: "Garlic Fried Rice", price: "₹180.00" },
-    ],
+      { name: "Garlic Fried Rice", price: "₹180.00" }
+    ]
   },
   {
     category: "Pizza",
@@ -132,8 +129,8 @@ const menuData = [
       { name: "Farmhouse Pizza", price: "₹250.00" },
       { name: "Paneer Tikka Pizza", price: "₹260.00" },
       { name: "Mexican Pizza", price: "₹240.00" },
-      { name: "Cheese Burst Pizza", price: "₹280.00" },
-    ],
+      { name: "Cheese Burst Pizza", price: "₹280.00" }
+    ]
   },
   {
     category: "Sandwich",
@@ -143,8 +140,8 @@ const menuData = [
       { name: "Cheese Sandwich", price: "₹130.00" },
       { name: "Club Sandwich", price: "₹170.00" },
       { name: "Grilled Sandwich", price: "₹140.00" },
-      { name: "Paneer Sandwich", price: "₹160.00" },
-    ],
+      { name: "Paneer Sandwich", price: "₹160.00" }
+    ]
   },
   {
     category: "Burger",
@@ -154,8 +151,8 @@ const menuData = [
       { name: "Cheese Burger", price: "₹130.00" },
       { name: "Paneer Burger", price: "₹150.00" },
       { name: "Crispy Burger", price: "₹140.00" },
-      { name: "Double Cheese Burger", price: "₹180.00" },
-    ],
+      { name: "Double Cheese Burger", price: "₹180.00" }
+    ]
   },
   {
     category: "Special Sizzler",
@@ -164,8 +161,8 @@ const menuData = [
       { name: "Chinese Sizzler", price: "₹320.00" },
       { name: "Paneer Sizzler", price: "₹350.00" },
       { name: "Mexican Sizzler", price: "₹340.00" },
-      { name: "Italian Sizzler", price: "₹360.00" },
-    ],
+      { name: "Italian Sizzler", price: "₹360.00" }
+    ]
   },
   {
     category: "Kathiyawadi",
@@ -175,8 +172,8 @@ const menuData = [
       { name: "Ringan Bharta", price: "₹180.00" },
       { name: "Lasaniya Batata", price: "₹170.00" },
       { name: "Bharela Ringan", price: "₹190.00" },
-      { name: "Kathiyawadi Thali", price: "₹250.00" },
-    ],
+      { name: "Kathiyawadi Thali", price: "₹250.00" }
+    ]
   },
   {
     category: "Indian Veg Garden",
@@ -186,8 +183,8 @@ const menuData = [
       { name: "Veg Kolhapuri", price: "₹200.00" },
       { name: "Veg Handi", price: "₹210.00" },
       { name: "Veg Jaipuri", price: "₹210.00" },
-      { name: "Navratan Korma", price: "₹220.00" },
-    ],
+      { name: "Navratan Korma", price: "₹220.00" }
+    ]
   },
   {
     category: "Indian Paneer Surprise",
@@ -197,8 +194,8 @@ const menuData = [
       { name: "Kadai Paneer", price: "₹220.00" },
       { name: "Shahi Paneer", price: "₹240.00" },
       { name: "Paneer Lababdar", price: "₹250.00" },
-      { name: "Palak Paneer", price: "₹210.00" },
-    ],
+      { name: "Palak Paneer", price: "₹210.00" }
+    ]
   },
   {
     category: "Kofta Curry",
@@ -207,8 +204,8 @@ const menuData = [
       { name: "Malai Kofta", price: "₹220.00" },
       { name: "Veg Kofta Curry", price: "₹200.00" },
       { name: "Nargisi Kofta", price: "₹230.00" },
-      { name: "Cheese Kofta", price: "₹240.00" },
-    ],
+      { name: "Cheese Kofta", price: "₹240.00" }
+    ]
   },
   {
     category: "Kaju & Cheese Curry",
@@ -218,12 +215,12 @@ const menuData = [
       { name: "Kaju Masala", price: "₹260.00" },
       { name: "Kaju Paneer", price: "₹270.00" },
       { name: "Cheese Butter Masala", price: "₹250.00" },
-      { name: "Kaju Cheese Curry", price: "₹280.00" },
-    ],
+      { name: "Kaju Cheese Curry", price: "₹280.00" }
+    ]
   },
   {
     category: "Indian Tandoori Roti",
-    image: "/tandoori-naan.png",
+    image: "https://cloverstatic.com/menu-assets/items/M6AH2H2JZB55G.jpeg",
     items: [
       { name: "Butter Roti", price: "₹30.00" },
       { name: "Plain Naan", price: "₹45.00" },
@@ -233,8 +230,8 @@ const menuData = [
       { name: "Butter Garlic Naan", price: "₹80.00" },
       { name: "Cheese Naan", price: "₹90.00" },
       { name: "Stuffed Naan", price: "₹100.00" },
-      { name: "Lachha Paratha", price: "₹60.00" },
-    ],
+      { name: "Lachha Paratha", price: "₹60.00" }
+    ]
   },
   {
     category: "Dal",
@@ -243,8 +240,8 @@ const menuData = [
       { name: "Dal Fry", price: "₹150.00" },
       { name: "Dal Tadka", price: "₹170.00" },
       { name: "Dal Makhani", price: "₹200.00" },
-      { name: "Gujarati Dal", price: "₹130.00" },
-    ],
+      { name: "Gujarati Dal", price: "₹130.00" }
+    ]
   },
   {
     category: "Rice",
@@ -254,8 +251,8 @@ const menuData = [
       { name: "Jeera Rice", price: "₹140.00" },
       { name: "Veg Pulao", price: "₹170.00" },
       { name: "Peas Pulao", price: "₹160.00" },
-      { name: "Veg Biryani", price: "₹190.00" },
-    ],
+      { name: "Veg Biryani", price: "₹190.00" }
+    ]
   },
   {
     category: "Dosa",
@@ -266,7 +263,8 @@ const menuData = [
       { name: "Mysore Masala Dosa", price: "₹150.00" },
       { name: "Cheese Dosa", price: "₹160.00" },
       { name: "Paper Dosa", price: "₹140.00" },
-    ],
+      { name: "Cheese Mysore Dosa", price: "₹180.00" }
+    ]
   },
   {
     category: "Uttapam",
@@ -276,189 +274,341 @@ const menuData = [
       { name: "Onion Uttapam", price: "₹130.00" },
       { name: "Tomato Uttapam", price: "₹130.00" },
       { name: "Mix Veg Uttapam", price: "₹150.00" },
-      { name: "Cheese Uttapam", price: "₹170.00" },
-    ],
-  },
+      { name: "Cheese Uttapam", price: "₹170.00" }
+    ]
+  }
 ];
 
 export default function Menu() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipping, setIsFlipping] = useState(false);
+  const [isBookOpen, setIsBookOpen] = useState(false);
+  const [isOpening, setIsOpening] = useState(false);
+  const [flipDirection, setFlipDirection] = useState("next");
 
-  const changePage = (newIndex) => {
-    if (isFlipping || newIndex === currentIndex) return;
+  const touchStart = useRef({ x: 0, y: 0 });
+  const didSwipe = useRef(false);
+  const flipTimer = useRef(null);
+  const clickTimer = useRef(null);
 
-    setIsFlipping(true);
+  const currentMenu = menuData[currentIndex];
+
+  // OPEN BOOK
+  const openBook = (index = 0) => {
+    if (isOpening) return;
+
+    if (isBookOpen) {
+      setCurrentIndex(index);
+      return;
+    }
+
+    setCurrentIndex(index);
+    setIsOpening(true);
 
     window.setTimeout(() => {
+      setIsBookOpen(true);
+      setIsOpening(false);
+    }, 750);
+  };
+
+  // CHANGE CATEGORY
+  const changePage = (direction) => {
+    if (isFlipping) return;
+
+    const newIndex =
+      direction === "next"
+        ? (currentIndex + 1) % menuData.length
+        : (currentIndex - 1 + menuData.length) % menuData.length;
+
+    setFlipDirection(direction);
+    setIsFlipping(true);
+
+    window.clearTimeout(flipTimer.current);
+
+    flipTimer.current = window.setTimeout(() => {
       setCurrentIndex(newIndex);
       setIsFlipping(false);
     }, 450);
   };
 
-  const handlePrev = () => {
-    const prev = (currentIndex - 1 + menuData.length) % menuData.length;
-    changePage(prev);
+  const handlePrev = () => changePage("prev");
+  const handleNext = () => changePage("next");
+
+  // START SWIPE ON SUB PAGE
+  const handleSwipeStart = (e) => {
+    if (e.pointerType !== "touch") return;
+
+    touchStart.current = {
+      x: e.clientX,
+      y: e.clientY
+    };
+
+    didSwipe.current = false;
   };
 
-  const handleNext = () => {
-    const next = (currentIndex + 1) % menuData.length;
-    changePage(next);
+  // END SWIPE ON SUB PAGE
+  const handleSwipeEnd = (e) => {
+    if (e.pointerType !== "touch") return;
+
+    const dx = e.clientX - touchStart.current.x;
+    const dy = e.clientY - touchStart.current.y;
+
+    if (Math.abs(dx) < 40) return;
+    if (Math.abs(dx) < Math.abs(dy)) return;
+
+    didSwipe.current = true;
+
+    if (dx < 0) {
+      handleNext();
+    } else {
+      handlePrev();
+    }
+
+    window.clearTimeout(clickTimer.current);
+    clickTimer.current = window.setTimeout(() => {
+      didSwipe.current = false;
+    }, 500);
   };
 
-  const currentMenu = menuData[currentIndex];
+  // PREVENT DOUBLE NAVIGATION AFTER SWIPE
+  const handlePageClick = (direction) => {
+    if (didSwipe.current) {
+      didSwipe.current = false;
+      window.clearTimeout(clickTimer.current);
+      return;
+    }
+
+    if (direction === "next") {
+      handleNext();
+    } else {
+      handlePrev();
+    }
+  };
 
   return (
     <main className="menu-page">
+
+      {/* INTRO */}
       <section className="menu-intro">
         <span className="menu-eyebrow">ELITE ESCAPE</span>
         <h1>Our Food Menu</h1>
         <p>Discover delicious flavours in every page.</p>
       </section>
 
-      {/* 3D FLIPBOOK */}
-      <section className="flipbook-wrapper">
-        <button
-          className="nav-btn"
-          onClick={handlePrev}
-          aria-label="Previous menu category"
-          disabled={isFlipping}
-          type="button"
-        >
-          &#8249;
-        </button>
+      {/* CLOSED BOOK */}
+      {!isBookOpen && (
+        <section className="closed-book-area">
 
-        <div className="book-shell">
-          <div className="book-spine"></div>
+          <div
+            className={`closed-book ${isOpening ? "cover-opening" : ""}`}
+            onClick={() => openBook(0)}
+          >
+            <div className="closed-book-cover">
 
-          <div className="book-container">
-            <div className="book-left">
-              <img
-                key={currentMenu.category}
-                src={currentMenu.image || FALLBACK_IMAGE}
-                alt={`${currentMenu.category} food`}
-                loading="eager"
-                onError={(event) => {
-                  event.currentTarget.onerror = null;
-                  event.currentTarget.src = FALLBACK_IMAGE;
-                }}
-              />
+              <div className="cover-decoration cover-decoration-top">✦</div>
 
-              <div className="left-overlay"></div>
+              <div className="cover-logo">ELITE ESCAPE</div>
 
-              <div className="left-content">
-                <span>ELITE ESCAPE</span>
-                <h2>{currentMenu.category}</h2>
-                <p>Fresh • Delicious • Special</p>
+              <div className="cover-line"></div>
+
+              <h2>OUR FOOD MENU</h2>
+              <p>A Taste of Excellence</p>
+
+              <div className="cover-food-icon">🍽️</div>
+
+              <div className="cover-bottom">
+                HOTEL &amp; RESTAURANT
               </div>
 
-              <div className="left-page-number">
-                {String(currentIndex * 2 + 1).padStart(2, "0")}
-              </div>
-            </div>
+              <div className="cover-decoration cover-decoration-bottom">✦</div>
 
-            <div className={`book-right ${isFlipping ? "flipping" : ""}`}>
-              <div className="right-page-content">
-                <span className="page-label">OUR SPECIAL SELECTION</span>
-
-                <h2 className="menu-category-title">
-                  {currentMenu.category}
-                </h2>
-
-                <div className="menu-title-line"></div>
-
-                <ul className="menu-list">
-                  {currentMenu.items.map((item, idx) => (
-                    <li className="menu-item" key={`${item.name}-${idx}`}>
-                      <span className="item-name">{item.name}</span>
-                      <span className="item-dots"></span>
-                      <span className="item-price">{item.price}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="page-footer">
-                  <span>Thank you for dining with us</span>
-                  <span>
-                    {String(currentIndex * 2 + 2).padStart(2, "0")}
-                  </span>
-                </div>
-              </div>
             </div>
           </div>
-        </div>
 
-        <button
-          className="nav-btn"
-          onClick={handleNext}
-          aria-label="Next menu category"
-          disabled={isFlipping}
-          type="button"
-        >
-          &#8250;
-        </button>
-      </section>
+          <button
+            className="open-book-btn"
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              openBook(0);
+            }}
+          >
+            OPEN MENU <span className="open-arrow">→</span>
+          </button>
 
-      {/* BOOK CONTROLS */}
-      <div className="book-controls">
-        <button onClick={handlePrev} disabled={isFlipping} type="button">
-          &#8592; Previous
-        </button>
+          <p className="cover-hint">
+            Click the book to explore our delicious menu
+          </p>
 
-        <span>
-          Category {currentIndex + 1} / {menuData.length}
-        </span>
+        </section>
+      )}
 
-        <button onClick={handleNext} disabled={isFlipping} type="button">
-          Next &#8594;
-        </button>
-      </div>
+      {/* OPEN BOOK */}
+      {isBookOpen && (
+        <section className="flipbook-wrapper">
 
-      {/* MENU ITEMS BELOW THE BOOK */}
-      <section className="all-menu-section">
-        <div className="menu-section-heading">
-          <span className="menu-eyebrow">EXPLORE OUR TASTE</span>
-          <h2>OUR DELICIOUS MENU</h2>
-          <p>Choose your favourite category</p>
-        </div>
+          <div className="book-shell">
 
-        <div className="menu-category-grid">
-          {menuData.map((item, index) => (
-            <button
-              type="button"
-              key={item.category}
-              className={`category-book-card ${
-                currentIndex === index ? "selected" : ""
+            <div
+              className={`book-container ${
+                isFlipping ? `flip-${flipDirection}` : ""
               }`}
-              onClick={() => {
-                changePage(index);
-                document.querySelector(".flipbook-wrapper")?.scrollIntoView({
-                  behavior: "smooth",
-                  block: "center",
-                });
-              }}
             >
-              <div className="category-book-image">
+
+              {/* LEFT SUB PAGE */}
+              <div
+                className="book-left"
+                onPointerDown={handleSwipeStart}
+                onPointerUp={handleSwipeEnd}
+                onPointerCancel={() => {
+                  touchStart.current = { x: 0, y: 0 };
+                }}
+                onClick={() => handlePageClick("prev")}
+                title="Swipe right for previous category"
+              >
+
                 <img
-                  src={item.image || FALLBACK_IMAGE}
-                  alt={item.category}
-                  loading="lazy"
+                  key={currentMenu.category}
+                  src={currentMenu.image}
+                  alt={`${currentMenu.category} food`}
+                  loading="eager"
                   onError={(event) => {
-                    event.currentTarget.onerror = null;
-                    event.currentTarget.src = FALLBACK_IMAGE;
+                    event.currentTarget.style.display = "none";
                   }}
                 />
 
-                <span className="category-book-number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+                <div className="left-overlay"></div>
+
+                <div className="left-content">
+                  <span>ELITE ESCAPE</span>
+                  <h2>{currentMenu.category}</h2>
+                  <p>Fresh • Delicious • Special</p>
+                </div>
+
+                <div className="left-page-number">
+                  {String(currentIndex * 2 + 1).padStart(2, "0")}
+                </div>
+
               </div>
 
-              <h3>{item.category}</h3>
-            </button>
+              {/* RIGHT SUB PAGE */}
+              <div
+                className="book-right"
+                onPointerDown={handleSwipeStart}
+                onPointerUp={handleSwipeEnd}
+                onPointerCancel={() => {
+                  touchStart.current = { x: 0, y: 0 };
+                }}
+                onClick={() => handlePageClick("next")}
+                title="Swipe left for next category"
+              >
+
+                <div className="right-page-content">
+
+                  <span className="page-label">
+                    OUR SPECIAL SELECTION
+                  </span>
+
+                  <h2 className="menu-category-title">
+                    {currentMenu.category}
+                  </h2>
+
+                  <div className="menu-title-line"></div>
+
+                  <ul className="menu-list">
+                    {currentMenu.items.map((item, idx) => (
+                      <li
+                        className="menu-item"
+                        key={`${item.name}-${idx}`}
+                      >
+                        <span className="item-name">
+                          {item.name}
+                        </span>
+
+                        <span className="item-dots"></span>
+
+                        <span className="item-price">
+                          {item.price}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="page-footer">
+                    <span>Thank you for dining with us</span>
+                    <span>
+                      {String(currentIndex * 2 + 2).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div className="book-spine"></div>
+
+            </div>
+
+          </div>
+
+          <p className="book-instruction">
+            Swipe left or right on any page to turn the menu.
+          </p>
+
+        </section>
+      )}
+
+      {/* BOTTOM MENU CATEGORY CARDS */}
+      <section className="bottom-menu-section">
+
+        <div className="bottom-menu-heading">
+          <span>ELITE ESCAPE</span>
+          <h2>Explore Our Menu</h2>
+          <p>
+            Discover delicious food from all our special categories.
+          </p>
+        </div>
+
+        <div className="bottom-menu-grid">
+
+          {menuData.map((category, index) => (
+            <div className="bottom-menu-card" key={category.category}>
+
+              <img
+                src={category.image}
+                alt={category.category}
+                loading="lazy"
+                onError={(event) => {
+                  event.currentTarget.style.display = "none";
+                }}
+              />
+
+              <div className="bottom-menu-card-content">
+                <h3>{category.category}</h3>
+
+                <p>{category.items.length} Delicious Items</p>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    openBook(index);
+
+                    window.scrollTo({
+                      top: 0,
+                      behavior: "smooth"
+                    });
+                  }}
+                >
+                  VIEW MENU →
+                </button>
+              </div>
+
+            </div>
           ))}
+
         </div>
       </section>
+
     </main>
   );
 }

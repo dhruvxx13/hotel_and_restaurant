@@ -1,11 +1,17 @@
 
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { BrandMark } from '../Header/Header';
 import { images } from '../../Pages/Data/siteData';
 import './Footer.css';
 
 export default function Footer({ t }) {
+  const location = useLocation();
+
+  // BOOKING CTA ONLY ON HOME PAGE
+  const isHomePage =
+    location.pathname.replace(/\/+$/, '') === '';
+
   const email = t?.footer?.email || 'info@eliteescape.com';
 
   const address =
@@ -33,31 +39,33 @@ export default function Footer({ t }) {
     >
       <div className="footer-overlay"></div>
 
-      {/* BOOKING CTA */}
-      <section className="footer-cta">
-        <div className="wrap footer-cta-inner">
+      {/* BOOKING CTA - ONLY HOME PAGE */}
+      {isHomePage && (
+        <section className="footer-cta">
+          <div className="wrap footer-cta-inner">
 
-          <div>
-            <span className="footer-eyebrow">
-              WELCOME TO ELITE ESCAPE
-            </span>
+            <div>
+              <span className="footer-eyebrow">
+                WELCOME TO ELITE ESCAPE
+              </span>
 
-            <h2>
-              Experience Luxury, Comfort &amp; Hospitality
-            </h2>
+              <h2>
+                Experience Luxury, Comfort &amp; Hospitality
+              </h2>
 
-            <p>
-              Make your stay memorable with comfort, elegant rooms
-              and exceptional hospitality.
-            </p>
+              <p>
+                Make your stay memorable with comfort, elegant rooms
+                and exceptional hospitality.
+              </p>
+            </div>
+
+            <Link to="/booking" className="footer-booking-btn">
+              BOOK YOUR STAY <span>→</span>
+            </Link>
+
           </div>
-
-          <Link to="/booking" className="footer-booking-btn">
-            BOOK YOUR STAY <span>→</span>
-          </Link>
-
-        </div>    
-      </section>
+        </section>
+      )}
 
       {/* MAIN FOOTER */}
       <div className="wrap footer-inner">

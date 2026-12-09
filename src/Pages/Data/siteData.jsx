@@ -809,3 +809,7 @@ export const siteData = {
     },
   },
 };
+
+/* Default export */
+
+export default siteData;
