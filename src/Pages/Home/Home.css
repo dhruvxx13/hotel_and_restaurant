@@ -1,793 +1,183 @@
 
 /* =====================================
-   GLOBAL HOME PAGE
+   ELITE ESCAPE - ROYAL LUXURY COLORS
 ===================================== */
 
+:root {
+  --elite-gold: #B58B45;
+  --elite-light-gold: #D4AF63;
+  --elite-cream: #F8F4E9;
+  --elite-dark: #2C2118;
+  --elite-brown: #746657;
+  --elite-white: #FFFFFF;
+}
+
+/* Main page */
+
 .home-page {
-  width: 100%;
-  overflow: hidden;
-  color: #252525;
-  background: #fff;
+  color: var(--elite-dark);
+  background: var(--elite-white);
 }
 
-.section-padding {
-  padding: 85px 6%;
-}
-
-.home-section-heading {
-  max-width: 750px;
-  margin: 0 auto 45px;
-  text-align: center;
-}
+/* Section headings */
 
 .home-section-heading > span {
-  display: block;
-  margin-bottom: 12px;
-  color: #b58b45;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 3px;
+  color: var(--elite-gold);
 }
 
 .home-section-heading h2 {
-  margin: 0 0 15px;
-  color: #242424;
-  font-family: Georgia, serif;
-  font-size: 36px;
-  line-height: 1.3;
+  color: var(--elite-dark);
 }
 
 .home-section-heading p {
-  margin: 0;
-  color: #777;
-  font-size: 16px;
-  line-height: 1.7;
+  color: var(--elite-brown);
 }
 
-/* =====================================
-   BUTTONS
-===================================== */
+/* HERO SECTION */
 
-.home-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 13px 27px;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.3s ease;
-}
-
-.home-btn-primary {
-  color: #fff;
-  background: #b58b45;
-  border: 1px solid #b58b45;
-}
-
-.home-btn-primary:hover {
-  color: #fff;
-  background: #967039;
-  border-color: #967039;
-  transform: translateY(-2px);
-}
-
-.home-btn-outline {
-  color: #fff;
-  background: transparent;
-  border: 1px solid #fff;
-}
-
-.home-btn-outline:hover {
-  color: #222;
-  background: #fff;
-}
-
-/* =====================================
-   HERO
-===================================== */
-
-.home-hero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 650px;
-  padding: 100px 8%;
-  overflow: hidden;
-  background: #242424;
-}
-
-.home-hero-bg {
-  position: absolute;
-  inset: 0;
-  background-position: center;
-  background-size: cover;
-  transition: background-image 0.5s ease;
-}
-
-.home-hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.76),
-    rgba(0, 0, 0, 0.18)
-  );
-}
-
-.home-hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 720px;
-  color: #fff;
+.home-hero-content h1 {
+  color: var(--elite-cream);
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.55);
 }
 
 .home-hero-label {
-  display: block;
-  margin-bottom: 18px;
-  color: #e3bd78;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 3px;
-}
-
-.home-hero-content h1 {
-  margin: 0 0 20px;
-  font-family: Georgia, serif;
-  font-size: clamp(38px, 5vw, 65px);
-  line-height: 1.15;
+  color: var(--elite-light-gold);
 }
 
 .home-hero-content p {
-  max-width: 580px;
-  margin-bottom: 30px;
-  color: #eee;
-  font-size: 17px;
-  line-height: 1.8;
+  color: #FFFFFF;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
-.home-hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
+/* HERO BUTTONS */
+
+.home-btn-primary {
+  color: #FFFFFF;
+  background: var(--elite-gold);
+  border-color: var(--elite-gold);
 }
 
-.home-hero-dots {
-  position: absolute;
-  bottom: 30px;
-  left: 8%;
-  z-index: 3;
-  display: flex;
-  gap: 10px;
+.home-btn-primary:hover {
+  background: #947039;
+  border-color: #947039;
 }
 
-.home-hero-dots button {
-  width: 10px;
-  height: 10px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
-  cursor: pointer;
+.home-btn-outline {
+  color: var(--elite-cream);
+  border-color: var(--elite-cream);
 }
 
-.home-hero-dots button.active {
-  width: 28px;
-  border-radius: 20px;
-  background: #c39a52;
+.home-btn-outline:hover {
+  color: var(--elite-dark);
+  background: var(--elite-cream);
 }
 
-/* =====================================
-   BOOKING BAR
-===================================== */
-
-.home-booking-section {
-  position: relative;
-  z-index: 5;
-  width: 100%;
-}
-
-/* =====================================
-   HIGHLIGHTS
-===================================== */
-
-.home-highlights {
-  background: #fff;
-}
-
-.home-highlights-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  max-width: 1200px;
-  margin: auto;
-}
+/* HIGHLIGHTS */
 
 .highlight-card {
-  padding: 38px 28px;
-  text-align: center;
-  background: #faf8f3;
-  border: 1px solid #eee8dc;
-  border-radius: 12px;
-  transition: all 0.3s ease;
-}
-
-.highlight-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  background: var(--elite-cream);
+  border-color: #E9DFC9;
 }
 
 .highlight-icon {
-  margin-bottom: 15px;
-  color: #b58b45;
-  font-size: 36px;
+  color: var(--elite-gold);
 }
 
 .highlight-card h3 {
-  margin-bottom: 12px;
-  font-family: Georgia, serif;
-  font-size: 22px;
+  color: var(--elite-dark);
 }
 
 .highlight-card p {
-  margin: 0;
-  color: #777;
-  font-size: 15px;
-  line-height: 1.8;
+  color: var(--elite-brown);
 }
 
-/* =====================================
-   MENU AUTOMATIC CAROUSEL
-===================================== */
+/* MENU SECTION */
 
 .home-menu-section {
-  width: 100%;
-  padding: 80px 0 75px;
-  overflow: hidden;
-  background: #f7f5ef;
+  background: #F8F5EE;
 }
-
-.home-menu-section .home-section-heading {
-  padding: 0 20px;
-  margin-bottom: 35px;
-}
-
-/* Main scroll track */
-
-.home-menu-track {
-  display: flex;
-  align-items: stretch;
-  width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 12px 27px 20px;
-  gap: 0;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  scroll-behavior: auto;
-  cursor: grab;
-  overscroll-behavior-x: contain;
-}
-
-.home-menu-track::-webkit-scrollbar {
-  display: none;
-}
-
-/* Each duplicated group */
-
-.home-menu-group {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: stretch;
-  gap: 30px;
-  padding-right: 30px;
-}
-
-/* Menu card */
 
 .home-menu-card {
-  flex: 0 0 365px;
-  width: 365px;
-  min-width: 365px;
-  height: 500px;
-  overflow: hidden;
-  background: #fff;
-  border-radius: 19px;
-  box-shadow: 0 7px 25px rgba(0, 0, 0, 0.07);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.home-menu-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 15px 32px rgba(0, 0, 0, 0.12);
-}
-
-.home-menu-card-link {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  color: inherit;
-  text-decoration: none;
-}
-
-/* Menu image */
-
-.home-menu-image {
-  position: relative;
-  width: 100%;
-  height: 270px;
-  flex-shrink: 0;
-  overflow: hidden;
-  background: #eee9df;
-}
-
-.home-menu-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transition: transform 0.5s ease;
-}
-
-.home-menu-card:hover .home-menu-image img {
-  transform: scale(1.06);
-}
-
-.home-menu-image-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  color: #b58b45;
-  font-family: Georgia, serif;
-  font-size: 24px;
-  background: #eee9df;
-}
-
-/* Remove duplicate Explore overlay */
-
-.home-menu-image-overlay {
-  display: none !important;
-}
-
-/* Card content */
-
-.home-menu-card-content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 25px 16px;
-  text-align: center;
+  background: #FFFFFF;
 }
 
 .home-menu-card-content h3 {
-  margin: 0 0 25px;
-  color: #222;
-  font-family: Georgia, serif;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.3;
+  color: var(--elite-dark);
 }
 
 .home-menu-card-content p {
-  margin: 0;
-  color: #666;
-  font-size: 16px;
+  color: var(--elite-brown);
 }
 
-/* Menu button */
-
-.home-menu-button {
-  margin-top: 30px;
-  text-align: center;
-}
-
-/* =====================================
-   EXPERIENCE
-===================================== */
-
-.home-experience {
-  background: #fff;
-}
-
-.home-experience-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 65px;
-  max-width: 1250px;
-  margin: auto;
-}
-
-.home-experience-image {
-  height: 470px;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #eee;
-}
-
-.home-experience-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+/* EXPERIENCE SECTION */
 
 .home-experience-content > span {
-  color: #b58b45;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 3px;
+  color: var(--elite-gold);
 }
 
 .home-experience-content h2 {
-  margin: 18px 0;
-  color: #222;
-  font-family: Georgia, serif;
-  font-size: 39px;
-  line-height: 1.3;
+  color: var(--elite-dark);
 }
 
 .home-experience-content p {
-  margin-bottom: 18px;
-  color: #777;
-  font-size: 16px;
-  line-height: 1.9;
+  color: var(--elite-brown);
 }
 
-.home-experience-content .home-btn {
-  margin-top: 12px;
-}
-
-/* =====================================
-   ROOMS
-===================================== */
+/* ROOMS SECTION */
 
 .home-rooms-section {
-  background: #f8f6f1;
-}
-
-.home-rooms-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 27px;
-  max-width: 1250px;
-  margin: auto;
+  background: #F8F5EE;
 }
 
 .home-room-card {
-  overflow: hidden;
-  background: #fff;
-  border-radius: 13px;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
-  transition: transform 0.3s ease;
-}
-
-.home-room-card:hover {
-  transform: translateY(-6px);
-}
-
-.home-room-image {
-  width: 100%;
-  height: 245px;
-  overflow: hidden;
-  background: #eee;
-}
-
-.home-room-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.home-room-card:hover .home-room-image img {
-  transform: scale(1.06);
-}
-
-.home-room-content {
-  padding: 25px;
+  background: #FFFFFF;
 }
 
 .home-room-content h3 {
-  margin: 0 0 12px;
-  font-family: Georgia, serif;
-  font-size: 23px;
+  color: var(--elite-dark);
 }
 
 .home-room-content p {
-  color: #777;
-  font-size: 15px;
-  line-height: 1.7;
+  color: var(--elite-brown);
 }
 
-.home-room-view {
-  display: block;
-  margin: 10px 0;
-  color: #9c783c;
-  font-size: 14px;
+.home-room-view,
+.home-room-button {
+  color: var(--elite-gold);
 }
 
 .home-room-info {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 20px 0;
-  color: #777;
+  color: var(--elite-brown);
 }
 
 .home-room-info strong {
-  color: #b58b45;
-  font-size: 20px;
+  color: var(--elite-gold);
 }
 
-.home-room-info small {
-  font-size: 12px;
-  font-weight: 400;
-}
-
-.home-room-button {
-  display: inline-block;
-  color: #b58b45;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.home-rooms-button {
-  margin-top: 35px;
-  text-align: center;
-}
-
-/* =====================================
-   TESTIMONIAL
-===================================== */
-
-.home-testimonial-section {
-  padding: 80px 6%;
-  background: #fff;
-}
-
-/* =====================================
-   FINAL CTA
-===================================== */
-
-.home-cta-section {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 390px;
-  padding: 70px 20px;
-  text-align: center;
-  color: #fff;
-  background:
-    linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)),
-    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4")
-    center/cover no-repeat;
-}
-
-.home-cta-content {
-  max-width: 750px;
-}
+/* CTA SECTION */
 
 .home-cta-content > span {
-  color: #e4bd78;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 3px;
+  color: var(--elite-light-gold);
 }
 
 .home-cta-content h2 {
-  margin: 18px 0;
-  font-family: Georgia, serif;
-  font-size: 42px;
+  color: var(--elite-cream);
 }
 
 .home-cta-content p {
-  margin-bottom: 28px;
-  color: #eee;
-  font-size: 16px;
-  line-height: 1.8;
+  color: #F4F0E8;
 }
 
-.home-cta-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 15px;
+/* TESTIMONIAL */
+
+.home-testimonial-section {
+  background: #FFFFFF;
 }
 
-/* =====================================
-   RESPONSIVE TABLET
-===================================== */
+/* MENU BUTTON */
 
-@media (max-width: 992px) {
-  .section-padding {
-    padding: 65px 5%;
-  }
-
-  .home-hero {
-    min-height: 570px;
-  }
-
-  .home-highlights-grid,
-  .home-rooms-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .home-experience-grid {
-    gap: 35px;
-  }
-
-  .home-experience-image {
-    height: 400px;
-  }
-
-  .home-menu-card {
-    flex-basis: 320px;
-    width: 320px;
-    min-width: 320px;
-    height: 460px;
-  }
-
-  .home-menu-image {
-    height: 245px;
-  }
-
-  .home-menu-card-content h3 {
-    font-size: 22px;
-  }
-}
-
-/* =====================================
-   RESPONSIVE MOBILE
-===================================== */
-
-@media (max-width: 600px) {
-  .section-padding {
-    padding: 55px 20px;
-  }
-
-  .home-section-heading {
-    margin-bottom: 30px;
-  }
-
-  .home-section-heading h2 {
-    font-size: 27px;
-  }
-
-  .home-section-heading p {
-    font-size: 14px;
-  }
-
-  .home-hero {
-    min-height: 550px;
-    padding: 80px 22px;
-  }
-
-  .home-hero-content h1 {
-    font-size: 39px;
-  }
-
-  .home-hero-content p {
-    font-size: 15px;
-  }
-
-  .home-hero-buttons {
-    gap: 10px;
-  }
-
-  .home-btn {
-    padding: 12px 18px;
-    font-size: 13px;
-  }
-
-  .home-highlights-grid,
-  .home-rooms-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .highlight-card {
-    padding: 30px 22px;
-  }
-
-  /* Mobile menu carousel */
-
-  .home-menu-section {
-    padding: 60px 0;
-  }
-
-  .home-menu-track {
-    padding: 10px 15px 20px;
-  }
-
-  .home-menu-group {
-    gap: 15px;
-    padding-right: 15px;
-  }
-
-  .home-menu-card {
-    flex-basis: 270px;
-    width: 270px;
-    min-width: 270px;
-    height: 420px;
-    border-radius: 15px;
-  }
-
-  .home-menu-image {
-    height: 220px;
-  }
-
-  .home-menu-card-content {
-    padding: 20px 12px;
-  }
-
-  .home-menu-card-content h3 {
-    margin-bottom: 18px;
-    font-size: 21px;
-  }
-
-  .home-menu-card-content p {
-    font-size: 14px;
-  }
-
-  .home-experience-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .home-experience-image {
-    height: 300px;
-  }
-
-  .home-experience-content h2 {
-    font-size: 30px;
-  }
-
-  .home-room-image {
-    height: 230px;
-  }
-
-  .home-testimonial-section {
-    padding: 60px 20px;
-  }
-
-  .home-cta-section {
-    min-height: 350px;
-  }
-
-  .home-cta-content h2 {
-    font-size: 30px;
-  }
-
-  .home-cta-content p {
-    font-size: 14px;
-  }
-}
-
-/* =====================================
-   SMALL MOBILE
-===================================== */
-
-@media (max-width: 380px) {
-  .home-menu-card {
-    flex-basis: 245px;
-    width: 245px;
-    min-width: 245px;
-  }
-
-  .home-hero-content h1 {
-    font-size: 33px;
-  }
-
-  .home-section-heading h2 {
-    font-size: 24px;
-  }
+.home-menu-button .home-btn {
+  background: var(--elite-gold);
+  color: #FFFFFF;
+  border-color: var(--elite-gold);
 }
