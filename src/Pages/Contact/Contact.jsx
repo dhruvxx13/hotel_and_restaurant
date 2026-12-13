@@ -1,10 +1,10 @@
- 
+
 import React, { useState } from "react";
 import PageHero from "../../Components/PageHero/PageHero";
 import { images } from "../Data/siteData";
 import "./Contact.css";
 
-  const API_URL =
+const API_URL =
   "http://localhost/hotel_and_restaurant/contact.php";
 
 export default function Contact({ standalone = true }) {
@@ -33,6 +33,7 @@ export default function Contact({ standalone = true }) {
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
 
+  // Handle Input Changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -42,19 +43,77 @@ export default function Contact({ standalone = true }) {
     }));
   };
 
+  // NAME VALIDATION
+  const handleNameChange = (e) => {
+    const value = e.target.value;
+
+    if (/^[a-zA-Z\s]*$/.test(value)) {
+      setFormData((prev) => ({
+        ...prev,
+        name: value,
+      }));
+    }
+  };
+
+  // PHONE VALIDATION - Only 10 digits
+  const handlePhoneChange = (e) => {
+    const value = e.target.value;
+
+    if (/^\d{0,10}$/.test(value)) {
+      setFormData((prev) => ({
+        ...prev,
+        phone: value,
+      }));
+    }
+  };
+
+  // FORM SUBMIT
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     setSuccess("");
     setError("");
 
-    // Phone validation
-    if (!/^[0-9]{10}$/.test(formData.phone)) {
-      setError("Please enter a valid 10-digit mobile number.");
+    // NAME VALIDATION
+    const name = formData.name.trim();
+
+    if (name.length < 2) {
+      setError("Please enter a valid name (minimum 2 characters).");
       return;
     }
 
-    // Date validation
+    if (!/^[a-zA-Z]+(?:\s+[a-zA-Z]+)*$/.test(name)) {
+      setError(
+        "Name must contain only letters and spaces. Numbers are not allowed."
+      );
+      return;
+    }
+
+    // PHONE VALIDATION
+    if (!/^[0-9]{10}$/.test(formData.phone)) {
+      setError("Phone number must contain exactly 10 digits.");
+      return;
+    }
+
+    // EMAIL VALIDATION - .COM IS COMPULSORY
+    const email = formData.email.trim();
+
+    const emailRegex =
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$/;
+
+    if (!email) {
+      setError("Email address is required.");
+      return;
+    }
+
+    if (!emailRegex.test(email)) {
+      setError(
+        "Please enter a valid email address ending with .com only. Example: abc@gmail.com"
+      );
+      return;
+    }
+
+    // DATE VALIDATION
     if (formData.check_in < getToday()) {
       setError("Check-in date cannot be in the past.");
       return;
@@ -73,7 +132,11 @@ export default function Contact({ standalone = true }) {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
         },
-        body: new URLSearchParams(formData).toString(),
+        body: new URLSearchParams({
+          ...formData,
+          name: name,
+          email: email,
+        }).toString(),
       });
 
       const result = await response.json();
@@ -85,7 +148,8 @@ export default function Contact({ standalone = true }) {
       }
 
       setSuccess(
-        result.message || "Your booking request has been submitted successfully!"
+        result.message ||
+          "Your booking request has been submitted successfully!"
       );
 
       setFormData({
@@ -99,6 +163,7 @@ export default function Contact({ standalone = true }) {
         rooms: "1",
         message: "",
       });
+
     } catch (err) {
       setError(
         err.message ||
@@ -196,59 +261,75 @@ export default function Contact({ standalone = true }) {
 
             <form onSubmit={handleSubmit} className="contact-form">
 
+              {/* NAME / PHONE */}
+
               <div className="contact-form-row">
 
                 <div className="form-group">
                   <label>Full Name *</label>
+
                   <input
                     type="text"
                     name="name"
                     placeholder="Enter your full name"
                     value={formData.name}
-                    onChange={handleChange}
+                    onChange={handleNameChange}
                     required
                     maxLength="100"
+                    pattern="[A-Za-z ]{2,100}"
+                    title="Name must contain only letters and spaces."
                   />
                 </div>
 
                 <div className="form-group">
                   <label>Phone Number *</label>
+
                   <input
                     type="tel"
                     name="phone"
-                    placeholder="10 digit mobile number"
+                    placeholder="Enter 10 digit mobile number"
                     value={formData.phone}
-                    onChange={(e) => {
-                      const value = e.target.value.replace(/\D/g, "");
-                      if (value.length <= 10) {
-                        setFormData((prev) => ({
-                          ...prev,
-                          phone: value,
-                        }));
-                      }
-                    }}
+                    onChange={handlePhoneChange}
                     required
                     maxLength="10"
+                    inputMode="numeric"
+                    pattern="[0-9]{10}"
+                    title="Phone number must contain exactly 10 digits."
                   />
+
+                  <small>
+                    {formData.phone.length}/10 digits
+                  </small>
                 </div>
 
               </div>
 
+              {/* EMAIL VALIDATION */}
+
               <div className="form-group">
-                <label>Email Address</label>
+                <label>Email Address *</label>
+
                 <input
                   type="email"
                   name="email"
-                  placeholder="Enter your email address"
+                  placeholder="Enter email (example@gmail.com)"
                   value={formData.email}
                   onChange={handleChange}
+                  required
+                  maxLength="100"
+                  pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com"
+                  title="Email must end with .com only. Example: abc@gmail.com"
                 />
+                
               </div>
+
+              {/* CHECK IN / CHECK OUT */}
 
               <div className="contact-form-row">
 
                 <div className="form-group">
                   <label>Check-in Date *</label>
+
                   <input
                     type="date"
                     name="check_in"
@@ -261,6 +342,7 @@ export default function Contact({ standalone = true }) {
 
                 <div className="form-group">
                   <label>Check-out Date *</label>
+
                   <input
                     type="date"
                     name="check_out"
@@ -273,10 +355,13 @@ export default function Contact({ standalone = true }) {
 
               </div>
 
+              {/* ROOM TYPE / GUESTS */}
+
               <div className="contact-form-row">
 
                 <div className="form-group">
                   <label>Room Type *</label>
+
                   <select
                     name="room_type"
                     value={formData.room_type}
@@ -292,6 +377,7 @@ export default function Contact({ standalone = true }) {
 
                 <div className="form-group">
                   <label>Number of Guests *</label>
+
                   <select
                     name="guests"
                     value={formData.guests}
@@ -308,8 +394,11 @@ export default function Contact({ standalone = true }) {
 
               </div>
 
+              {/* NUMBER OF ROOMS */}
+
               <div className="form-group">
                 <label>Number of Rooms *</label>
+
                 <select
                   name="rooms"
                   value={formData.rooms}
@@ -324,8 +413,11 @@ export default function Contact({ standalone = true }) {
                 </select>
               </div>
 
+              {/* MESSAGE */}
+
               <div className="form-group">
                 <label>Additional Message</label>
+
                 <textarea
                   name="message"
                   placeholder="Write your requirements here..."
@@ -352,12 +444,17 @@ export default function Contact({ standalone = true }) {
                 </div>
               )}
 
+              {/* SUBMIT BUTTON */}
+
               <button
                 type="submit"
                 className="contact-submit-btn"
                 disabled={loading}
               >
-                {loading ? "Submitting..." : "Submit Booking Request"}
+                {loading
+                  ? "Submitting..."
+                  : "Submit Booking Request"}
+
                 {!loading && <span> →</span>}
               </button>
 
