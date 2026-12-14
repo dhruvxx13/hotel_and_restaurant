@@ -1,12 +1,16 @@
 /* =====================================
-   GLOBAL HOME PAGE
+   GLOBAL HOME PAGE (BHARAT HERITAGE PRINT)
 ===================================== */
 
 .home-page {
   width: 100%;
   overflow-x: clip;
-  color: #252525;
-  background: #fff;
+  color: #2c1e16;
+  background-color: #f6efe0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Outer Royal Jharokha / Lattice Grid --%3E%3Cpath d='M160 12 C205 55, 235 105, 235 160 C235 215, 205 265, 160 308 C115 265, 85 215, 85 160 C85 105, 115 55, 160 12 Z' stroke='%234a3219' stroke-width='1.8' stroke-opacity='0.42'/%3E%3Ccircle cx='160' cy='160' r='82' stroke='%238f3d24' stroke-width='1.5' stroke-opacity='0.36' stroke-dasharray='5 5'/%3E%3Ccircle cx='160' cy='160' r='64' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.42'/%3E%3C!-- 8-Petal Bharatiya Lotus Mandala (Center) --%3E%3Cg transform='translate(160, 160)'%3E%3Cpath d='M0 -56 C16 -34, 16 -12, 0 0 C-16 -12, -16 -34, 0 -56 Z' fill='%238f3d24' fill-opacity='0.28' stroke='%234a3219' stroke-width='1.6' stroke-opacity='0.52'/%3E%3Cpath d='M0 56 C16 34, 16 12, 0 0 C-16 12, -16 34, 0 56 Z' fill='%238f3d24' fill-opacity='0.28' stroke='%234a3219' stroke-width='1.6' stroke-opacity='0.52'/%3E%3Cpath d='M-56 0 C-34 -16, -12 -16, 0 0 C-12 16, -34 16, -56 0 Z' fill='%238f3d24' fill-opacity='0.28' stroke='%234a3219' stroke-width='1.6' stroke-opacity='0.52'/%3E%3Cpath d='M56 0 C34 -16, 12 -16, 0 0 C12 16, 34 16, 56 0 Z' fill='%238f3d24' fill-opacity='0.28' stroke='%234a3219' stroke-width='1.6' stroke-opacity='0.52'/%3E%3C!-- Diagonal Lotus Petals --%3E%3Cpath d='M-39 -39 C-16 -34, -4 -18, 0 0 C-18 -4, -34 -16, -39 -39 Z' fill='%23a67224' fill-opacity='0.3' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.48'/%3E%3Cpath d='M39 -39 C34 -16, 18 -4, 0 0 C4 -18, 16 -34, 39 -39 Z' fill='%23a67224' fill-opacity='0.3' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.48'/%3E%3Cpath d='M-39 39 C-34 16, -18 4, 0 0 C-4 18, -16 34, -39 39 Z' fill='%23a67224' fill-opacity='0.3' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.48'/%3E%3Cpath d='M39 39 C16 34, 4 18, 0 0 C18 4, 34 16, 39 39 Z' fill='%23a67224' fill-opacity='0.3' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.48'/%3E%3C!-- Mandala Center --%3E%3Ccircle cx='0' cy='0' r='13' fill='%23a67224' fill-opacity='0.36' stroke='%234a3219' stroke-width='1.6' stroke-opacity='0.55'/%3E%3Ccircle cx='0' cy='0' r='5' fill='%234a3219' fill-opacity='0.55'/%3E%3C/g%3E%3C!-- Corner Paisley / Kairi Motifs (Seamless Tile Corners) --%3E%3Cg fill='%238f3d24' fill-opacity='0.22' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.46'%3E%3Cpath d='M0 0 C26 0, 42 18, 34 38 C28 52, 10 48, 0 36 Z'/%3E%3Cpath d='M320 0 C294 0, 278 18, 286 38 C292 52, 310 48, 320 36 Z'/%3E%3Cpath d='M0 320 C26 320, 42 302, 34 282 C28 268, 10 272, 0 284 Z'/%3E%3Cpath d='M320 320 C294 320, 278 302, 286 282 C292 268, 310 272, 320 284 Z'/%3E%3C/g%3E%3C!-- Mid-Edge Floral Buds --%3E%3Cg fill='%23a67224' fill-opacity='0.26' stroke='%234a3219' stroke-width='1.4' stroke-opacity='0.45'%3E%3Ccircle cx='160' cy='0' r='9'/%3E%3Ccircle cx='160' cy='320' r='9'/%3E%3Ccircle cx='0' cy='160' r='9'/%3E%3Ccircle cx='320' cy='160' r='9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 320px 320px;
+  background-attachment: fixed;
 }
 
 .section-padding {
@@ -21,25 +25,27 @@
 
 .home-section-heading > span {
   display: block;
-  margin-bottom: 12px;
-  color: #b58b45;
-  font-size: 13px;
+  margin-bottom: 10px;
+  color: #8c6239;
+  font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 3px;
+  letter-spacing: 2.8px;
+  text-transform: uppercase;
 }
 
 .home-section-heading h2 {
-  margin: 0 0 15px;
-  color: #51321e;
-  font-family: Georgia, serif;
-  font-size: 36px;
-  line-height: 1.3;
+  margin: 0 0 12px;
+  color: #4a1510;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 .home-section-heading p {
   margin: 0;
-  color: #6b6258;
-  font-size: 16px;
+  color: #6d5c50;
+  font-size: 15.5px;
   line-height: 1.7;
 }
 
@@ -197,7 +203,7 @@
 ===================================== */
 
 .home-highlights {
-  background: #fffaf0;
+  background: rgba(246, 239, 224, 0.42);
 }
 
 .home-highlights-grid {
@@ -243,34 +249,56 @@
 }
 
 /* =====================================
-   MENU AUTOMATIC CAROUSEL
+   MENU SPECIALTIES CAROUSEL (WHITE SIDE CARDS + CENTER FOCUS)
 ===================================== */
 
 .home-menu-section {
   width: 100%;
-  padding: 80px 0 75px;
+  padding: 78px 0 74px;
   overflow: hidden;
-  background: #fffaf0;
+  background: rgba(246, 239, 224, 0.42);
+  border-top: 1px solid #e6d7be;
+  border-bottom: 1px solid #e6d7be;
 }
 
-.home-menu-section .home-section-heading {
+.home-menu-specialties-heading {
   padding: 0 20px;
-  margin-bottom: 35px;
+  margin-bottom: 36px;
+}
+
+.home-menu-specialties-heading h2 {
+  margin: 0 0 12px;
+  color: #4a1510;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(28px, 3.5vw, 38px);
+  font-weight: 700;
+}
+
+.home-menu-gold-line {
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin: 0 auto;
+  background: #d99b26;
 }
 
 .home-menu-track {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 12px 27px 20px;
+  padding: 18px 24px 26px;
   gap: 0;
   scrollbar-width: none;
   -ms-overflow-style: none;
   scroll-behavior: auto;
   cursor: grab;
   overscroll-behavior-x: contain;
+}
+
+.home-menu-track:active {
+  cursor: grabbing;
 }
 
 .home-menu-track::-webkit-scrollbar {
@@ -280,31 +308,86 @@
 .home-menu-group {
   display: flex;
   flex: 0 0 auto;
-  align-items: stretch;
-  gap: 30px;
-  padding-right: 30px;
+  align-items: center;
+  gap: 20px;
+  padding-right: 20px;
 }
 
 .home-menu-card {
-  flex: 0 0 365px;
-  width: 365px;
-  min-width: 365px;
-  min-height: 500px;
+  position: relative;
+  flex: 0 0 245px;
+  width: 245px;
+  min-width: 245px;
+  height: 310px;
   overflow: hidden;
-  background: #fff;
-  border-radius: 19px;
-  box-shadow: 0 7px 25px rgba(0, 0, 0, 0.07);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #ece3d3;
+  box-shadow: 0 8px 20px rgba(44, 30, 22, 0.06);
+  transform: scale(0.95);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
-.home-menu-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 15px 32px rgba(0, 0, 0, 0.12);
+/* Side cards: white frosted wash */
+.home-menu-card.is-side .home-menu-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.48),
+    rgba(255, 255, 255, 0.78)
+  );
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.home-menu-card.is-side .home-menu-card-caption h3 {
+  color: #2c1e16;
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+}
+
+.home-menu-card.is-side .home-menu-card-caption p {
+  color: #51321e;
+}
+
+/* Center active card: bold & prominent */
+.home-menu-card.is-center {
+  flex: 0 0 285px;
+  width: 285px;
+  min-width: 285px;
+  height: 365px;
+  transform: scale(1.03);
+  border-color: #d9b474;
+  box-shadow: 0 18px 38px rgba(28, 18, 12, 0.24);
+  z-index: 2;
+}
+
+.home-menu-card.is-center .home-menu-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(18, 12, 8, 0.78) 0%,
+    rgba(18, 12, 8, 0.15) 55%,
+    rgba(18, 12, 8, 0.05) 100%
+  );
+  pointer-events: none;
+}
+
+.home-menu-card.is-center .home-menu-card-caption h3 {
+  color: #ffffff;
+  font-size: 21px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.home-menu-card.is-center .home-menu-card-caption p {
+  color: #f5ebd9;
 }
 
 .home-menu-card-link {
-  display: flex;
-  flex-direction: column;
+  display: block;
   width: 100%;
   height: 100%;
   color: inherit;
@@ -314,10 +397,9 @@
 .home-menu-image {
   position: relative;
   width: 100%;
-  height: 270px;
-  flex-shrink: 0;
+  height: 100%;
   overflow: hidden;
-  background: #eee9df;
+  background: #ffffff;
 }
 
 .home-menu-image img {
@@ -326,11 +408,11 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform 0.5s ease;
+  transition: transform 0.45s ease;
 }
 
 .home-menu-card:hover .home-menu-image img {
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 
 .home-menu-image-placeholder {
@@ -339,43 +421,38 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  color: #b58b45;
+  color: #8c6239;
   font-family: Georgia, serif;
-  font-size: 24px;
-  background: #eee9df;
+  font-size: 20px;
+  background: #ffffff;
 }
 
-.home-menu-image-overlay {
-  display: none !important;
-}
-
-.home-menu-card-content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 25px 16px;
+.home-menu-card-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 18px 14px;
   text-align: center;
 }
 
-.home-menu-card-content h3 {
-  margin: 0 0 25px;
-  color: #51321e;
-  font-family: Georgia, serif;
-  font-size: 24px;
+.home-menu-card-caption h3 {
+  margin: 0 0 4px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
-.home-menu-card-content p {
+.home-menu-card-caption p {
   margin: 0;
-  color: #6b6258;
-  font-size: 16px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .home-menu-button {
-  margin-top: 30px;
+  margin-top: 24px;
   text-align: center;
 }
 
@@ -384,7 +461,7 @@
 ===================================== */
 
 .home-experience {
-  background: #fff;
+  background: rgba(255, 252, 245, 0.5);
 }
 
 .home-experience-grid {
@@ -440,7 +517,7 @@
 ===================================== */
 
 .home-rooms-section {
-  background: #fffaf0;
+  background: rgba(246, 239, 224, 0.42);
 }
 
 .home-rooms-grid {
@@ -542,7 +619,7 @@
 
 .home-testimonial-section {
   padding: 80px 6%;
-  background: #fff;
+  background: rgba(255, 252, 245, 0.5);
 }
 
 /* =====================================
@@ -626,21 +703,6 @@
   .home-experience-image {
     height: 400px;
   }
-
-  .home-menu-card {
-    flex-basis: 320px;
-    width: 320px;
-    min-width: 320px;
-    min-height: 460px;
-  }
-
-  .home-menu-image {
-    height: 245px;
-  }
-
-  .home-menu-card-content h3 {
-    font-size: 22px;
-  }
 }
 
 /* =====================================
@@ -697,44 +759,18 @@
     padding: 30px 22px;
   }
 
-  /* MOBILE MENU CAROUSEL */
-
-  .home-menu-section {
-    padding: 60px 0;
-  }
-
-  .home-menu-track {
-    padding: 10px 15px 20px;
-  }
-
-  .home-menu-group {
-    gap: 15px;
-    padding-right: 15px;
-  }
-
   .home-menu-card {
-    flex-basis: 270px;
-    width: 270px;
-    min-width: 270px;
-    min-height: 420px;
-    border-radius: 15px;
+    flex: 0 0 190px;
+    width: 190px;
+    min-width: 190px;
+    height: 245px;
   }
 
-  .home-menu-image {
-    height: 220px;
-  }
-
-  .home-menu-card-content {
-    padding: 20px 12px;
-  }
-
-  .home-menu-card-content h3 {
-    margin-bottom: 18px;
-    font-size: 21px;
-  }
-
-  .home-menu-card-content p {
-    font-size: 14px;
+  .home-menu-card.is-center {
+    flex: 0 0 225px;
+    width: 225px;
+    min-width: 225px;
+    height: 290px;
   }
 
   .home-experience-grid {
@@ -777,9 +813,9 @@
 
 @media (max-width: 380px) {
   .home-menu-card {
-    flex-basis: 245px;
-    width: 245px;
-    min-width: 245px;
+    flex: 0 0 175px;
+    width: 175px;
+    min-width: 175px;
   }
 
   .home-hero-content h1 {
@@ -789,4 +825,310 @@
   .home-section-heading h2 {
     font-size: 24px;
   }
+}
+/* =====================================
+   GLOBAL HOME PAGE (PLAIN BACKGROUND)
+===================================== */
+
+.home-page {
+  width: 100%;
+  overflow-x: clip;
+  color: #2c1e16;
+  background: #ffffff;
+}
+
+/* =====================================
+   BHARAT HERITAGE PRINT (ONLY MENU & ROOMS SECTIONS)
+===================================== */
+
+.home-menu-section,
+.home-rooms-section {
+  background-color: #f6efe0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Outer Royal Jharokha / Lattice Grid --%3E%3Cpath d='M160 12 C205 55, 235 105, 235 160 C235 215, 205 265, 160 308 C115 265, 85 215, 85 160 C85 105, 115 55, 160 12 Z' stroke='%234a3219' stroke-width='1.8' stroke-opacity='0.42'/%3E%3Ccircle cx='160' cy='160' r='82' stroke='%238f3d24' stroke-width='1.5' stroke-opacity='0.36' stroke-dasharray='5 5'/%3E%3Ccircle cx='160' cy='160' r='64' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.42'/%3E%3C!-- 8-Petal Bharatiya Lotus Mandala (Center) --%3E%3Cg transform='translate(160, 160)'%3E%3Cpath d='M0 -56 C16 -34, 16 -12, 0 0 C-16 -12, -16 -34, 0 -56 Z' fill='%238f3d24' fill-opacity='0.28' stroke='%234a3219' stroke-width='1.6' stroke-opacity='0.52'/%3E%3Cpath d='M0 56 C16 34, 16 12, 0 0 C-16 12, -16 34, 0 56 Z' fill='%238f3d24' fill-opacity='0.28' stroke='%234a3219' stroke-width='1.6' stroke-opacity='0.52'/%3E%3Cpath d='M-56 0 C-34 -16, -12 -16, 0 0 C-12 16, -34 16, -56 0 Z' fill='%238f3d24' fill-opacity='0.28' stroke='%234a3219' stroke-width='1.6' stroke-opacity='0.52'/%3E%3Cpath d='M56 0 C34 -16, 12 -16, 0 0 C12 16, 34 16, 56 0 Z' fill='%238f3d24' fill-opacity='0.28' stroke='%234a3219' stroke-width='1.6' stroke-opacity='0.52'/%3E%3C!-- Diagonal Lotus Petals --%3E%3Cpath d='M-39 -39 C-16 -34, -4 -18, 0 0 C-18 -4, -34 -16, -39 -39 Z' fill='%23a67224' fill-opacity='0.3' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.48'/%3E%3Cpath d='M39 -39 C34 -16, 18 -4, 0 0 C4 -18, 16 -34, 39 -39 Z' fill='%23a67224' fill-opacity='0.3' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.48'/%3E%3Cpath d='M-39 39 C-34 16, -18 4, 0 0 C-4 18, -16 34, -39 39 Z' fill='%23a67224' fill-opacity='0.3' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.48'/%3E%3Cpath d='M39 39 C16 34, 4 18, 0 0 C18 4, 34 16, 39 39 Z' fill='%23a67224' fill-opacity='0.3' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.48'/%3E%3C!-- Mandala Center --%3E%3Ccircle cx='0' cy='0' r='13' fill='%23a67224' fill-opacity='0.36' stroke='%234a3219' stroke-width='1.6' stroke-opacity='0.55'/%3E%3Ccircle cx='0' cy='0' r='5' fill='%234a3219' fill-opacity='0.55'/%3E%3C/g%3E%3C!-- Corner Paisley / Kairi Motifs --%3E%3Cg fill='%238f3d24' fill-opacity='0.22' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.46'%3E%3Cpath d='M0 0 C26 0, 42 18, 34 38 C28 52, 10 48, 0 36 Z'/%3E%3Cpath d='M320 0 C294 0, 278 18, 286 38 C292 52, 310 48, 320 36 Z'/%3E%3Cpath d='M0 320 C26 320, 42 302, 34 282 C28 268, 10 272, 0 284 Z'/%3E%3Cpath d='M320 320 C294 320, 278 302, 286 282 C292 268, 310 272, 320 284 Z'/%3E%3C/g%3E%3C!-- Mid-Edge Floral Buds --%3E%3Cg fill='%23a67224' fill-opacity='0.26' stroke='%234a3219' stroke-width='1.4' stroke-opacity='0.45'%3E%3Ccircle cx='160' cy='0' r='9'/%3E%3Ccircle cx='160' cy='320' r='9'/%3E%3Ccircle cx='0' cy='160' r='9'/%3E%3Ccircle cx='320' cy='160' r='9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 320px 320px;
+}
+
+/* Baaki sections ko normal solid background par rakhein */
+.home-highlights {
+  background: #fcf9f2;
+}
+
+.home-experience,
+.home-testimonial-section {
+  background: #ffffff;
+}
+/* =====================================
+   1. MENU SECTION — BHARAT PAISLEY & BOTANICAL PRINT
+===================================== */
+
+.home-menu-section {
+  width: 100%;
+  padding: 78px 0 74px;
+  overflow: hidden;
+  background-color: #fbf5e8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Diagonal Jaali / Trellis Lines --%3E%3Cpath d='M0 140 L140 0 L280 140 L140 280 Z' stroke='%238c5a2b' stroke-width='1.3' stroke-opacity='0.28' stroke-dasharray='4 6'/%3E%3C!-- Center Royal Kairi (Paisley) Motif --%3E%3Cg transform='translate(140, 140)'%3E%3Cpath d='M0 -52 C34 -48, 52 -16, 40 18 C30 44, -4 54, -26 38 C-44 24, -40 -4, -22 -14 C-8 -22, 6 -12, 2 0 C-2 10, -14 10, -16 2' stroke='%237a361d' stroke-width='2.1' stroke-opacity='0.48' fill='%23b87438' fill-opacity='0.18'/%3E%3Ccircle cx='-6' cy='-2' r='4' fill='%237a361d' fill-opacity='0.45'/%3E%3C!-- Surrounding Spice Leaves & Buds --%3E%3Cpath d='M0 -68 C10 -58, 10 -48, 0 -42 C-10 -48, -10 -58, 0 -68 Z' fill='%23a66d24' fill-opacity='0.34' stroke='%23593518' stroke-width='1.3' stroke-opacity='0.45'/%3E%3Cpath d='M52 24 C64 18, 72 24, 68 34 C58 36, 50 32, 52 24 Z' fill='%238f3d24' fill-opacity='0.3' stroke='%23593518' stroke-width='1.3' stroke-opacity='0.45'/%3E%3Cpath d='M-46 44 C-56 54, -52 64, -42 62 C-36 54, -38 46, -46 44 Z' fill='%23a66d24' fill-opacity='0.32' stroke='%23593518' stroke-width='1.3' stroke-opacity='0.45'/%3E%3C/g%3E%3C!-- Corner Floral Medallions --%3E%3Cg fill='%23a66d24' fill-opacity='0.25' stroke='%23593518' stroke-width='1.4' stroke-opacity='0.42'%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='280' cy='0' r='22'/%3E%3Ccircle cx='0' cy='280' r='22'/%3E%3Ccircle cx='280' cy='280' r='22'/%3E%3Ccircle cx='0' cy='0' r='9' fill='%237a361d' fill-opacity='0.32'/%3E%3Ccircle cx='280' cy='0' r='9' fill='%237a361d' fill-opacity='0.32'/%3E%3Ccircle cx='0' cy='280' r='9' fill='%237a361d' fill-opacity='0.32'/%3E%3Ccircle cx='280' cy='280' r='9' fill='%237a361d' fill-opacity='0.32'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 280px 280px;
+  border-top: 1px solid #e6d7be;
+  border-bottom: 1px solid #e6d7be;
+}
+
+/* =====================================
+   2. ROOMS SECTION — ROYAL JHAROKHA & LOTUS MANDALA PRINT
+===================================== */
+
+.home-rooms-section {
+  background-color: #f4ecdc;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='360' viewBox='0 0 340 360'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Royal Mughal / Rajasthani Jharokha Arch Frame --%3E%3Cpath d='M170 18 C215 58, 255 102, 255 165 L255 325 L85 325 L85 165 C85 102, 125 58, 170 18 Z' stroke='%234a3219' stroke-width='1.9' stroke-opacity='0.44'/%3E%3Cpath d='M170 36 C206 70, 238 108, 238 165 L238 308 L102 308 L102 165 C102 108, 134 70, 170 36 Z' stroke='%238f3d24' stroke-width='1.3' stroke-opacity='0.36' stroke-dasharray='4 4'/%3E%3C!-- 8-Petal Bharatiya Lotus Mandala Inside Arch --%3E%3Cg transform='translate(170, 185)'%3E%3Cpath d='M0 -54 C15 -32, 15 -12, 0 0 C-15 -12, -15 -32, 0 -54 Z' fill='%238f3d24' fill-opacity='0.28' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.5'/%3E%3Cpath d='M0 54 C15 32, 15 12, 0 0 C-15 12, -15 32, 0 54 Z' fill='%238f3d24' fill-opacity='0.28' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.5'/%3E%3Cpath d='M-54 0 C-32 -15, -12 -15, 0 0 C-12 15, -32 15, -54 0 Z' fill='%238f3d24' fill-opacity='0.28' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.5'/%3E%3Cpath d='M54 0 C32 -15, 12 -15, 0 0 C12 15, 32 15, 54 0 Z' fill='%238f3d24' fill-opacity='0.28' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.5'/%3E%3Cpath d='M-38 -38 C-16 -32, -4 -16, 0 0 C-16 -4, -32 -16, -38 -38 Z' fill='%23a67224' fill-opacity='0.3' stroke='%234a3219' stroke-width='1.4' stroke-opacity='0.48'/%3E%3Cpath d='M38 -38 C32 -16, 16 -4, 0 0 C4 -16, 16 -32, 38 -38 Z' fill='%23a67224' fill-opacity='0.3' stroke='%234a3219' stroke-width='1.4' stroke-opacity='0.48'/%3E%3Cpath d='M-38 38 C-32 16, -16 4, 0 0 C-4 16, -16 32, -38 38 Z' fill='%23a67224' fill-opacity='0.3' stroke='%234a3219' stroke-width='1.4' stroke-opacity='0.48'/%3E%3Cpath d='M38 38 C16 32, 4 16, 0 0 C16 4, 32 16, 38 38 Z' fill='%23a67224' fill-opacity='0.3' stroke='%234a3219' stroke-width='1.4' stroke-opacity='0.48'/%3E%3Ccircle cx='0' cy='0' r='12' fill='%23a67224' fill-opacity='0.38' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.55'/%3E%3C/g%3E%3C!-- Arch Top Kalash / Finial Accent --%3E%3Ccircle cx='170' cy='10' r='5' fill='%23a67224' fill-opacity='0.42' stroke='%234a3219' stroke-width='1.4' stroke-opacity='0.5'/%3E%3C!-- Side Pillar Floral Borders --%3E%3Ccircle cx='42' cy='90' r='10' stroke='%234a3219' stroke-width='1.4' stroke-opacity='0.38' fill='%23a67224' fill-opacity='0.22'/%3E%3Ccircle cx='42' cy='270' r='10' stroke='%234a3219' stroke-width='1.4' stroke-opacity='0.38' fill='%23a67224' fill-opacity='0.22'/%3E%3Ccircle cx='298' cy='90' r='10' stroke='%234a3219' stroke-width='1.4' stroke-opacity='0.38' fill='%23a67224' fill-opacity='0.22'/%3E%3Ccircle cx='298' cy='270' r='10' stroke='%234a3219' stroke-width='1.4' stroke-opacity='0.38' fill='%23a67224' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 340px 360px;
+}
+/* =====================================
+   GLOBAL TYPOGRAPHY (SLIGHTLY LARGER)
+===================================== */
+
+.home-section-heading > span {
+  font-size: 14px;
+}
+
+.home-section-heading h2 {
+  font-size: clamp(32px, 4vw, 46px);
+}
+
+.home-section-heading p {
+  font-size: 17.5px;
+}
+
+.home-btn {
+  font-size: 15.5px;
+}
+
+/* =====================================
+   HERO TYPOGRAPHY
+===================================== */
+
+.home-hero-label {
+  font-size: 14.5px;
+}
+
+.home-hero-content h1 {
+  font-size: clamp(42px, 5.5vw, 72px);
+}
+
+.home-hero-content p {
+  font-size: 19px;
+}
+
+/* =====================================
+   HIGHLIGHTS & EXPERIENCE TYPOGRAPHY
+===================================== */
+
+.highlight-card h3 {
+  font-size: 24px;
+}
+
+.highlight-card p {
+  font-size: 16.5px;
+}
+
+.home-experience-content > span {
+  font-size: 14.5px;
+}
+
+.home-experience-content h2 {
+  font-size: 44px;
+}
+
+.home-experience-content p {
+  font-size: 17.5px;
+}
+
+/* =====================================
+   MENU SPECIALTIES & ROOMS TYPOGRAPHY
+===================================== */
+
+.home-menu-specialties-heading h2 {
+  font-size: clamp(32px, 4vw, 44px);
+}
+
+.home-menu-card-caption h3 {
+  font-size: 19px;
+}
+
+.home-menu-card.is-center .home-menu-card-caption h3 {
+  font-size: 24px;
+}
+
+.home-menu-card-caption p {
+  font-size: 13.5px;
+}
+
+.home-room-content h3 {
+  font-size: 25px;
+}
+
+.home-room-content p {
+  font-size: 16.5px;
+}
+
+.home-room-view {
+  font-size: 15px;
+}
+
+.home-room-info strong {
+  font-size: 22px;
+}
+
+.home-room-button {
+  font-size: 16px;
+}
+
+/* =====================================
+   CTA TYPOGRAPHY
+===================================== */
+
+.home-cta-content > span {
+  font-size: 14.5px;
+}
+
+.home-cta-content h2 {
+  font-size: 47px;
+}
+
+.home-cta-content p {
+  font-size: 18px;
+}
+
+/* =====================================
+   RESPONSIVE FONT ADJUSTMENTS
+===================================== */
+
+@media (max-width: 600px) {
+  .home-section-heading h2 {
+    font-size: 30px;
+  }
+
+  .home-section-heading p {
+    font-size: 15.5px;
+  }
+
+  .home-hero-content h1 {
+    font-size: 42px;
+  }
+
+  .home-hero-content p {
+    font-size: 16.5px;
+  }
+
+  .home-btn {
+    font-size: 14.5px;
+  }
+
+  .home-experience-content h2 {
+    font-size: 33px;
+  }
+
+  .home-cta-content h2 {
+    font-size: 34px;
+  }
+
+  .home-cta-content p {
+    font-size: 15.5px;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-hero-content h1 {
+    font-size: 36px;
+  }
+
+  .home-section-heading h2 {
+    font-size: 27px;
+  }
+}
+/* =====================================
+   UNIFORM BIG FONTS ACROSS ENTIRE HOME PAGE
+===================================== */
+
+.home-page,
+.home-page p,
+.home-page span,
+.home-page a,
+.home-page button,
+.home-page small,
+.home-page li,
+.home-page input,
+.home-page select {
+  font-size: 18px !important;
+  line-height: 1.7;
+}
+
+.home-page h3 {
+  font-size: 24px !important;
+  line-height: 1.3;
+}
+
+.home-page h2 {
+  font-size: 42px !important;
+  line-height: 1.25;
+}
+
+.home-page h1 {
+  font-size: 64px !important;
+  line-height: 1.15;
+}
+
+@media (max-width: 600px) {
+  .home-page,
+  .home-page p,
+  .home-page span,
+  .home-page a,
+  .home-page button,
+  .home-page small,
+  .home-page li {
+    font-size: 16px !important;
+  }
+
+  .home-page h3 {
+    font-size: 21px !important;
+  }
+
+  .home-page h2 {
+    font-size: 32px !important;
+  }
+
+  .home-page h1 {
+    font-size: 42px !important;
+  }
+}
+.home-page * {
+  font-size: 20px !important;
+  line-height: 1.6;
+}
+/* =====================================
+   1. MENU SECTION — SUBTLE BHARAT PAISLEY PRINT (LOW)
+===================================== */
+
+.home-menu-section {
+  width: 100%;
+  padding: 78px 0 74px;
+  overflow: hidden;
+  background-color: #fbf5e8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Diagonal Jaali / Trellis Lines --%3E%3Cpath d='M0 140 L140 0 L280 140 L140 280 Z' stroke='%238c5a2b' stroke-width='1.1' stroke-opacity='0.12' stroke-dasharray='4 6'/%3E%3C!-- Center Royal Kairi (Paisley) Motif --%3E%3Cg transform='translate(140, 140)'%3E%3Cpath d='M0 -52 C34 -48, 52 -16, 40 18 C30 44, -4 54, -26 38 C-44 24, -40 -4, -22 -14 C-8 -22, 6 -12, 2 0 C-2 10, -14 10, -16 2' stroke='%237a361d' stroke-width='1.6' stroke-opacity='0.22' fill='%23b87438' fill-opacity='0.08'/%3E%3Ccircle cx='-6' cy='-2' r='3.5' fill='%237a361d' fill-opacity='0.2'/%3E%3C!-- Surrounding Spice Leaves & Buds --%3E%3Cpath d='M0 -68 C10 -58, 10 -48, 0 -42 C-10 -48, -10 -58, 0 -68 Z' fill='%23a66d24' fill-opacity='0.14' stroke='%23593518' stroke-width='1.1' stroke-opacity='0.2'/%3E%3Cpath d='M52 24 C64 18, 72 24, 68 34 C58 36, 50 32, 52 24 Z' fill='%238f3d24' fill-opacity='0.12' stroke='%23593518' stroke-width='1.1' stroke-opacity='0.2'/%3E%3Cpath d='M-46 44 C-56 54, -52 64, -42 62 C-36 54, -38 46, -46 44 Z' fill='%23a66d24' fill-opacity='0.14' stroke='%23593518' stroke-width='1.1' stroke-opacity='0.2'/%3E%3C/g%3E%3C!-- Corner Floral Medallions --%3E%3Cg fill='%23a66d24' fill-opacity='0.1' stroke='%23593518' stroke-width='1.1' stroke-opacity='0.18'%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='280' cy='0' r='22'/%3E%3Ccircle cx='0' cy='280' r='22'/%3E%3Ccircle cx='280' cy='280' r='22'/%3E%3Ccircle cx='0' cy='0' r='9' fill='%237a361d' fill-opacity='0.14'/%3E%3Ccircle cx='280' cy='0' r='9' fill='%237a361d' fill-opacity='0.14'/%3E%3Ccircle cx='0' cy='280' r='9' fill='%237a361d' fill-opacity='0.14'/%3E%3Ccircle cx='280' cy='280' r='9' fill='%237a361d' fill-opacity='0.14'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 280px 280px;
+  border-top: 1px solid #e6d7be;
+  border-bottom: 1px solid #e6d7be;
+}
+
+/* =====================================
+   2. ROOMS SECTION — SUBTLE ROYAL JHAROKHA & LOTUS PRINT (LOW)
+===================================== */
+
+.home-rooms-section {
+  background-color: #f4ecdc;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='360' viewBox='0 0 340 360'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Royal Mughal / Rajasthani Jharokha Arch Frame --%3E%3Cpath d='M170 18 C215 58, 255 102, 255 165 L255 325 L85 325 L85 165 C85 102, 125 58, 170 18 Z' stroke='%234a3219' stroke-width='1.5' stroke-opacity='0.2'/%3E%3Cpath d='M170 36 C206 70, 238 108, 238 165 L238 308 L102 308 L102 165 C102 108, 134 70, 170 36 Z' stroke='%238f3d24' stroke-width='1.1' stroke-opacity='0.16' stroke-dasharray='4 4'/%3E%3C!-- 8-Petal Bharatiya Lotus Mandala Inside Arch --%3E%3Cg transform='translate(170, 185)'%3E%3Cpath d='M0 -54 C15 -32, 15 -12, 0 0 C-15 -12, -15 -32, 0 -54 Z' fill='%238f3d24' fill-opacity='0.12' stroke='%234a3219' stroke-width='1.2' stroke-opacity='0.22'/%3E%3Cpath d='M0 54 C15 32, 15 12, 0 0 C-15 12, -15 32, 0 54 Z' fill='%238f3d24' fill-opacity='0.12' stroke='%234a3219' stroke-width='1.2' stroke-opacity='0.22'/%3E%3Cpath d='M-54 0 C-32 -15, -12 -15, 0 0 C-12 15, -32 15, -54 0 Z' fill='%238f3d24' fill-opacity='0.12' stroke='%234a3219' stroke-width='1.2' stroke-opacity='0.22'/%3E%3Cpath d='M54 0 C32 -15, 12 -15, 0 0 C12 15, 32 15, 54 0 Z' fill='%238f3d24' fill-opacity='0.12' stroke='%234a3219' stroke-width='1.2' stroke-opacity='0.22'/%3E%3Cpath d='M-38 -38 C-16 -32, -4 -16, 0 0 C-16 -4, -32 -16, -38 -38 Z' fill='%23a67224' fill-opacity='0.13' stroke='%234a3219' stroke-width='1.1' stroke-opacity='0.2'/%3E%3Cpath d='M38 -38 C32 -16, 16 -4, 0 0 C4 -16, 16 -32, 38 -38 Z' fill='%23a67224' fill-opacity='0.13' stroke='%234a3219' stroke-width='1.1' stroke-opacity='0.2'/%3E%3Cpath d='M-38 38 C-32 16, -16 4, 0 0 C-4 16, -16 32, -38 38 Z' fill='%23a67224' fill-opacity='0.13' stroke='%234a3219' stroke-width='1.1' stroke-opacity='0.2'/%3E%3Cpath d='M38 38 C16 32, 4 16, 0 0 C16 4, 32 16, 38 38 Z' fill='%23a67224' fill-opacity='0.13' stroke='%234a3219' stroke-width='1.1' stroke-opacity='0.2'/%3E%3Ccircle cx='0' cy='0' r='12' fill='%23a67224' fill-opacity='0.16' stroke='%234a3219' stroke-width='1.2' stroke-opacity='0.24'/%3E%3C/g%3E%3C!-- Arch Top Kalash / Finial Accent --%3E%3Ccircle cx='170' cy='10' r='5' fill='%23a67224' fill-opacity='0.18' stroke='%234a3219' stroke-width='1.1' stroke-opacity='0.22'/%3E%3C!-- Side Pillar Floral Borders --%3E%3Ccircle cx='42' cy='90' r='10' stroke='%234a3219' stroke-width='1.1' stroke-opacity='0.18' fill='%23a67224' fill-opacity='0.1'/%3E%3Ccircle cx='42' cy='270' r='10' stroke='%234a3219' stroke-width='1.1' stroke-opacity='0.18' fill='%23a67224' fill-opacity='0.1'/%3E%3Ccircle cx='298' cy='90' r='10' stroke='%234a3219' stroke-width='1.1' stroke-opacity='0.18' fill='%23a67224' fill-opacity='0.1'/%3E%3Ccircle cx='298' cy='270' r='10' stroke='%234a3219' stroke-width='1.1' stroke-opacity='0.18' fill='%23a67224' fill-opacity='0.1'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 340px 360px;
 }

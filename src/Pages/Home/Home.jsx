@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -8,16 +7,72 @@ import Testimonial from "../Testimonial/Testimonial";
 
 import "./Home.css";
 
+const FALLBACK_MENU_CATEGORIES = [
+  {
+    id: "cold-hot",
+    name: "Cold & Hot",
+    image:
+      "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80",
+    items: new Array(6).fill({}),
+  },
+  {
+    id: "papad-fries",
+    name: "Papad & Fries",
+    image:
+      "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=800&q=80",
+    items: new Array(5).fill({}),
+  },
+  {
+    id: "chinese-soup",
+    name: "Chinese Soup",
+    image:
+      "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
+    items: new Array(5).fill({}),
+  },
+  {
+    id: "salad-raita",
+    name: "Salad & Raita",
+    image:
+      "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
+    items: new Array(5).fill({}),
+  },
+  {
+    id: "chinese-starter",
+    name: "Chinese Starter",
+    image:
+      "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=800&q=80",
+    items: new Array(8).fill({}),
+  },
+  {
+    id: "tandoori-khajana",
+    name: "Tandoori Khajana",
+    image:
+      "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80",
+    items: new Array(8).fill({}),
+  },
+  {
+    id: "pasta",
+    name: "Pasta",
+    image:
+      "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80",
+    items: new Array(7).fill({}),
+  },
+];
+
 export default function Home({ t = {}, language = "en" }) {
   const [heroIndex, setHeroIndex] = useState(0);
   const [isMenuPaused, setIsMenuPaused] = useState(false);
+  const [centerCardKey, setCenterCardKey] = useState(null);
 
   const menuTrackRef = useRef(null);
   const menuGroupRef = useRef(null);
   const previousTimeRef = useRef(0);
 
   const heroSlides = images?.heroSlides || [];
-  const categories = menuCategories || [];
+  const categories =
+    Array.isArray(menuCategories) && menuCategories.length > 0
+      ? menuCategories
+      : FALLBACK_MENU_CATEGORIES;
   const featuredRooms = (rooms || []).slice(0, 3);
 
   // Get localized text safely
@@ -47,12 +102,39 @@ export default function Home({ t = {}, language = "en" }) {
     return () => clearInterval(timer);
   }, [heroSlides.length]);
 
-  // Continuous automatic menu scrolling
+  // Continuous automatic menu scrolling + center card detection
   useEffect(() => {
     const track = menuTrackRef.current;
     const firstGroup = menuGroupRef.current;
 
     if (!track || !firstGroup || categories.length === 0) return;
+
+    const updateCenterCard = () => {
+      const trackRect = track.getBoundingClientRect();
+      const trackCenterX = trackRect.left + trackRect.width / 2;
+      const allCards = track.querySelectorAll(".home-menu-card");
+
+      let closestCard = null;
+      let minDistance = Infinity;
+
+      allCards.forEach((cardEl) => {
+        const rect = cardEl.getBoundingClientRect();
+        const cardCenterX = rect.left + rect.width / 2;
+        const dist = Math.abs(trackCenterX - cardCenterX);
+        if (dist < minDistance) {
+          minDistance = dist;
+          closestCard = cardEl;
+        }
+      });
+
+      if (closestCard) {
+        const nextKey = closestCard.getAttribute("data-card-key");
+        setCenterCardKey((prev) => (prev === nextKey ? prev : nextKey));
+      }
+    };
+
+    updateCenterCard();
+
     if (isMenuPaused) {
       previousTimeRef.current = 0;
       return;
@@ -70,16 +152,15 @@ export default function Home({ t = {}, language = "en" }) {
 
       // Scroll speed in pixels per second
       const speed = 35;
-
       track.scrollLeft += (speed * delta) / 1000;
 
       // Restart after the first complete category group
       const groupWidth = firstGroup.offsetWidth;
-
       if (groupWidth > 0 && track.scrollLeft >= groupWidth) {
         track.scrollLeft -= groupWidth;
       }
 
+      updateCenterCard();
       frameId = requestAnimationFrame(animateScroll);
     };
 
@@ -170,50 +251,53 @@ export default function Home({ t = {}, language = "en" }) {
     "Your perfect destination for relaxation and memorable dining.";
 
   // Render menu cards
-  const renderMenuCards = (copy = "first") => (
-    categories.map((category, index) => (
-      <div
-        className="home-menu-card"
-        key={`${copy}-${category.id || index}`}
-      >
-        <Link to="/menu" className="home-menu-card-link">
+  const renderMenuCards = (copy = "first") =>
+    categories.map((category, index) => {
+      const categoryName = getCategoryName(category);
+      const cardKey = `${copy}-${category.id || categoryName}-${index}`;
+      const isCenter = centerCardKey === cardKey;
 
-          <div className="home-menu-image">
-            {getCategoryImage(category) ? (
-              <img
-                src={getCategoryImage(category)}
-                alt={getCategoryName(category)}
-                loading="lazy"
-                onError={(event) =>
-                  handleCategoryImageError(event, category)
-                }
-              />
-            ) : (
-              <div className="home-menu-image-placeholder">
-                Elite Escape
+      return (
+        <div
+          className={`home-menu-card ${isCenter ? "is-center" : "is-side"}`}
+          data-card-key={cardKey}
+          key={cardKey}
+        >
+          <Link
+            to="/menu"
+            state={{ selectedCategory: categoryName }}
+            className="home-menu-card-link"
+          >
+            <div className="home-menu-image">
+              {getCategoryImage(category) ? (
+                <img
+                  src={getCategoryImage(category)}
+                  alt={categoryName}
+                  loading="lazy"
+                  onError={(event) =>
+                    handleCategoryImageError(event, category)
+                  }
+                />
+              ) : (
+                <div className="home-menu-image-placeholder">
+                  Elite Escape
+                </div>
+              )}
+
+              <div className="home-menu-card-caption">
+                <h3>{categoryName}</h3>
+                <p>{category.items?.length || 0} Delicious Items</p>
               </div>
-            )}
-          </div>
-
-          <div className="home-menu-card-content">
-            <h3>{getCategoryName(category)}</h3>
-
-            <p>
-              {category.items?.length || 0} Delicious Items
-            </p>
-          </div>
-
-        </Link>
-      </div>
-    ))
-  );
+            </div>
+          </Link>
+        </div>
+      );
+    });
 
   return (
     <main className="home-page">
-
       {/* HERO SECTION */}
       <section className="home-hero">
-
         {heroImage && (
           <div
             className="home-hero-bg"
@@ -256,7 +340,6 @@ export default function Home({ t = {}, language = "en" }) {
             ))}
           </div>
         )}
-
       </section>
 
       {/* BOOKING BAR */}
@@ -269,7 +352,6 @@ export default function Home({ t = {}, language = "en" }) {
 
       {/* HIGHLIGHTS */}
       <section className="home-highlights section-padding">
-
         <div className="home-section-heading">
           <span>WHY ELITE ESCAPE</span>
 
@@ -282,7 +364,6 @@ export default function Home({ t = {}, language = "en" }) {
         </div>
 
         <div className="home-highlights-grid">
-
           <div className="highlight-card">
             <div className="highlight-icon">✦</div>
             <h3>Luxury Rooms</h3>
@@ -309,21 +390,14 @@ export default function Home({ t = {}, language = "en" }) {
               and comfortable.
             </p>
           </div>
-
         </div>
       </section>
 
-      {/* AUTOMATIC MENU CAROUSEL */}
+      {/* OUR MENU SPECIALTIES CAROUSEL */}
       <section className="home-menu-section">
-
-        <div className="home-section-heading">
-          <span>DISCOVER OUR MENU</span>
-
-          <h2>Explore Our Delicious Menu</h2>
-
-          <p>
-            Discover a variety of delicious dishes from our kitchen.
-          </p>
+        <div className="home-section-heading home-menu-specialties-heading">
+          <h2>Our Menu Specialties</h2>
+          <span className="home-menu-gold-line"></span>
         </div>
 
         <div
@@ -334,7 +408,6 @@ export default function Home({ t = {}, language = "en" }) {
           onTouchStart={() => setIsMenuPaused(true)}
           onTouchEnd={() => setIsMenuPaused(false)}
         >
-
           <div
             className="home-menu-group"
             ref={menuGroupRef}
@@ -348,7 +421,6 @@ export default function Home({ t = {}, language = "en" }) {
           >
             {renderMenuCards("second")}
           </div>
-
         </div>
 
         <div className="home-menu-button">
@@ -356,14 +428,11 @@ export default function Home({ t = {}, language = "en" }) {
             View Complete Menu
           </Link>
         </div>
-
       </section>
 
       {/* EXPERIENCE SECTION */}
       <section className="home-experience section-padding">
-
         <div className="home-experience-grid">
-
           <div className="home-experience-image">
             <img
               src={
@@ -398,13 +467,11 @@ export default function Home({ t = {}, language = "en" }) {
               Discover More
             </Link>
           </div>
-
         </div>
       </section>
 
       {/* ROOMS SECTION */}
       <section className="home-rooms-section section-padding">
-
         <div className="home-section-heading">
           <span>STAY WITH US</span>
 
@@ -416,13 +483,11 @@ export default function Home({ t = {}, language = "en" }) {
         </div>
 
         <div className="home-rooms-grid">
-
           {featuredRooms.map((room) => {
             const details = getRoomDetails(room);
 
             return (
               <div className="home-room-card" key={room.id}>
-
                 <div className="home-room-image">
                   <img
                     src={room.image}
@@ -443,7 +508,6 @@ export default function Home({ t = {}, language = "en" }) {
                   )}
 
                   <div className="home-room-info">
-
                     {room.size && (
                       <span>{room.size}</span>
                     )}
@@ -454,18 +518,15 @@ export default function Home({ t = {}, language = "en" }) {
                         <small> / night</small>
                       </strong>
                     )}
-
                   </div>
 
                   <Link to="/rooms" className="home-room-button">
                     View Room →
                   </Link>
                 </div>
-
               </div>
             );
           })}
-
         </div>
 
         <div className="home-rooms-button">
@@ -473,12 +534,10 @@ export default function Home({ t = {}, language = "en" }) {
             View All Rooms
           </Link>
         </div>
-
       </section>
 
       {/* TESTIMONIAL SECTION */}
       <section className="home-testimonial-section">
-
         <div className="home-section-heading">
           <span>GUEST EXPERIENCES</span>
 
@@ -490,12 +549,10 @@ export default function Home({ t = {}, language = "en" }) {
         </div>
 
         <Testimonial t={t} language={language} />
-
       </section>
 
       {/* FINAL CTA SECTION */}
       <section className="home-cta-section">
-
         <div className="home-cta-content">
           <span>YOUR EXPERIENCE STARTS HERE</span>
 
@@ -516,9 +573,7 @@ export default function Home({ t = {}, language = "en" }) {
             </Link>
           </div>
         </div>
-
       </section>
-
     </main>
   );
 }

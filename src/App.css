@@ -1,3 +1,6 @@
+/* =====================================
+   ELITE ESCAPE — GLOBAL RESET & BASE
+===================================== */
 
 * {
   box-sizing: border-box;
@@ -7,12 +10,36 @@ html {
   scroll-behavior: smooth;
 }
 
+:root {
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Uniform Site Font Size */
+  --site-font-size: 16px;
+
+  /* Elite Escape Brand Color System (Balanced Warm & Darker Tone) */
+  --bg-cream: #f7efe0;
+  --bg-ivory: #fffdf9;
+  --bg-champagne: #efe0c4;
+  --bg-champagne-deep: #e5d1ae;
+  --bg-card: #ffffff;
+  --bg-espresso: #2c1e16;
+  --bg-espresso-soft: #3d281c;
+  --accent-gold: #b58b45;
+  --accent-gold-deep: #967039;
+  --accent-gold-light: #e3bd78;
+  --border-gold: rgba(150, 112, 57, 0.36);
+  --border-cream: #e3d1b2;
+}
+
 body {
   margin: 0;
   padding: 0;
-  font-family: Arial, sans-serif;
-  background: #f6f4ef;
-  color: #29251f;
+  font-family: var(--font-sans);
+  font-size: var(--site-font-size);
+  line-height: 1.65;
+  background-color: var(--bg-cream);
+  color: var(--bg-espresso);
 }
 
 #root {
@@ -44,6 +71,316 @@ a {
 }
 
 ::selection {
-  background: #c49a52;
+  background: var(--accent-gold);
   color: #ffffff;
+}
+
+/* =====================================
+   UNIFORM FONT SIZE ACROSS ALL PAGES
+===================================== */
+
+html,
+body,
+#root,
+main,
+section,
+article,
+header,
+footer,
+nav,
+aside,
+div,
+p,
+span,
+a,
+button,
+input,
+select,
+textarea,
+label,
+li,
+small,
+strong,
+em,
+i,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--site-font-size) !important;
+  line-height: 1.65;
+}
+
+/* Serif Heritage Headings & Eyebrows */
+h1,
+h2,
+h3,
+.home-hero-content h1,
+.home-section-heading h2,
+.facilities-showcase-header h2,
+.rooms-catalog-section h2,
+.faqs-section h2,
+.contact-section h2,
+.about-page h2 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+.eyebrow,
+.home-hero-label,
+.home-section-heading > span,
+.facilities-eyebrow,
+.faqs-eyebrow,
+.contact-eyebrow,
+.about-eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+/* =====================================
+   ALL PAGES HERITAGE BACKGROUND SYSTEM
+   (Clearer Gold Diamond Motifs & Warm Base)
+===================================== */
+
+html,
+body,
+#root,
+main {
+  background-color: var(--bg-cream) !important;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(239, 224, 196, 0.9), transparent 64%),
+    radial-gradient(circle at 14% 26%, rgba(181, 139, 69, 0.12), transparent 44%),
+    radial-gradient(circle at 86% 78%, rgba(150, 112, 57, 0.12), transparent 44%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23967039' stroke-opacity='0.21' stroke-width='1.1'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3Cpath d='M40 18 L62 40 L40 62 L18 40 Z' stroke-dasharray='2 3'/%3E%3Ccircle cx='40' cy='40' r='2.8' fill='%23967039' fill-opacity='0.24'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 80px 80px !important;
+  background-position: center top, left top, right bottom, center top !important;
+}
+
+section,
+.section,
+.bg-heritage-pattern,
+.rooms-catalog-section,
+.room-detail-section,
+.why-section,
+.faqs-section,
+.contact-section,
+.about-section,
+.facilities-section {
+  position: relative;
+  background-color: transparent !important;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(239, 224, 196, 0.78), transparent 64%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23967039' stroke-opacity='0.22' stroke-width='1.1'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3Cpath d='M40 18 L62 40 L40 62 L18 40 Z' stroke-dasharray='2 3'/%3E%3Ccircle cx='40' cy='40' r='2.8' fill='%23967039' fill-opacity='0.25'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 100% 100%, 80px 80px !important;
+  background-position: center top, center top !important;
+}
+
+/* Alternating Champagne Section Bands */
+.bg-champagne-band,
+section:nth-of-type(even):not(.hero):not(.page-hero):not([class*="dark"]):not([class*="banner"]) {
+  background-color: rgba(239, 224, 196, 0.78) !important;
+  border-top: 1px solid var(--border-gold);
+  border-bottom: 1px solid var(--border-gold);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+/* Hero / Page Banner Warm Vignette Overlay */
+.page-hero,
+.hero-section,
+.home-hero {
+  position: relative;
+}
+
+.page-hero::after,
+.home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(227, 189, 120, 0.2), transparent 60%),
+    linear-gradient(180deg, rgba(44, 30, 22, 0.34) 0%, rgba(44, 30, 22, 0.72) 100%);
+  pointer-events: none;
+}
+
+/* Elevated Heritage Card Surfaces */
+.room-card,
+.suite-card,
+.why-card,
+.why-highlight,
+.why-heading-card,
+.why-intro-text,
+.why-experience,
+.faq-item,
+.contact-card,
+.room-info-card,
+.facility-card,
+.menu-card {
+  background: linear-gradient(180deg, #ffffff 0%, var(--bg-ivory) 100%);
+  border: 1px solid var(--border-cream);
+  box-shadow:
+    0 12px 28px rgba(44, 30, 22, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+/* Rich Dark Espresso Accent Banners & Info Panels */
+.why-bottom-banner,
+.why-message-strip,
+.info-card {
+  background-color: var(--bg-espresso) !important;
+  background-image:
+    radial-gradient(circle at 88% 15%, rgba(227, 189, 120, 0.16), transparent 44%),
+    linear-gradient(145deg, var(--bg-espresso) 0%, var(--bg-espresso-soft) 100%) !important;
+  border: 1px solid var(--accent-gold);
+  box-shadow:
+    0 16px 36px rgba(44, 30, 22, 0.18),
+    inset 0 1px 0 rgba(227, 189, 120, 0.24);
+}
+
+/* =====================================
+   MOBILE RESPONSIVE ADJUSTMENTS (<= 600px)
+===================================== */
+
+@media (max-width: 600px) {
+  :root {
+    --site-font-size: 15px;
+  }
+
+  html,
+  body,
+  #root,
+  main,
+  section,
+  .section {
+    background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px !important;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+/* =====================================
+   MENU SECTION — REMOVE BOX & CUT LINE
+   (100% Continuous Heritage Background)
+===================================== */
+
+.menu-section,
+.menu-page,
+section[id*="menu"],
+section[id*="Menu"] {
+  background-color: #f7efe0 !important;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(239, 224, 196, 0.85), transparent 64%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23967039' stroke-opacity='0.21' stroke-width='1.1'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3Cpath d='M40 18 L62 40 L40 62 L18 40 Z' stroke-dasharray='2 3'/%3E%3Ccircle cx='40' cy='40' r='2.8' fill='%23967039' fill-opacity='0.24'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 100% 100%, 80px 80px !important;
+  background-position: center top, center top !important;
+  background-repeat: no-repeat, repeat !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* Make every inner wrapper/box around the menu book transparent */
+.menu-section > *,
+.menu-page > *,
+section[id*="menu"] > *,
+section[id*="Menu"] > *,
+[class*="menu"] > div:not([class*="book"]):not([class*="cover"]):not([class*="header"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove any pseudo-element box/line cutting across the menu background */
+.menu-section::before,
+.menu-section::after,
+.menu-page::before,
+.menu-page::after,
+section[id*="menu"]::before,
+section[id*="menu"]::after,
+[class*="menu"] > div::before,
+[class*="menu"] > div::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Keep the maroon menu book's own clean elevation */
+[class*="menu-book"],
+[class*="food-menu-book"],
+.menu-book,
+.menu-book-cover {
+  box-shadow: 0 20px 44px rgba(44, 30, 22, 0.24) !important;
+  border-radius: 6px;
+}
+/* =====================================
+   MENU BOOK AREA — SOFT LIGHT VEIL
+   (Matches image_93c386.jpg Light Tone)
+===================================== */
+
+.menu-section,
+.menu-page,
+section[id*="menu"],
+section[id*="Menu"] {
+  background-color: #f7efe0 !important;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(239, 224, 196, 0.85), transparent 64%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23967039' stroke-opacity='0.18' stroke-width='1'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3Cpath d='M40 18 L62 40 L40 62 L18 40 Z' stroke-dasharray='2 3'/%3E%3Ccircle cx='40' cy='40' r='2.5' fill='%23967039' fill-opacity='0.2'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 100% 100%, 80px 80px !important;
+  background-position: center top, center top !important;
+  background-repeat: no-repeat, repeat !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* Soft light stage around the menu book without cut borders */
+.menu-book-stage,
+.menu-book-wrapper,
+.menu-book-container,
+.menu-showcase-box,
+.menu-preview-area,
+.menu-book-section,
+.menu-stage,
+.book-stage,
+.book-wrapper,
+.book-container,
+.menu-section > div:not([class*="header"]),
+.menu-page > div:not([class*="header"]),
+section[id*="menu"] > div:not([class*="header"]),
+section[id*="Menu"] > div:not([class*="header"]) {
+  background-color: rgba(245, 235, 217, 0.62) !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove any pseudo-element lines cutting across the section */
+.menu-section::before,
+.menu-section::after,
+.menu-page::before,
+.menu-page::after,
+section[id*="menu"]::before,
+section[id*="menu"]::after,
+section[id*="Menu"]::before,
+section[id*="Menu"]::after,
+[class*="menu"] > div::before,
+[class*="menu"] > div::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Keep the maroon book & pill button crisp */
+[class*="menu-book"],
+[class*="food-menu-book"],
+.menu-book,
+.menu-book-cover {
+  box-shadow: 0 22px 48px rgba(44, 30, 22, 0.24) !important;
+  border-radius: 6px;
 }

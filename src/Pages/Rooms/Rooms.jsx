@@ -135,9 +135,7 @@ export default function Rooms({ t = {}, language = "en", standalone = true }) {
   const navigate = useNavigate();
 
   const [rooms, setRooms] = useState([]);
-  const [selectedType, setSelectedType] = useState("All");
   const [loadingRooms, setLoadingRooms] = useState(true);
-  const [roomsNotice, setRoomsNotice] = useState("");
 
   // Room detail state
   const [selectedDetailRoomId, setSelectedDetailRoomId] = useState(null);
@@ -164,7 +162,6 @@ export default function Rooms({ t = {}, language = "en", standalone = true }) {
 
   const fetchRooms = async () => {
     setLoadingRooms(true);
-    setRoomsNotice("");
 
     try {
       const res = await fetch(WEBSITE_DATA_API_URL, {
@@ -182,16 +179,10 @@ export default function Rooms({ t = {}, language = "en", standalone = true }) {
         setRooms(apiRooms);
       } else {
         setRooms(DEFAULT_ROOMS);
-        setRoomsNotice(
-          "Database me abhi rooms empty hain — featured rooms display ho rahe hain."
-        );
       }
     } catch (err) {
       console.error("Rooms fetch error:", err);
       setRooms(DEFAULT_ROOMS);
-      setRoomsNotice(
-        "Live rooms API se connect nahi ho paya — featured rooms display ho rahe hain."
-      );
     } finally {
       setLoadingRooms(false);
     }
@@ -358,18 +349,6 @@ export default function Rooms({ t = {}, language = "en", standalone = true }) {
       setSubmitting(false);
     }
   };
-
-  const roomTypes = [
-    "All",
-    ...Array.from(
-      new Set(rooms.map((r, idx) => getRoomTitle(r, idx)).filter(Boolean))
-    ),
-  ];
-
-  const filteredRooms =
-    selectedType === "All"
-      ? rooms
-      : rooms.filter((r, idx) => getRoomTitle(r, idx) === selectedType);
 
   const activeRate = selectedRoom ? getRoomPrice(selectedRoom) : 0;
   const activeNights = calculateNights(
@@ -645,41 +624,19 @@ export default function Rooms({ t = {}, language = "en", standalone = true }) {
             </p>
           </div>
 
-          {roomsNotice && (
-            <div className="rooms-notice-banner">{roomsNotice}</div>
-          )}
-
-          {/* Room Type Filter */}
-          <div className="rooms-filter-bar">
-            {roomTypes.map((type) => (
-              <button
-                key={type}
-                type="button"
-                className={
-                  selectedType === type
-                    ? "btn btn-amber btn-sm"
-                    : "btn btn-outline-red btn-sm"
-                }
-                onClick={() => setSelectedType(type)}
-              >
-                {type}
-              </button>
-            ))}
-          </div>
-
           {/* Rooms Grid */}
           {loadingRooms ? (
             <p className="rooms-status-text">Loading rooms...</p>
-          ) : filteredRooms.length === 0 ? (
+          ) : rooms.length === 0 ? (
             <p className="rooms-status-text">
-              Is category me abhi koi room available nahi hai.
+              Abhi koi room available nahi hai.
             </p>
           ) : (
             <div className="rooms-cards-grid">
-              {filteredRooms.map((room, idx) => {
+              {rooms.map((room, idx) => {
                 const id = room.id ?? idx;
                 const localized = room[language] || room.en || {};
-                const roomNo = room.room_no ? `Room #${room.room_no}` : "";
+                const roomNo = room.room_no ? `ROOM #${room.room_no}` : "";
                 const title = localized.name || getRoomTitle(room, idx);
                 const price = getRoomPrice(room);
                 const statusLabel = room.status || "Available";
@@ -696,8 +653,8 @@ export default function Rooms({ t = {}, language = "en", standalone = true }) {
                   : getRoomAmenities(room);
 
                 return (
-                  <div key={id} className="room-card">
-                    <div>
+                  <article key={id} className="room-card">
+                    <div className="room-card-content-top">
                       <div className="room-card-media">
                         <img
                           src={imgSrc}
@@ -773,7 +730,7 @@ export default function Rooms({ t = {}, language = "en", standalone = true }) {
                         </button>
                       </div>
                     </div>
-                  </div>
+                  </article>
                 );
               })}
             </div>

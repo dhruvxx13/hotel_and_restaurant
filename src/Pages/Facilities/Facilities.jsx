@@ -1,148 +1,203 @@
-import React from 'react';
-import PageHero from '../../Components/PageHero/PageHero';
-import { images } from '../Data/siteData';
-import './Facilities.css';
+import React, { useState } from "react";
+import PageHero from "../../Components/PageHero/PageHero";
+import { images } from "../Data/siteData";
+import "./Facilities.css";
 
-const defaultFacilities = [
+const defaultFacilityCategories = [
   {
-    num: '01',
-    hours: '7:00 AM – 11:00 PM',
-    title: 'Fine Dining Restaurant',
-    desc: 'Enjoy freshly prepared regional specialties, multi-cuisine dishes, and signature beverages in an elegant dining ambiance.'
+    id: "events",
+    title: "Events & Celebrations",
+    iconType: "users",
+    items: [
+      "Spacious Party Plot",
+      "A.C. Banquet Hall",
+      "Birthday & Kitty Parties",
+      "Anniversaries & Get-Togethers",
+    ],
   },
   {
-    num: '02',
-    hours: '6:30 AM – 9:00 PM',
-    title: 'Swimming Pool & Lounge',
-    desc: 'Relax by our serene outdoor pool with comfortable sun loungers, fresh towels, and refreshing poolside service.'
+    id: "dining",
+    title: "Dining & Leisure",
+    featured: true,
+    iconType: "cup",
+    items: [
+      "Multi-Cuisine Restaurant",
+      "Premium Lounge & Café",
+      "In-Room Dining (24/7)",
+      "Live Kitchen & Mocktail Bar",
+    ],
   },
   {
-    num: '03',
-    hours: '24 Hours',
-    title: '24/7 Room Service',
-    desc: 'Order delicious meals, snacks, and beverages straight to your room at any hour of the day or night.'
+    id: "comfort",
+    title: "Comfort & Convenience",
+    iconType: "wifi",
+    items: [
+      "High-Speed Free Wi-Fi",
+      "Complimentary Valet Parking",
+      "Climate Control (AC)",
+      "Professional Laundry Service",
+    ],
   },
   {
-    num: '04',
-    hours: '24 Hours',
-    title: 'High-Speed Wi-Fi',
-    desc: 'Stay seamlessly connected across all rooms, dining areas, and lounges with complimentary high-speed internet.'
+    id: "hospitality",
+    title: "Guest & Travel Desk",
+    iconType: "bag",
+    items: [
+      "24/7 Front Desk & Concierge",
+      "Express Check-In & Check-Out",
+      "Luggage Storage Assistance",
+      "Local Sightseeing & Cab Desk",
+    ],
   },
   {
-    num: '05',
-    hours: '24 Hours',
-    title: 'Valet & Secure Parking',
-    desc: 'Hassle-free arrival with complimentary valet assistance and spacious, 24/7 monitored on-site parking.'
+    id: "wellness",
+    title: "Recreation & Wellness",
+    featured: true,
+    iconType: "drop",
+    items: [
+      "Swimming Pool & Sun Deck",
+      "Fitness & Yoga Studio",
+      "Landscaped Garden Walkways",
+      "Indoor Games & Kids Zone",
+    ],
   },
   {
-    num: '06',
-    hours: '8:00 AM – 10:00 PM',
-    title: 'Banquet & Event Hall',
-    desc: 'Host memorable celebrations, family gatherings, and corporate meetings with customized catering and decor support.'
+    id: "safety",
+    title: "Safety & Hygiene",
+    iconType: "shield",
+    items: [
+      "24/7 CCTV Surveillance",
+      "Daily Sanitized Housekeeping",
+      "100% Power Backup",
+      "Doctor on Call & First Aid",
+    ],
   },
-  {
-    num: '07',
-    hours: '6:00 AM – 10:00 PM',
-    title: 'Fitness & Wellness Center',
-    desc: 'Keep up with your wellness routine using modern cardio and strength equipment in a calm, air-conditioned space.'
-  },
-  {
-    num: '08',
-    hours: '24 Hours',
-    title: 'Front Desk & Concierge',
-    desc: 'Round-the-clock assistance for smooth check-in, travel arrangements, local sightseeing, and luggage care.'
-  },
-  {
-    num: '09',
-    hours: '7:00 AM – 9:00 PM',
-    title: 'Laundry & Housekeeping',
-    desc: 'Daily meticulous housekeeping along with same-day laundry and pressing services for a worry-free stay.'
-  }
 ];
 
+function FacilityIcon({ type }) {
+  switch (type) {
+    case "users":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      );
+    case "cup":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+          <line x1="6" y1="2" x2="6" y2="4" />
+          <line x1="10" y1="2" x2="10" y2="4" />
+          <line x1="14" y1="2" x2="14" y2="4" />
+        </svg>
+      );
+    case "wifi":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+          <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+          <circle cx="12" cy="20" r="1" fill="currentColor" />
+        </svg>
+      );
+    case "bag":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <rect x="3" y="7" width="18" height="13" rx="2" />
+          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          <line x1="9" y1="7" x2="9" y2="20" />
+          <line x1="15" y1="7" x2="15" y2="20" />
+        </svg>
+      );
+    case "drop":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+        </svg>
+      );
+    case "shield":
+    default:
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <circle cx="12" cy="16" r="1" fill="currentColor" />
+        </svg>
+      );
+  }
+}
+
 export default function Facilities({ t, standalone = true }) {
+  const [hoveredId, setHoveredId] = useState(null);
+
   const f = t?.facility || {};
-  const items = f.items?.length > 0 ? f.items : defaultFacilities;
+  const categories =
+    f.categories?.length > 0 ? f.categories : defaultFacilityCategories;
 
   return (
     <>
       {standalone && (
         <PageHero
-          tag={f.tag || 'Our Facilities'}
-          title={f.title || 'Facilities & Services'}
+          tag={f.tag || "Our Facilities"}
+          title={f.title || "World-Class Facilities"}
           subtitle={
             f.subtitle ||
-            'Everything you need for a comfortable and memorable stay.'
+            "Experience the perfect blend of modern luxury and warm hospitality, designed for your utmost comfort and convenience."
           }
           image={images.pool}
         />
       )}
 
-      <section id="facilities" className="section bg-heritage-pattern facilities-section">
-        <div className="wrap">
-
-          <div className="section-header-center facilities-heading">
-            <span className="eyebrow">
-              {f.tag || 'Our Facilities'}
+      <section id="facilities" className="facilities-showcase-section">
+        <div className="facilities-showcase-wrap">
+          <div className="facilities-showcase-header">
+            <span className="facilities-eyebrow">
+              {f.tag || "OUR AMENITIES"}
             </span>
-
-            <h2>
-              {f.title || 'Facilities & Services'}
-            </h2>
-
-            <div className="title-bar" />
-
+            <h2>{f.title || "World-Class Facilities"}</h2>
             <p>
               {f.subtitle ||
-                'Enjoy thoughtful amenities and warm hospitality throughout your stay.'}
+                "Experience the perfect blend of modern luxury and warm hospitality, designed for your utmost comfort and convenience."}
             </p>
+            <span className="facilities-gold-divider" aria-hidden="true" />
           </div>
 
-          <div className="facility-grid">
-            {items.map((item, index) => (
-              <article className="facility-card" key={item.num || index}>
+          <div className="facilities-checklist-grid">
+            {categories.map((cat, idx) => {
+              const cardKey = cat.id || idx;
+              const isFeatured = Boolean(cat.featured) || hoveredId === cardKey;
 
-                <div className="facility-top">
-                  <span className="facility-num">
-                    {item.num || String(index + 1).padStart(2, '0')}
-                  </span>
+              return (
+                <article
+                  key={cardKey}
+                  className={`facility-checklist-card ${isFeatured ? "is-featured" : ""}`}
+                  onMouseEnter={() => setHoveredId(cardKey)}
+                  onMouseLeave={() => setHoveredId(null)}
+                >
+                  <div className="facility-circle-badge">
+                    <FacilityIcon type={cat.iconType} />
+                  </div>
 
-                  {item.hours && (
-                    <span className="facility-hours">
-                      {item.hours}
-                    </span>
-                  )}
-                </div>
+                  <h3 className="facility-card-heading">{cat.title}</h3>
 
-                <div className="facility-icon" aria-hidden="true">
-                  {[
-                    '✦',
-                    '♨',
-                    '✧',
-                    '◆',
-                    '◇',
-                    '★',
-                    '✺',
-                    '❖',
-                    '✥'
-                  ][index % 9]}
-                </div>
-
-                <h3>{item.title}</h3>
-
-                <p>{item.desc}</p>
-
-                <span className="facility-bottom-line" />
-              </article>
-            ))}
+                  <ul className="facility-checklist">
+                    {(cat.items || []).map((point, pointIdx) => (
+                      <li key={pointIdx}>
+                        <span className="facility-check-mark" aria-hidden="true">
+                          ✓
+                        </span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
           </div>
-
-          {items.length === 0 && (
-            <p className="facility-empty">
-              Facility information will be available soon.
-            </p>
-          )}
-
         </div>
       </section>
     </>

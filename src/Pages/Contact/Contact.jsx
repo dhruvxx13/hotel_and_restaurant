@@ -8,9 +8,11 @@ import {
   AlertCircle,
 } from "lucide-react";
 import "./Contact.css";
-// Once you place your camel image in src/assets/kutch-camel.png, uncomment the line below:
+// Save the generated camel illustration in your project (e.g. src/assets/kutch-camel.png)
+// and uncomment the import below:
 // import camelIllustration from "../../assets/kutch-camel.png";
 
+const CAMEL_ARTWORK_SRC = "/kutch-camel.png";
 const WHATSAPP_NUMBER = "918320280558";
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 const API_URL = import.meta.env.VITE_API_BASE_URL
@@ -197,13 +199,14 @@ const Contact = () => {
 
         <div className="contact-grid">
           <div className="contact-left-wrapper">
-            {/* Uncomment once ../../assets/kutch-camel.png exists:
             <img
-              src={camelIllustration}
+              src={CAMEL_ARTWORK_SRC}
               alt="Traditional Kutch Camel Herder"
               className="camel-artwork"
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
             />
-            */}
 
             <div className="contact-card info-card">
               <h2 className="card-heading">Get in Touch</h2>
