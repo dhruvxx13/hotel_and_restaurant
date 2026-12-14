@@ -598,3 +598,169 @@
     height: 240px;
   }
 }
+.rooms-catalog-section {
+  background-color: #fcf9f2;
+  color: #2c1e16;
+}
+
+.rooms-notice-banner {
+  background: #f5ebd9;
+  border: 1px solid #d6c3a5;
+  color: #2c1e16;
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.rooms-filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.rooms-status-text {
+  text-align: center;
+}
+
+.rooms-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.room-card {
+  background: #ffffff;
+  border: 1px solid #e5dccb;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 6px 20px rgba(44, 30, 22, 0.06);
+}
+
+.room-card-media {
+  height: 200px;
+  overflow: hidden;
+  background: #2c1e16;
+}
+
+.room-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.room-card-body {
+  padding: 18px;
+}
+
+.room-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.room-card-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: #8c6239;
+  text-transform: uppercase;
+}
+
+.room-status-badge {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.room-status-badge.available {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.room-status-badge.occupied {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.room-card-title {
+  margin: 4px 0 8px;
+  color: #2c1e16;
+}
+
+.room-card-desc {
+  font-size: 14px;
+  color: #5a4636;
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.room-card-amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.room-card-amenity {
+  font-size: 11px;
+  background: #f5ebd9;
+  color: #2c1e16;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.room-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: #fcf9f2;
+  border-top: 1px solid #f2eadc;
+  gap: 8px;
+}
+
+.room-card-price {
+  font-size: 18px;
+  color: #2c1e16;
+}
+
+.room-card-per-night {
+  font-size: 12px;
+  color: #6e5846;
+}
+
+.room-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.room-detail-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.room-date-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.room-price-summary {
+  background: #fcf9f2;
+  border: 1px solid #e5dccb;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+}

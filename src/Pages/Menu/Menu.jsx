@@ -340,6 +340,7 @@ export default function Menu() {
   const [isFlipping, setIsFlipping] = useState(false);
   const [isBookOpen, setIsBookOpen] = useState(false);
   const [isOpening, setIsOpening] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
   const [flipDirection, setFlipDirection] = useState("next");
 
   const [dbMenuMap, setDbMenuMap] = useState({});
@@ -362,9 +363,18 @@ export default function Menu() {
   const touchStart = useRef({ x: 0, y: 0 });
   const didSwipe = useRef(false);
   const flipTimer = useRef(null);
+  const closeTimer = useRef(null);
   const clickTimer = useRef(null);
 
   const currentMenu = menuData[currentIndex];
+
+  useEffect(() => {
+    return () => {
+      window.clearTimeout(flipTimer.current);
+      window.clearTimeout(closeTimer.current);
+      window.clearTimeout(clickTimer.current);
+    };
+  }, []);
 
   useEffect(() => {
     const loadMenuStock = async () => {
@@ -578,7 +588,7 @@ export default function Menu() {
   };
 
   const openBook = (index = 0) => {
-    if (isOpening) return;
+    if (isOpening || isClosing) return;
     if (isBookOpen) {
       setCurrentIndex(index);
       return;
@@ -591,8 +601,23 @@ export default function Menu() {
     }, 750);
   };
 
+  const closeBookWithFlip = () => {
+    if (isFlipping || isClosing) return;
+    window.clearTimeout(flipTimer.current);
+    window.clearTimeout(closeTimer.current);
+
+    setFlipDirection("prev");
+    setIsClosing(true);
+
+    closeTimer.current = window.setTimeout(() => {
+      setIsClosing(false);
+      setIsBookOpen(false);
+      setCurrentIndex(0);
+    }, 450);
+  };
+
   const changePage = (direction) => {
-    if (isFlipping) return;
+    if (isFlipping || isClosing) return;
     const newIndex =
       direction === "next"
         ? (currentIndex + 1) % menuData.length
@@ -639,6 +664,13 @@ export default function Menu() {
       window.clearTimeout(clickTimer.current);
       return;
     }
+
+    // 1st page (index 0) ke left side page par click karne par flip animation ke saath book close hogi
+    if (direction === "prev" && currentIndex === 0) {
+      closeBookWithFlip();
+      return;
+    }
+
     if (direction === "next") handleNext();
     else handlePrev();
   };
@@ -684,7 +716,9 @@ export default function Menu() {
       {isBookOpen && (
         <section className="flipbook-wrapper">
           <div className="book-shell">
-            <div className={`book-container ${isFlipping ? `flip-${flipDirection}` : ""}`}>
+            <div
+              className={`book-container ${isFlipping ? `flip-${flipDirection}` : ""} ${isClosing ? "closing-book" : ""}`}
+            >
               <div
                 className="book-left"
                 onPointerDown={handleSwipeStart}
@@ -693,7 +727,7 @@ export default function Menu() {
                   touchStart.current = { x: 0, y: 0 };
                 }}
                 onClick={() => handlePageClick("prev")}
-                title="Swipe right for previous category"
+                title={currentIndex === 0 ? "Click to flip & close menu" : "Swipe right for previous category"}
               >
                 <img
                   key={currentMenu.category}

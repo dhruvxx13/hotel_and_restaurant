@@ -1239,3 +1239,14 @@
     font-size: 9px;
   }
 }
+.book-container.closing-book {
+  transform: rotateY(14deg) scale(0.95);
+  opacity: 0.72;
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+.book-container.closing-book .book-left {
+  transform: rotateY(155deg);
+  transform-origin: right center;
+  transition: transform 0.45s ease;
+}
