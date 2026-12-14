@@ -131,7 +131,9 @@
 
 /* Room Detail Page */
 .room-detail-back {
-  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
 }
 
 .back-link {
@@ -328,9 +330,29 @@
 }
 
 .room-booking-form {
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 35px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  background: #fff;
+  border: 1px solid #e9dfd0;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+}
+
+.room-modal-card .room-booking-form {
+  max-width: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .room-booking-form label {
@@ -364,102 +386,6 @@
   gap: 12px;
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
-  .rooms-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .room-detail-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .rooms-cards {
-    grid-template-columns: 1fr;
-  }
-
-  .room-info-card,
-  .room-modal-card {
-    padding: 22px 18px;
-  }
-
-  .room-booking-dates {
-    grid-template-columns: 1fr;
-  }
-<<<<<<< HEAD
-}
-=======
-
-  .room-thumbs {
-    gap: 8px;
-  }
-
-  .room-thumb-btn {
-    height: 75px;
-  }
-
-  .room-detail-price {
-    font-size: 1.4rem;
-  }
-
-  .room-specs {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .room-detail-actions {
-    flex-direction: column;
-  }
-
-  .room-detail-actions .btn {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .rooms-booking-band {
-    padding: 40px 0 50px;
-  }
-}
-
-/* =========================================
-   VERY SMALL MOBILE
-========================================= */
-
-@media (max-width: 380px) {
-  .suite-body {
-    padding: 16px;
-  }
-
-  .suite-actions {
-    flex-direction: column;
-  }
-
-  .suite-actions .btn {
-    width: 100%;
-  }
-
-  .room-main-photo img {
-    height: 240px;
-  }
-}
-
-/* ROOM BOOKING FORM */
-
-.room-booking-form {
-  max-width: 950px;
-  margin: 35px auto;
-  padding: 35px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
-  background: #fff;
-  border: 1px solid #e9dfd0;
-  border-radius: 12px;
-  box-shadow: 0 12px 40px rgba(0,0,0,0.06);
-}
-
 .booking-field {
   display: flex;
   flex-direction: column;
@@ -487,7 +413,7 @@
 .booking-field input:focus,
 .booking-field select:focus {
   border-color: #b78a45;
-  box-shadow: 0 0 0 2px rgba(183,138,69,0.12);
+  box-shadow: 0 0 0 2px rgba(183, 138, 69, 0.12);
 }
 
 .booking-submit-btn {
@@ -516,28 +442,7 @@
   text-align: center;
 }
 
-@media (max-width: 600px) {
-  .room-booking-form {
-    grid-template-columns: 1fr;
-    padding: 20px;
-    gap: 17px;
-  }
-
-  .booking-submit-btn,
-  .booking-note,
-  .room-booking-message {
-    grid-column: 1;
-  }
-}
-
 /* PREMIUM BACK TO ALL ROOMS BUTTON */
-
-.room-detail-back {
-  display: flex;
-  align-items: center;
-  margin-bottom: 30px;
-}
-
 .premium-back-btn {
   display: inline-flex;
   align-items: center;
@@ -588,6 +493,76 @@
   outline-offset: 4px;
 }
 
+/* Responsive */
+@media (max-width: 1024px) {
+  .rooms-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .room-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .rooms-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .room-info-card,
+  .room-modal-card {
+    padding: 22px 18px;
+  }
+
+  .room-booking-dates {
+    grid-template-columns: 1fr;
+  }
+
+  .room-thumbs {
+    gap: 8px;
+  }
+
+  .room-thumb-btn {
+    height: 75px;
+  }
+
+  .room-detail-price {
+    font-size: 1.4rem;
+  }
+
+  .room-specs {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .room-detail-actions {
+    flex-direction: column;
+  }
+
+  .room-detail-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .rooms-booking-band {
+    padding: 40px 0 50px;
+  }
+}
+
+@media (max-width: 600px) {
+  .room-booking-form {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 17px;
+  }
+
+  .booking-submit-btn,
+  .booking-note,
+  .room-booking-message {
+    grid-column: 1;
+  }
+}
+
 @media (max-width: 576px) {
   .room-detail-back {
     margin-bottom: 22px;
@@ -604,4 +579,22 @@
     height: 27px;
   }
 }
->>>>>>> 15f7f803110fb1a921d42dde239036737bd87e55
+
+/* Very Small Mobile */
+@media (max-width: 380px) {
+  .suite-body {
+    padding: 16px;
+  }
+
+  .suite-actions {
+    flex-direction: column;
+  }
+
+  .suite-actions .btn {
+    width: 100%;
+  }
+
+  .room-main-photo img {
+    height: 240px;
+  }
+}

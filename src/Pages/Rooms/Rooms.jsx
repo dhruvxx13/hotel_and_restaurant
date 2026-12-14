@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import PageHero from "../../Components/PageHero/PageHero";
 import "./Rooms.css";
 
-<<<<<<< HEAD
 const WEBSITE_DATA_API_URL =
   "http://localhost/elite_escape/api/get_website_data.php";
 const BOOKING_API_URL =
   "http://localhost/elite_escape/api/website_submit.php";
+const BOOKING_STORAGE_KEY = "elite_escape_room_bookings";
+const WHATSAPP_NUMBER = "8320280558";
 
 const PHONE_REGEX = /^[6-9]\d{9}$/;
 
@@ -18,7 +19,6 @@ const normalizePhone = (rawPhone) => {
   return digits;
 };
 
-// 6 alag-alag room photo URLs (index 1 ab working URL se update kiya gaya hai)
 const ROOM_IMAGES = [
   "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80",
   "https://images.unsplash.com/photo-1702255489644-392758161f1f",
@@ -35,6 +35,8 @@ const DEFAULT_ROOMS = [
     room_type: "Heritage Royal Suite",
     price_per_night: 6500,
     max_guests: 3,
+    size: "480 sq.ft",
+    view: "Garden View",
     status: "Available",
     description:
       "Spacious suite featuring warm cream & gold interiors, king bed, private lounge, and garden view.",
@@ -47,6 +49,8 @@ const DEFAULT_ROOMS = [
     room_type: "Champagne Deluxe Room",
     price_per_night: 4200,
     max_guests: 2,
+    size: "340 sq.ft",
+    view: "Courtyard View",
     status: "Available",
     description:
       "Elegant deluxe room designed with refined accents, plush bedding, and modern comforts.",
@@ -59,6 +63,8 @@ const DEFAULT_ROOMS = [
     room_type: "Gold Premier Room",
     price_per_night: 5200,
     max_guests: 2,
+    size: "390 sq.ft",
+    view: "Pool & Lounge View",
     status: "Available",
     description:
       "Warm, inviting premier room with curated gold highlights, seating corner, and peaceful ambiance.",
@@ -71,6 +77,8 @@ const DEFAULT_ROOMS = [
     room_type: "Espresso Family Villa",
     price_per_night: 8800,
     max_guests: 5,
+    size: "720 sq.ft",
+    view: "Private Patio View",
     status: "Available",
     description:
       "Ideal for families and group stays with extra living space, dining nook, and private patio.",
@@ -83,6 +91,8 @@ const DEFAULT_ROOMS = [
     room_type: "Executive Garden Room",
     price_per_night: 4800,
     max_guests: 2,
+    size: "360 sq.ft",
+    view: "Garden View",
     status: "Available",
     description:
       "Calm garden-facing room crafted for business travelers and couples seeking quiet comfort.",
@@ -95,6 +105,8 @@ const DEFAULT_ROOMS = [
     room_type: "Presidential Penthouse Suite",
     price_per_night: 12500,
     max_guests: 4,
+    size: "950 sq.ft",
+    view: "Panoramic Terrace View",
     status: "Available",
     description:
       "Our signature top-floor suite offering panoramic views, expansive living room, and luxury bath.",
@@ -103,39 +115,52 @@ const DEFAULT_ROOMS = [
   },
 ];
 
+const getRoomTitle = (room, idx = 0) =>
+  room?.room_type || room?.room_name || room?.name || `Room ${idx + 1}`;
+
+const getRoomPrice = (room) =>
+  Number(room?.price_per_night ?? room?.price ?? 4500);
+
+const getRoomAmenities = (room) => {
+  if (Array.isArray(room?.amenities)) return room.amenities;
+  if (typeof room?.amenities === "string") {
+    return room.amenities
+      .split(",")
+      .map((a) => a.trim())
+      .filter(Boolean);
+  }
+  return [];
+};
+
 export default function Rooms({ t = {}, language = "en", standalone = true }) {
-=======
-import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import PageHero from '../../Components/PageHero/PageHero';
-import { images, rooms } from '../Data/siteData';
-import './Rooms.css';
-
-const BOOKING_STORAGE_KEY = 'elite_escape_room_bookings';
-const WHATSAPP_NUMBER = '8320280558';
-
-export default function Rooms({ t, language, standalone = true }) {
->>>>>>> 15f7f803110fb1a921d42dde239036737bd87e55
   const { roomId } = useParams();
   const navigate = useNavigate();
 
-<<<<<<< HEAD
   const [rooms, setRooms] = useState([]);
   const [selectedType, setSelectedType] = useState("All");
   const [loadingRooms, setLoadingRooms] = useState(true);
   const [roomsNotice, setRoomsNotice] = useState("");
-=======
-  // SHOW ROOM DETAILS
+
+  // Room detail state
   const [selectedDetailRoomId, setSelectedDetailRoomId] = useState(null);
+  const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
 
-  const detailRoomId = selectedDetailRoomId ?? roomId;
+  // WhatsApp quick-booking bar state
+  const [selectedSuiteId, setSelectedSuiteId] = useState("");
+  const [checkIn, setCheckIn] = useState("");
+  const [checkOut, setCheckOut] = useState("");
+  const [guests, setGuests] = useState("2");
+  const [bookingMessage, setBookingMessage] = useState("");
 
-  const detailRoom = detailRoomId
-    ? rooms.find((room) => room.id === detailRoomId)
-    : null;
->>>>>>> 15f7f803110fb1a921d42dde239036737bd87e55
+  const [bookings, setBookings] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(BOOKING_STORAGE_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  });
 
-  // Booking Modal State
+  // Modal booking state (PHP/MySQL API)
   const [selectedRoom, setSelectedRoom] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [bookingFeedback, setBookingFeedback] = useState(null);
@@ -147,35 +172,16 @@ export default function Rooms({ t, language, standalone = true }) {
     check_out: "",
   });
 
-<<<<<<< HEAD
+  const now = new Date();
+  const today = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("-");
+
   const fetchRooms = async () => {
     setLoadingRooms(true);
     setRoomsNotice("");
-=======
-  const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
-  const [checkIn, setCheckIn] = useState('');
-  const [checkOut, setCheckOut] = useState('');
-  const [guests, setGuests] = useState('2');
-  const [bookingMessage, setBookingMessage] = useState('');
-
-  const [bookings, setBookings] = useState(() => {
-    try {
-      return JSON.parse(
-        localStorage.getItem(BOOKING_STORAGE_KEY) || '[]'
-      );
-    } catch {
-      return [];
-    }
-  });
-
-  // LOCAL DATE
-  const date = new Date();
-  const today = [
-    date.getFullYear(),
-    String(date.getMonth() + 1).padStart(2, '0'),
-    String(date.getDate()).padStart(2, '0')
-  ].join('-');
->>>>>>> 15f7f803110fb1a921d42dde239036737bd87e55
 
     try {
       const res = await fetch(WEBSITE_DATA_API_URL, {
@@ -191,8 +197,10 @@ export default function Rooms({ t, language, standalone = true }) {
 
       if (apiRooms.length > 0) {
         setRooms(apiRooms);
+        setSelectedSuiteId((prev) => prev || String(apiRooms[0].id ?? 0));
       } else {
         setRooms(DEFAULT_ROOMS);
+        setSelectedSuiteId((prev) => prev || String(DEFAULT_ROOMS[0].id));
         setRoomsNotice(
           "Database me abhi rooms empty hain — featured rooms display ho rahe hain."
         );
@@ -200,13 +208,13 @@ export default function Rooms({ t, language, standalone = true }) {
     } catch (err) {
       console.error("Rooms fetch error:", err);
       setRooms(DEFAULT_ROOMS);
+      setSelectedSuiteId((prev) => prev || String(DEFAULT_ROOMS[0].id));
       setRoomsNotice(
         "Live rooms API se connect nahi ho paya — featured rooms display ho rahe hain."
       );
     } finally {
       setLoadingRooms(false);
     }
-<<<<<<< HEAD
   };
 
   useEffect(() => {
@@ -214,462 +222,16 @@ export default function Rooms({ t, language, standalone = true }) {
   }, []);
 
   useEffect(() => {
-    if (!roomId || rooms.length === 0) return;
-    const matched = rooms.find(
-      (r) =>
-        String(r.id) === String(roomId) ||
-        String(r.room_no) === String(roomId)
-=======
-  }, [detailRoom]);
-
-  useEffect(() => {
-    localStorage.setItem(
-      BOOKING_STORAGE_KEY,
-      JSON.stringify(bookings)
-    );
+    try {
+      localStorage.setItem(BOOKING_STORAGE_KEY, JSON.stringify(bookings));
+    } catch {
+      // Ignore storage quota errors
+    }
   }, [bookings]);
 
-  const r = t.rooms;
-
-  // CHECK ROOM AVAILABILITY
-  const isRoomAvailable = (id, start, end) => {
-    return !bookings.some((booking) =>
-      booking.roomId === id &&
-      start < booking.checkOut &&
-      end > booking.checkIn
-    );
-  };
-
-  // OPEN ROOM DETAILS
-  const openRoomDetails = (room) => {
-    setSelectedDetailRoomId(room.id);
-    setSelectedSuiteId(room.id);
-    setActiveGalleryIdx(0);
-    setBookingMessage('');
-
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
-
-  // BACK TO ALL ROOMS
-  const backToRooms = () => {
-    setSelectedDetailRoomId(null);
-    setBookingMessage('');
-
-    if (roomId) {
-      navigate('/rooms');
-    }
-
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
-
-  // BOOK ROOM AND OPEN WHATSAPP
-  const handleBooking = (e) => {
-    e.preventDefault();
-
-    const room = rooms.find(
-      (item) => item.id === selectedSuiteId
-    );
-
-    if (!room) {
-      setBookingMessage('Please select a room.');
-      return;
-    }
-
-    if (!checkIn || !checkOut) {
-      setBookingMessage(
-        'Please select check-in and check-out dates.'
-      );
-      return;
-    }
-
-    if (checkIn < today) {
-      setBookingMessage(
-        'Please select a valid check-in date.'
-      );
-      return;
-    }
-
-    if (checkIn >= checkOut) {
-      setBookingMessage(
-        'Check-out date must be after check-in date.'
-      );
-      return;
-    }
-
-    // CHECK LATEST LOCAL BOOKINGS
-    let latestBookings = [];
-
-    try {
-      latestBookings = JSON.parse(
-        localStorage.getItem(BOOKING_STORAGE_KEY) || '[]'
-      );
-    } catch {
-      latestBookings = [];
-    }
-
-    const alreadyBooked = latestBookings.some((booking) =>
-      booking.roomId === room.id &&
-      checkIn < booking.checkOut &&
-      checkOut > booking.checkIn
-    );
-
-    if (alreadyBooked) {
-      setBookingMessage(
-        'Sorry! This room is already booked for these dates. Please select other dates.'
-      );
-      return;
-    }
-
-    const info = room[language] || room.en;
-
-    const nights = Math.ceil(
-      (
-        new Date(checkOut + 'T00:00:00') -
-        new Date(checkIn + 'T00:00:00')
-      ) / (1000 * 60 * 60 * 24)
-    );
-
-    const totalPrice = room.price * nights;
-    const bookingId = 'EE-' + Date.now();
-
-    const message = `
-Hello Elite Escape!
-
-I would like to book a room.
-
-Booking ID: ${bookingId}
-
-ROOM DETAILS
-Room Name: ${info.name}
-Room Size: ${room.size}
-Price Per Night: ₹${room.price.toLocaleString('en-IN')}
-
-BOOKING DETAILS
-Check-in: ${checkIn}
-Check-out: ${checkOut}
-Total Nights: ${nights}
-Guests: ${guests}
-
-Estimated Total: ₹${totalPrice.toLocaleString('en-IN')}
-
-Please confirm room availability and my booking.
-
-Thank you!
-    `.trim();
-
-    const whatsappURL =
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-    const newBooking = {
-      id: bookingId,
-      roomId: room.id,
-      checkIn,
-      checkOut,
-      guests,
-      status: 'pending'
-    };
-
-    // SAVE LOCALLY
-    const updatedBookings = [
-      ...latestBookings,
-      newBooking
-    ];
-
-    localStorage.setItem(
-      BOOKING_STORAGE_KEY,
-      JSON.stringify(updatedBookings)
-    );
-
-    setBookings(updatedBookings);
-
-    setBookingMessage(
-      'Booking request prepared! Complete your request on WhatsApp.'
-    );
-
-    // OPEN WHATSAPP
-    window.open(
-      whatsappURL,
-      '_blank',
-      'noopener,noreferrer'
-    );
-  };
-
-  // BOOKING FORM
-  const renderBookingForm = (lockedRoom = false) => (
-    <section id="rooms-booking" className="rooms-booking-band">
-      <div className="wrap">
-
-        <div className="section-header-center">
-          <span className="eyebrow">RESERVATION</span>
-          <h2>Book Your Stay</h2>
-          <div className="title-bar" />
-          <p>
-            Choose your dates and send your booking request directly
-            to Elite Escape on WhatsApp.
-          </p>
-        </div>
-
-        <form
-          className="room-booking-form"
-          onSubmit={handleBooking}
-        >
-
-          {!lockedRoom && (
-            <div className="booking-field">
-              <label>Select Your Room</label>
-
-              <select
-                value={selectedSuiteId}
-                onChange={(e) => {
-                  setSelectedSuiteId(e.target.value);
-                  setBookingMessage('');
-                }}
-                required
-              >
-                {rooms.map((room) => {
-                  const info = room[language] || room.en;
-
-                  return (
-                    <option key={room.id} value={room.id}>
-                      {info.name} - ₹{room.price}
-                    </option>
-                  );
-                })}
-              </select>
-            </div>
-          )}
-
-          <div className="booking-field">
-            <label>Check-in Date</label>
-
-            <input
-              type="date"
-              min={today}
-              value={checkIn}
-              onChange={(e) => {
-                setCheckIn(e.target.value);
-                setBookingMessage('');
-              }}
-              required
-            />
-          </div>
-
-          <div className="booking-field">
-            <label>Check-out Date</label>
-
-            <input
-              type="date"
-              min={checkIn || today}
-              value={checkOut}
-              onChange={(e) => {
-                setCheckOut(e.target.value);
-                setBookingMessage('');
-              }}
-              required
-            />
-          </div>
-
-          <div className="booking-field">
-            <label>Number of Guests</label>
-
-            <select
-              value={guests}
-              onChange={(e) => setGuests(e.target.value)}
-              required
-            >
-              {[1, 2, 3, 4, 5, 6].map((num) => (
-                <option key={num} value={num}>
-                  {num} Guest{num > 1 ? 's' : ''}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {bookingMessage && (
-            <p
-              className="room-booking-message"
-              role="status"
-              aria-live="polite"
-            >
-              {bookingMessage}
-            </p>
-          )}
-
-          <button
-            type="submit"
-            className="btn btn-amber booking-submit-btn"
-          >
-            Book Now via WhatsApp →
-          </button>
-
-          <p className="booking-note">
-            Your WhatsApp message will include all your booking details.
-            Final confirmation is subject to hotel approval.
-          </p>
-
-        </form>
-      </div>
-    </section>
-  );
-
-  // ROOM DETAIL VIEW
-  if (detailRoom) {
-    const info = detailRoom[language] || detailRoom.en;
-    const gallery = detailRoom.gallery || [detailRoom.image];
-
-    return (
-      <>
-        <PageHero
-          tag={info.view}
-          title={info.name}
-          subtitle={info.shortDesc}
-          image={detailRoom.image}
-        />
-
-        <section className="section bg-heritage-pattern room-detail-section">
-          <div className="wrap">
-
-            <div className="room-detail-back">
-  <button
-    type="button"
-    className="premium-back-btn"
-    onClick={backToRooms}
-  >
-    <span className="back-arrow">←</span>
-    <span>Back to All Rooms</span>
-  </button>
-</div>
-
-            <div className="room-detail-grid">
-
-              {/* ROOM GALLERY */}
-              <div className="room-gallery-col">
-
-                <div className="room-main-photo">
-                  <img
-                    src={
-                      gallery[activeGalleryIdx] ||
-                      detailRoom.image
-                    }
-                    alt={info.name}
-                  />
-                </div>
-
-                {gallery.length > 1 && (
-                  <div className="room-thumbs">
-                    {gallery.map((src, idx) => (
-                      <button
-                        key={src + idx}
-                        type="button"
-                        className={`room-thumb-btn ${
-                          idx === activeGalleryIdx ? 'active' : ''
-                        }`}
-                        onClick={() => setActiveGalleryIdx(idx)}
-                        aria-label={`View photo ${idx + 1}`}
-                      >
-                        <img
-                          src={src}
-                          alt={`${info.name} ${idx + 1}`}
-                        />
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-              </div>
-
-              {/* ROOM INFORMATION */}
-              <div className="room-info-card">
-
-                <span className="eyebrow">
-                  {info.view}
-                </span>
-
-                <h2>{info.name}</h2>
-
-                <div className="title-bar left" />
-
-                <div className="room-detail-price">
-                  From ₹{detailRoom.price.toLocaleString('en-IN')}
-                  <span>{r.perNight}</span>
-                </div>
-
-                <p className="body-copy">
-                  {info.desc}
-                </p>
-
-                <div className="room-specs">
-                  <span>
-                    <strong>Room Size:</strong> {detailRoom.size}
-                  </span>
-
-                  <span>
-                    <strong>Max Guests:</strong> {detailRoom.maxGuests}
-                  </span>
-                </div>
-
-                <h3>Room Amenities</h3>
-
-                <div className="amenity-pills">
-                  {info.amenities.map((amenity) => (
-                    <span key={amenity}>
-                      {amenity}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="room-detail-actions">
-                  <button
-                    type="button"
-                    className="btn btn-amber"
-                    onClick={() => {
-                      document
-                        .getElementById('rooms-booking')
-                        ?.scrollIntoView({
-                          behavior: 'smooth'
-                        });
-                    }}
-                  >
-                    Book This Room →
-                  </button>
-                </div>
-
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {renderBookingForm(true)}
-      </>
->>>>>>> 15f7f803110fb1a921d42dde239036737bd87e55
-    );
-    if (matched) {
-      openBookingModal(matched);
-    }
-  }, [roomId, rooms]);
-
-<<<<<<< HEAD
-  const roomTypes = [
-    "All",
-    ...Array.from(
-      new Set(rooms.map((r) => r.room_type || r.room_name).filter(Boolean))
-    ),
-  ];
-
-  const filteredRooms =
-    selectedType === "All"
-      ? rooms
-      : rooms.filter((r) => (r.room_type || r.room_name) === selectedType);
-
   const openBookingModal = (room) => {
-    const today = new Date().toISOString().split("T")[0];
-    const tomorrow = new Date(Date.now() + 86400000)
+    const defaultCheckIn = today;
+    const defaultCheckOut = new Date(Date.now() + 86400000)
       .toISOString()
       .split("T")[0];
 
@@ -679,8 +241,8 @@ Thank you!
       guest_name: "",
       email: "",
       phone: "",
-      check_in: today,
-      check_out: tomorrow,
+      check_in: defaultCheckIn,
+      check_out: defaultCheckOut,
     });
   };
 
@@ -689,12 +251,137 @@ Thank you!
     setBookingFeedback(null);
   };
 
-  const calculateNights = (checkIn, checkOut) => {
-    if (!checkIn || !checkOut) return 0;
-    const d1 = new Date(checkIn);
-    const d2 = new Date(checkOut);
+  useEffect(() => {
+    if (!roomId || rooms.length === 0) return;
+    const matched = rooms.find(
+      (r) =>
+        String(r.id) === String(roomId) ||
+        String(r.room_no) === String(roomId)
+    );
+    if (matched) {
+      setSelectedDetailRoomId(matched.id);
+      setSelectedSuiteId(String(matched.id));
+    }
+  }, [roomId, rooms]);
+
+  const detailRoomId = selectedDetailRoomId ?? roomId;
+  const detailRoom = detailRoomId
+    ? rooms.find(
+        (room) =>
+          String(room.id) === String(detailRoomId) ||
+          String(room.room_no) === String(detailRoomId)
+      )
+    : null;
+
+  useEffect(() => {
+    setActiveGalleryIdx(0);
+  }, [detailRoom?.id]);
+
+  const openRoomDetails = (room) => {
+    setSelectedDetailRoomId(room.id);
+    setSelectedSuiteId(String(room.id));
+    setActiveGalleryIdx(0);
+    setBookingMessage("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const backToRooms = () => {
+    setSelectedDetailRoomId(null);
+    setBookingMessage("");
+    if (roomId) {
+      navigate("/rooms");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const calculateNights = (start, end) => {
+    if (!start || !end) return 0;
+    const d1 = new Date(`${start}T00:00:00`);
+    const d2 = new Date(`${end}T00:00:00`);
     const diff = Math.ceil((d2 - d1) / (1000 * 60 * 60 * 24));
     return diff > 0 ? diff : 0;
+  };
+
+  const handleWhatsAppBooking = (e) => {
+    e.preventDefault();
+
+    const room =
+      rooms.find((item) => String(item.id) === String(selectedSuiteId)) ||
+      detailRoom ||
+      rooms[0];
+
+    if (!room) {
+      setBookingMessage("Please select a room.");
+      return;
+    }
+
+    if (!checkIn || !checkOut) {
+      setBookingMessage("Please select check-in and check-out dates.");
+      return;
+    }
+
+    if (checkIn < today) {
+      setBookingMessage("Please select a valid check-in date.");
+      return;
+    }
+
+    const nights = calculateNights(checkIn, checkOut);
+    if (nights <= 0) {
+      setBookingMessage("Check-out date must be after check-in date.");
+      return;
+    }
+
+    const localized = room[language] || room.en || {};
+    const roomName = localized.name || getRoomTitle(room);
+    const rate = getRoomPrice(room);
+    const totalPrice = rate * nights;
+    const bookingId = `EE-${Date.now()}`;
+
+    const message = `
+Hello Elite Escape!
+
+I would like to book a room.
+
+Booking ID: ${bookingId}
+
+ROOM DETAILS
+Room Name: ${roomName}
+Room Size: ${room.size || "Standard"}
+Price Per Night: ₹${rate.toLocaleString("en-IN")}
+
+BOOKING DETAILS
+Check-in: ${checkIn}
+Check-out: ${checkOut}
+Total Nights: ${nights}
+Guests: ${guests}
+
+Estimated Total: ₹${totalPrice.toLocaleString("en-IN")}
+
+Please confirm room availability and my booking.
+
+Thank you!
+    `.trim();
+
+    const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      message
+    )}`;
+
+    setBookings((prev) => [
+      ...prev,
+      {
+        id: bookingId,
+        roomId: room.id,
+        checkIn,
+        checkOut,
+        guests,
+        status: "pending",
+      },
+    ]);
+
+    setBookingMessage(
+      "Booking request prepared! Complete your request on WhatsApp."
+    );
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
   };
 
   const handleConfirmBooking = async (e) => {
@@ -705,9 +392,8 @@ Thank you!
     const cleanEmail = bookingForm.email.trim();
     const cleanPhone = normalizePhone(bookingForm.phone);
     const nights = calculateNights(bookingForm.check_in, bookingForm.check_out);
-    const roomTypeVal =
-      selectedRoom.room_type || selectedRoom.room_name || "Standard";
-    const rateVal = Number(selectedRoom.price_per_night ?? 4500);
+    const roomTypeVal = getRoomTitle(selectedRoom);
+    const rateVal = getRoomPrice(selectedRoom);
 
     if (!cleanName) {
       setBookingFeedback({
@@ -776,6 +462,7 @@ Thank you!
         });
       }
     } catch (err) {
+      console.error("Booking submit error:", err);
       setBookingFeedback({
         type: "error",
         message:
@@ -786,18 +473,399 @@ Thank you!
     }
   };
 
-  const activeRate = selectedRoom
-    ? Number(selectedRoom.price_per_night ?? 4500)
-    : 0;
+  const roomTypes = [
+    "All",
+    ...Array.from(
+      new Set(rooms.map((r, idx) => getRoomTitle(r, idx)).filter(Boolean))
+    ),
+  ];
+
+  const filteredRooms =
+    selectedType === "All"
+      ? rooms
+      : rooms.filter((r, idx) => getRoomTitle(r, idx) === selectedType);
+
+  const activeRate = selectedRoom ? getRoomPrice(selectedRoom) : 0;
   const activeNights = calculateNights(
     bookingForm.check_in,
     bookingForm.check_out
   );
   const estimatedTotal = activeNights > 0 ? activeNights * activeRate : 0;
 
-=======
-  // ALL ROOMS VIEW
->>>>>>> 15f7f803110fb1a921d42dde239036737bd87e55
+  const renderWhatsAppBookingBand = (lockedRoom = false) => (
+    <section id="rooms-booking" className="rooms-booking-band">
+      <div className="wrap">
+        <div className="section-header-center">
+          <span className="eyebrow">RESERVATION</span>
+          <h2>Book Your Stay</h2>
+          <div className="title-bar" />
+          <p>
+            Choose your dates and send your booking request directly to Elite
+            Escape on WhatsApp.
+          </p>
+        </div>
+
+        <form className="room-booking-form" onSubmit={handleWhatsAppBooking}>
+          {!lockedRoom && (
+            <div className="booking-field">
+              <label>Select Your Room</label>
+              <select
+                value={selectedSuiteId}
+                onChange={(e) => {
+                  setSelectedSuiteId(e.target.value);
+                  setBookingMessage("");
+                }}
+                required
+              >
+                {rooms.map((room, idx) => {
+                  const localized = room[language] || room.en || {};
+                  const roomLabel = localized.name || getRoomTitle(room, idx);
+                  return (
+                    <option key={room.id ?? idx} value={String(room.id ?? idx)}>
+                      {roomLabel} - ₹{getRoomPrice(room)}
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+          )}
+
+          <div className="booking-field">
+            <label>Check-in Date</label>
+            <input
+              type="date"
+              min={today}
+              value={checkIn}
+              onChange={(e) => {
+                setCheckIn(e.target.value);
+                setBookingMessage("");
+              }}
+              required
+            />
+          </div>
+
+          <div className="booking-field">
+            <label>Check-out Date</label>
+            <input
+              type="date"
+              min={checkIn || today}
+              value={checkOut}
+              onChange={(e) => {
+                setCheckOut(e.target.value);
+                setBookingMessage("");
+              }}
+              required
+            />
+          </div>
+
+          <div className="booking-field">
+            <label>Number of Guests</label>
+            <select
+              value={guests}
+              onChange={(e) => setGuests(e.target.value)}
+              required
+            >
+              {[1, 2, 3, 4, 5, 6].map((num) => (
+                <option key={num} value={String(num)}>
+                  {num} Guest{num > 1 ? "s" : ""}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {bookingMessage && (
+            <p
+              className="room-booking-message"
+              role="status"
+              aria-live="polite"
+            >
+              {bookingMessage}
+            </p>
+          )}
+
+          <button type="submit" className="btn btn-amber booking-submit-btn">
+            Book Now via WhatsApp →
+          </button>
+
+          <p className="booking-note">
+            Your WhatsApp message will include all your booking details. Final
+            confirmation is subject to hotel approval.
+          </p>
+        </form>
+      </div>
+    </section>
+  );
+
+  const renderBookingModal = () =>
+    selectedRoom && (
+      <div className="room-modal-backdrop" onClick={closeBookingModal}>
+        <div className="room-modal-card" onClick={(e) => e.stopPropagation()}>
+          <div className="room-modal-header">
+            <div>
+              <span className="eyebrow">
+                RESERVE YOUR STAY{" "}
+                {selectedRoom.room_no ? `• ROOM #${selectedRoom.room_no}` : ""}
+              </span>
+              <h3>{getRoomTitle(selectedRoom)}</h3>
+            </div>
+            <button
+              type="button"
+              className="room-modal-close"
+              onClick={closeBookingModal}
+            >
+              &times;
+            </button>
+          </div>
+
+          {bookingFeedback && (
+            <div className={`room-booking-alert ${bookingFeedback.type}`}>
+              {bookingFeedback.message}
+            </div>
+          )}
+
+          <form className="room-booking-form" onSubmit={handleConfirmBooking}>
+            <label>
+              Your Full Name
+              <input
+                type="text"
+                placeholder="Enter your name"
+                value={bookingForm.guest_name}
+                onChange={(e) =>
+                  setBookingForm({ ...bookingForm, guest_name: e.target.value })
+                }
+                required
+              />
+            </label>
+
+            <label>
+              Email (Optional)
+              <input
+                type="email"
+                placeholder="guest@example.com"
+                value={bookingForm.email}
+                onChange={(e) =>
+                  setBookingForm({ ...bookingForm, email: e.target.value })
+                }
+              />
+            </label>
+
+            <label>
+              Phone Number
+              <input
+                type="tel"
+                maxLength={15}
+                placeholder="9876543210"
+                value={bookingForm.phone}
+                onChange={(e) =>
+                  setBookingForm({
+                    ...bookingForm,
+                    phone: e.target.value.replace(/[^\d+\s-]/g, ""),
+                  })
+                }
+                required
+              />
+            </label>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: "12px",
+              }}
+            >
+              <label>
+                Check-In Date
+                <input
+                  type="date"
+                  value={bookingForm.check_in}
+                  onChange={(e) =>
+                    setBookingForm({ ...bookingForm, check_in: e.target.value })
+                  }
+                  required
+                />
+              </label>
+
+              <label>
+                Check-Out Date
+                <input
+                  type="date"
+                  value={bookingForm.check_out}
+                  onChange={(e) =>
+                    setBookingForm({
+                      ...bookingForm,
+                      check_out: e.target.value,
+                    })
+                  }
+                  required
+                />
+              </label>
+            </div>
+
+            {activeNights > 0 && (
+              <div
+                style={{
+                  background: "#fcf9f2",
+                  border: "1px solid #e5dccb",
+                  padding: "10px 12px",
+                  borderRadius: "8px",
+                  fontSize: "14px",
+                  display: "flex",
+                  justifyContent: "space-between",
+                }}
+              >
+                <span>
+                  {activeNights} Night(s) &times; ₹{activeRate.toFixed(0)}
+                </span>
+                <strong>₹{estimatedTotal.toFixed(2)}</strong>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              className="btn btn-amber"
+              disabled={submitting}
+            >
+              {submitting ? "Confirming Booking..." : "Confirm Room Booking"}
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+
+  // Room Detail View
+  if (detailRoom) {
+    const localized = detailRoom[language] || detailRoom.en || {};
+    const title = localized.name || getRoomTitle(detailRoom);
+    const viewLabel = localized.view || detailRoom.view || "Luxury Suite";
+    const description =
+      localized.desc ||
+      detailRoom.description ||
+      "Thoughtfully appointed room at Elite Escape.";
+    const amenities = Array.isArray(localized.amenities)
+      ? localized.amenities
+      : getRoomAmenities(detailRoom);
+    const mainImage =
+      detailRoom.image || detailRoom.image_url || ROOM_IMAGES[0];
+    const gallery =
+      Array.isArray(detailRoom.gallery) && detailRoom.gallery.length > 0
+        ? detailRoom.gallery
+        : [mainImage];
+    const rate = getRoomPrice(detailRoom);
+
+    return (
+      <>
+        <PageHero
+          tag={viewLabel}
+          title={title}
+          subtitle={localized.shortDesc || description}
+          image={mainImage}
+        />
+
+        <section className="section bg-heritage-pattern room-detail-section">
+          <div className="wrap">
+            <div className="room-detail-back">
+              <button
+                type="button"
+                className="premium-back-btn"
+                onClick={backToRooms}
+              >
+                <span className="back-arrow">←</span>
+                <span>Back to All Rooms</span>
+              </button>
+            </div>
+
+            <div className="room-detail-grid">
+              <div className="room-gallery-col">
+                <div className="room-main-photo">
+                  <img
+                    src={gallery[activeGalleryIdx] || mainImage}
+                    alt={title}
+                  />
+                </div>
+
+                {gallery.length > 1 && (
+                  <div className="room-thumbs">
+                    {gallery.map((src, idx) => (
+                      <button
+                        key={src + idx}
+                        type="button"
+                        className={`room-thumb-btn ${
+                          idx === activeGalleryIdx ? "active" : ""
+                        }`}
+                        onClick={() => setActiveGalleryIdx(idx)}
+                        aria-label={`View photo ${idx + 1}`}
+                      >
+                        <img src={src} alt={`${title} ${idx + 1}`} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="room-info-card">
+                <span className="eyebrow">{viewLabel}</span>
+                <h2>{title}</h2>
+                <div className="title-bar left" />
+
+                <div className="room-detail-price">
+                  From ₹{rate.toLocaleString("en-IN")}
+                  <span>{t?.rooms?.perNight || "/ night"}</span>
+                </div>
+
+                <p className="body-copy">{description}</p>
+
+                <div className="room-specs">
+                  <span>
+                    <strong>Room Size:</strong> {detailRoom.size || "Spacious"}
+                  </span>
+                  <span>
+                    <strong>Max Guests:</strong>{" "}
+                    {detailRoom.max_guests || detailRoom.maxGuests || 2}
+                  </span>
+                </div>
+
+                <h3>Room Amenities</h3>
+                <div className="amenity-pills">
+                  {amenities.map((amenity) => (
+                    <span key={amenity}>{amenity}</span>
+                  ))}
+                </div>
+
+                <div
+                  className="room-detail-actions"
+                  style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}
+                >
+                  <button
+                    type="button"
+                    className="btn btn-amber"
+                    onClick={() => openBookingModal(detailRoom)}
+                  >
+                    Book Directly
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-outline-red"
+                    onClick={() => {
+                      document
+                        .getElementById("rooms-booking")
+                        ?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                  >
+                    Book via WhatsApp →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {renderWhatsAppBookingBand(true)}
+        {renderBookingModal()}
+      </>
+    );
+  }
+
+  // All Rooms View
   return (
     <>
       {standalone && (
@@ -812,34 +880,22 @@ Thank you!
         />
       )}
 
-<<<<<<< HEAD
-      {/* Rooms Section */}
       <section
         id="rooms"
         className="section bg-heritage-pattern"
         style={{ backgroundColor: "#fcf9f2", color: "#2c1e16" }}
-=======
-      <section
-        id="rooms"
-        className="section bg-heritage-pattern"
->>>>>>> 15f7f803110fb1a921d42dde239036737bd87e55
       >
         <div className="wrap">
           <div className="section-header-center">
-<<<<<<< HEAD
-            <span className="eyebrow">ACCOMMODATIONS</span>
-            <h2>Luxury Rooms & Suites</h2>
+            <span className="eyebrow">
+              {t?.rooms?.tag || "ACCOMMODATIONS"}
+            </span>
+            <h2>{t?.rooms?.title || "Luxury Rooms & Suites"}</h2>
             <div className="title-bar" />
             <p>
-              Choose from our comfortable rooms and suites for a restful stay at
-              Elite Escape.
+              {t?.rooms?.subtitle ||
+                "Choose from our comfortable rooms and suites for a restful stay at Elite Escape."}
             </p>
-=======
-            <span className="eyebrow">{r.tag}</span>
-            <h2>{r.title}</h2>
-            <div className="title-bar" />
-            <p>{r.subtitle}</p>
->>>>>>> 15f7f803110fb1a921d42dde239036737bd87e55
           </div>
 
           {roomsNotice && (
@@ -885,7 +941,6 @@ Thank you!
             ))}
           </div>
 
-<<<<<<< HEAD
           {/* Rooms Grid */}
           {loadingRooms ? (
             <p style={{ textAlign: "center" }}>Loading rooms...</p>
@@ -903,10 +958,10 @@ Thank you!
             >
               {filteredRooms.map((room, idx) => {
                 const id = room.id ?? idx;
+                const localized = room[language] || room.en || {};
                 const roomNo = room.room_no ? `Room #${room.room_no}` : "";
-                const title =
-                  room.room_type || room.room_name || `Room ${idx + 1}`;
-                const price = Number(room.price_per_night ?? 4500);
+                const title = localized.name || getRoomTitle(room, idx);
+                const price = getRoomPrice(room);
                 const statusLabel = room.status || "Available";
                 const isOccupied =
                   String(statusLabel).toLowerCase() === "occupied" ||
@@ -915,24 +970,11 @@ Thank you!
                   room.image ||
                   room.image_url ||
                   ROOM_IMAGES[idx % ROOM_IMAGES.length];
-=======
-              return (
-                <article
-                  className="suite-card"
-                  key={room.id}
-                >
->>>>>>> 15f7f803110fb1a921d42dde239036737bd87e55
+                const roomDesc = localized.desc || room.description || "";
+                const amenityList = Array.isArray(localized.amenities)
+                  ? localized.amenities
+                  : getRoomAmenities(room);
 
-                const amenityList = Array.isArray(room.amenities)
-                  ? room.amenities
-                  : typeof room.amenities === "string"
-                  ? room.amenities
-                      .split(",")
-                      .map((a) => a.trim())
-                      .filter(Boolean)
-                  : [];
-
-<<<<<<< HEAD
                 return (
                   <div
                     key={id}
@@ -987,69 +1029,12 @@ Thank you!
                               fontWeight: "600",
                               color: "#8c6239",
                               textTransform: "uppercase",
-=======
-                    <span className="room-image-label">
-                      {info.view}
-                    </span>
-                  </div>
-
-                  <div className="suite-body">
-
-                    <div className="suite-meta">
-                      <span>{info.view}</span>
-                      <span>{room.size}</span>
-                    </div>
-
-                    <h3>{info.name}</h3>
-
-                    <p>{info.desc}</p>
-
-                    <div className="amenity-pills">
-                      {info.amenities.slice(0, 3).map((amenity) => (
-                        <span key={amenity}>
-                          {amenity}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="suite-footer">
-
-                      <div className="suite-price">
-                        <strong>
-                          From ₹{room.price.toLocaleString('en-IN')}
-                        </strong>
-
-                        <small>{r.perNight}</small>
-                      </div>
-
-                      <div className="suite-actions">
-
-                        {/* DETAILS BUTTON */}
-                        <button
-                          type="button"
-                          className="btn btn-outline-red btn-sm"
-                          onClick={() => openRoomDetails(room)}
-                        >
-                          {r.detailsBtn || 'View Details'}
-                        </button>
-
-                        {standalone && (
-                          <button
-                            type="button"
-                            className="btn btn-amber btn-sm"
-                            onClick={() => {
-                              setSelectedSuiteId(room.id);
-                              setBookingMessage('');
-
-                              document
-                                .getElementById('rooms-booking')
-                                ?.scrollIntoView({
-                                  behavior: 'smooth'
-                                });
->>>>>>> 15f7f803110fb1a921d42dde239036737bd87e55
                             }}
                           >
-                            {roomNo || `Up to ${room.max_guests || 2} Guests`}
+                            {roomNo ||
+                              `Up to ${
+                                room.max_guests || room.maxGuests || 2
+                              } Guests`}
                           </span>
                           <span
                             style={{
@@ -1069,7 +1054,7 @@ Thank you!
                           {title}
                         </h3>
 
-                        {room.description && (
+                        {roomDesc && (
                           <p
                             style={{
                               fontSize: "14px",
@@ -1078,7 +1063,7 @@ Thank you!
                               lineHeight: 1.5,
                             }}
                           >
-                            {room.description}
+                            {roomDesc}
                           </p>
                         )}
 
@@ -1093,7 +1078,7 @@ Thank you!
                           >
                             {amenityList.slice(0, 4).map((am, i) => (
                               <span
-                                key={i}
+                                key={am + i}
                                 style={{
                                   fontSize: "11px",
                                   background: "#f5ebd9",
@@ -1118,25 +1103,35 @@ Thank you!
                         padding: "14px 18px",
                         background: "#fcf9f2",
                         borderTop: "1px solid #f2eadc",
+                        gap: "8px",
                       }}
                     >
                       <div>
                         <strong style={{ fontSize: "18px", color: "#2c1e16" }}>
-                          ₹{price.toFixed(0)}
+                          ₹{price.toLocaleString("en-IN")}
                         </strong>
                         <span style={{ fontSize: "12px", color: "#6e5846" }}>
                           {" "}
-                          / night
+                          {t?.rooms?.perNight || "/ night"}
                         </span>
                       </div>
 
-                      <button
-                        type="button"
-                        className="btn btn-amber btn-sm"
-                        onClick={() => openBookingModal(room)}
-                      >
-                        Book Now
-                      </button>
+                      <div style={{ display: "flex", gap: "8px" }}>
+                        <button
+                          type="button"
+                          className="btn btn-outline-red btn-sm"
+                          onClick={() => openRoomDetails(room)}
+                        >
+                          {t?.rooms?.detailsBtn || "Details"}
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-amber btn-sm"
+                          onClick={() => openBookingModal(room)}
+                        >
+                          Book Now
+                        </button>
+                      </div>
                     </div>
                   </div>
                 );
@@ -1146,149 +1141,8 @@ Thank you!
         </div>
       </section>
 
-<<<<<<< HEAD
-      {/* Room Booking Modal */}
-      {selectedRoom && (
-        <div className="room-modal-backdrop" onClick={closeBookingModal}>
-          <div className="room-modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="room-modal-header">
-              <div>
-                <span className="eyebrow">
-                  RESERVE YOUR STAY{" "}
-                  {selectedRoom.room_no ? `• ROOM #${selectedRoom.room_no}` : ""}
-                </span>
-                <h3>
-                  {selectedRoom.room_type ||
-                    selectedRoom.room_name ||
-                    "Book Room"}
-                </h3>
-              </div>
-              <button
-                type="button"
-                className="room-modal-close"
-                onClick={closeBookingModal}
-              >
-                &times;
-              </button>
-            </div>
-
-            {bookingFeedback && (
-              <div className={`room-booking-alert ${bookingFeedback.type}`}>
-                {bookingFeedback.message}
-              </div>
-            )}
-
-            <form className="room-booking-form" onSubmit={handleConfirmBooking}>
-              <label>
-                Your Full Name
-                <input
-                  type="text"
-                  placeholder="Enter your name"
-                  value={bookingForm.guest_name}
-                  onChange={(e) =>
-                    setBookingForm({ ...bookingForm, guest_name: e.target.value })
-                  }
-                  required
-                />
-              </label>
-
-              <label>
-                Email (Optional)
-                <input
-                  type="email"
-                  placeholder="guest@example.com"
-                  value={bookingForm.email}
-                  onChange={(e) =>
-                    setBookingForm({ ...bookingForm, email: e.target.value })
-                  }
-                />
-              </label>
-
-              <label>
-                Phone Number
-                <input
-                  type="tel"
-                  maxLength={15}
-                  placeholder="9876543210"
-                  value={bookingForm.phone}
-                  onChange={(e) =>
-                    setBookingForm({
-                      ...bookingForm,
-                      phone: e.target.value.replace(/[^\d+\s-]/g, ""),
-                    })
-                  }
-                  required
-                />
-              </label>
-
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
-                  gap: "12px",
-                }}
-              >
-                <label>
-                  Check-In Date
-                  <input
-                    type="date"
-                    value={bookingForm.check_in}
-                    onChange={(e) =>
-                      setBookingForm({ ...bookingForm, check_in: e.target.value })
-                    }
-                    required
-                  />
-                </label>
-
-                <label>
-                  Check-Out Date
-                  <input
-                    type="date"
-                    value={bookingForm.check_out}
-                    onChange={(e) =>
-                      setBookingForm({
-                        ...bookingForm,
-                        check_out: e.target.value,
-                      })
-                    }
-                    required
-                  />
-                </label>
-              </div>
-
-              {activeNights > 0 && (
-                <div
-                  style={{
-                    background: "#fcf9f2",
-                    border: "1px solid #e5dccb",
-                    padding: "10px 12px",
-                    borderRadius: "8px",
-                    fontSize: "14px",
-                    display: "flex",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <span>
-                    {activeNights} Night(s) &times; ₹{activeRate.toFixed(0)}
-                  </span>
-                  <strong>₹{estimatedTotal.toFixed(2)}</strong>
-                </div>
-              )}
-
-              <button
-                type="submit"
-                className="btn btn-amber"
-                disabled={submitting}
-              >
-                {submitting ? "Confirming Booking..." : "Confirm Room Booking"}
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
-=======
-      {standalone && renderBookingForm(false)}
->>>>>>> 15f7f803110fb1a921d42dde239036737bd87e55
+      {standalone && renderWhatsAppBookingBand(false)}
+      {renderBookingModal()}
     </>
   );
 }
