@@ -1,17 +1,113 @@
-
-.whatsapp-booking-btn {
-  display: inline-block;
-  background-color: #25D366;
-  color: white;
-  padding: 14px 28px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: bold;
-  transition: 0.3s ease;
+.direct-booking-box {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e7e2d8);
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.06));
 }
 
-.whatsapp-booking-btn:hover {
-  background-color: #128C7E;
-  color: white;
+.direct-booking-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.direct-booking-top h3 {
+  margin: 4px 0 0;
+  color: var(--secondary, #1c1917);
+  font-size: 1.5rem;
+}
+
+.direct-booking-total {
+  text-align: right;
+}
+
+.direct-booking-total small {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--text-muted, #6b655e);
+}
+
+.direct-booking-total strong {
+  font-size: 1.45rem;
+  color: #a78232;
+}
+
+.direct-booking-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 14px;
+}
+
+.direct-booking-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  color: var(--text-muted, #57534e);
+}
+
+.direct-booking-grid input,
+.direct-booking-grid select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #d6cfc2);
+  background: #fffdf9;
+  color: var(--secondary, #1c1917);
+  font-size: 0.9rem;
+}
+
+.direct-booking-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.direct-booking-status {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.direct-booking-status.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.direct-booking-status.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+@media (max-width: 600px) {
+  .direct-booking-box {
+    padding: 18px;
+  }
+
+  .direct-booking-total {
+    text-align: left;
+  }
+
+  .direct-booking-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+.direct-booking-summary {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fff8eb;
+  border: 1px solid #e6cfa0;
+  color: #5c4008;
+  font-size: 0.86rem;
 }

@@ -1,494 +1,317 @@
-
-/* ==========================================
-   ELITE ESCAPE - CONTACT PAGE
-   Luxury Cream + Gold + Dark Brown Theme
-========================================== */
-
-.contact-page {
-  width: 100%;
-  overflow: hidden;
-  background: #ffffff;
-  color: #292929;
-  font-family: "Poppins", sans-serif;
+:root {
+  --bg-cream: #fcf9f2;
+  --surface-card: #ffffff;
+  --text-primary: #1f1d1a;
+  --text-secondary: #57524b;
+  --text-muted: #8a8379;
+  --accent-primary: #2b2620;      /* Deep warm charcoal/espresso — baaki pages jaisa clean contrast */
+  --accent-secondary: #9a6b3e;    /* Warm brass/amber accent */
+  --border-subtle: #ebe4d8;
+  --shadow-card: 0 10px 30px rgba(31, 29, 26, 0.05);
+  --shadow-focus: 0 0 0 3px rgba(154, 107, 62, 0.14);
 }
-
-/* ==========================================
-   CONTACT SECTION
-========================================== */
 
 .contact-section {
-  width: 100%;
-  padding: 90px 6%;
-  background: #faf8f3;
+  background-color: var(--bg-cream);
+  min-height: 100vh;
+  padding: 56px 24px 80px;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: var(--text-primary);
+  position: relative;
 }
-
-.contact-heading {
-  max-width: 760px;
-  margin: 0 auto 55px;
-  text-align: center;
-}
-
-.contact-heading > span {
-  display: inline-block;
-  color: #b18a45;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  margin-bottom: 15px;
-}
-
-.contact-heading h2 {
-  color: #29251f;
-  font-family: Georgia, serif;
-  font-size: clamp(32px, 4vw, 46px);
-  font-weight: 600;
-  margin: 0 0 18px;
-}
-
-.contact-heading p {
-  color: #77736c;
-  font-size: 14px;
-  line-height: 1.9;
-  margin: 0;
-}
-
-/* ==========================================
-   MAIN CONTAINER
-========================================== */
 
 .contact-container {
-  max-width: 1250px;
+  max-width: 1180px;
   margin: 0 auto;
+}
+
+/* Header */
+.contact-header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.contact-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.65rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 12px;
+}
+
+.contact-underline {
+  width: 68px;
+  height: 3px;
+  background-color: var(--accent-secondary);
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+/* Two-Column Grid */
+.contact-grid {
   display: grid;
-  grid-template-columns: 0.85fr 1.35fr;
+  grid-template-columns: 1fr 1fr;
   gap: 32px;
   align-items: stretch;
 }
 
-/* ==========================================
-   CONTACT INFORMATION
-========================================== */
-
-.contact-info {
-  background: #30291f;
-  color: #ffffff;
-  padding: 52px 38px;
-  border-radius: 5px;
+.contact-left-wrapper {
   position: relative;
-  overflow: hidden;
-  box-shadow: 0 12px 35px rgba(48, 41, 31, 0.12);
+  display: flex;
 }
 
-.contact-info::before {
-  content: "";
+.camel-artwork {
   position: absolute;
-  width: 260px;
-  height: 260px;
-  right: -130px;
-  bottom: -130px;
-  border: 1px solid rgba(193, 153, 83, 0.35);
-  border-radius: 50%;
+  top: -88px;
+  left: 8px;
+  width: 145px;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
 }
 
-.contact-info::after {
-  content: "";
-  position: absolute;
-  width: 180px;
-  height: 180px;
-  right: -90px;
-  bottom: -90px;
-  border: 1px solid rgba(193, 153, 83, 0.25);
-  border-radius: 50%;
+/* Cards */
+.contact-card {
+  background-color: var(--surface-card);
+  border-radius: 14px;
+  padding: 36px 38px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-subtle);
+  width: 100%;
 }
 
-.contact-small-title {
-  display: inline-block;
-  color: #c6a15b;
-  font-size: 12px;
+.info-card {
+  padding-top: 44px;
+}
+
+.card-heading {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.6rem;
   font-weight: 700;
-  letter-spacing: 3px;
-  margin-bottom: 17px;
+  color: var(--text-primary);
+  margin: 0 0 16px;
 }
 
-.contact-info h2 {
-  color: #ffffff;
-  font-family: Georgia, serif;
-  font-size: 33px;
-  font-weight: 500;
-  line-height: 1.3;
-  margin: 0 0 18px;
+.card-subtext {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0 0 28px;
 }
 
-.contact-info > p {
-  color: #d4cec3;
-  font-size: 13px;
-  line-height: 1.9;
-  margin-bottom: 38px;
+/* Contact Details List */
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-bottom: 28px;
 }
 
-/* ==========================================
-   CONTACT ITEMS
-========================================== */
-
-.contact-info-item {
+.info-item {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 28px;
-  position: relative;
-  z-index: 2;
+  gap: 14px;
 }
 
-.contact-icon {
-  width: 46px;
-  height: 46px;
-  min-width: 46px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(198, 161, 91, 0.12);
-  border: 1px solid rgba(198, 161, 91, 0.5);
-  border-radius: 50%;
-  font-size: 19px;
-  transition: all 0.3s ease;
+.info-icon {
+  color: var(--accent-secondary);
+  flex-shrink: 0;
+  margin-top: 3px;
 }
 
-.contact-info-item:hover .contact-icon {
-  background: #c6a15b;
-  color: #30291f;
-  transform: translateY(-3px);
+.info-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 4px;
 }
 
-.contact-info-item h4 {
-  color: #d2b47b;
-  font-size: 14px;
-  font-weight: 600;
-  margin: 3px 0 8px;
-}
-
-.contact-info-item p {
-  color: #e0dcd4;
-  font-size: 12px;
-  line-height: 1.8;
+.info-value,
+.info-value a {
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  text-decoration: none;
   margin: 0;
   word-break: break-word;
+  transition: color 0.2s ease;
 }
 
-/* ==========================================
-   FORM WRAPPER
-========================================== */
-
-.contact-form-wrapper {
-  background: #ffffff;
-  padding: 45px;
-  border-radius: 5px;
-  border: 1px solid #eee9df;
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.045);
+.info-value a:hover {
+  color: var(--accent-secondary);
 }
 
-.contact-form-heading {
-  margin-bottom: 30px;
+/* Social Icons */
+.social-block .info-label {
+  margin-bottom: 12px;
 }
 
-.contact-form-heading h2 {
-  color: #30291f;
-  font-family: Georgia, serif;
-  font-size: 31px;
-  font-weight: 600;
-  margin: 0 0 10px;
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
-.contact-form-heading p {
-  color: #817d75;
-  font-size: 13px;
-  line-height: 1.8;
-  margin: 0;
+.social-link {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-cream);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
-/* ==========================================
-   FORM ROW
-========================================== */
-
-.contact-form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
+.social-link:hover {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
-/* ==========================================
-   FORM GROUP
-========================================== */
+/* Form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
 
 .form-group {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  margin-bottom: 20px;
+  gap: 7px;
 }
 
 .form-group label {
-  color: #39342d;
-  font-size: 13px;
+  font-size: 0.9rem;
   font-weight: 600;
-  margin-bottom: 9px;
+  color: var(--text-primary);
 }
 
 .form-group input,
-.form-group select,
 .form-group textarea {
   width: 100%;
-  padding: 14px 15px;
-  border: 1px solid #e4dfd5;
-  border-radius: 3px;
-  background: #fcfbf8;
-  color: #30291f;
+  padding: 11px 14px;
+  font-size: 0.94rem;
   font-family: inherit;
-  font-size: 13px;
+  color: var(--text-primary);
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
   outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
   box-sizing: border-box;
-  transition: all 0.3s ease;
-}
-
-.form-group input {
-  height: 49px;
-}
-
-.form-group select {
-  height: 49px;
-  cursor: pointer;
-}
-
-.form-group textarea {
-  min-height: 120px;
-  resize: vertical;
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: #aaa49a;
-  font-size: 12px;
+  color: var(--text-muted);
 }
-
-/* INPUT FOCUS */
 
 .form-group input:focus,
-.form-group select:focus,
 .form-group textarea:focus {
-  border-color: #b18a45;
-  background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(177, 138, 69, 0.10);
+  background-color: var(--surface-card);
+  border-color: var(--accent-secondary);
+  box-shadow: var(--shadow-focus);
 }
 
-/* ==========================================
-   SUBMIT BUTTON
-========================================== */
-
-.contact-submit-btn {
+.submit-btn {
+  margin-top: 6px;
   width: 100%;
-  min-height: 53px;
   padding: 14px 20px;
-  background: #30291f;
+  background-color: var(--accent-primary);
   color: #ffffff;
-  border: 1px solid #30291f;
-  border-radius: 3px;
-  font-family: inherit;
-  font-size: 13px;
+  font-size: 0.9rem;
   font-weight: 600;
-  letter-spacing: 0.7px;
+  letter-spacing: 0.05em;
+  border: none;
+  border-radius: 8px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
-.contact-submit-btn:hover {
-  background: #b18a45;
-  color: #ffffff;
-  border-color: #b18a45;
-  transform: translateY(-2px);
-  box-shadow: 0 7px 18px rgba(177, 138, 69, 0.2);
+.submit-btn:hover {
+  background-color: var(--accent-secondary);
 }
 
-.contact-submit-btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-  transform: none;
+.submit-btn:active {
+  transform: scale(0.99);
 }
 
-.contact-submit-btn span {
-  margin-left: 8px;
-  font-size: 17px;
+.submit-feedback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1f5132;
+  background-color: #eef7f1;
+  border: 1px solid #cce6d5;
+  padding: 10px 14px;
+  border-radius: 8px;
 }
 
-/* ==========================================
-   SUCCESS MESSAGE
-========================================== */
-
-.form-success {
-  padding: 14px 16px;
-  margin-bottom: 20px;
-  color: #176b38;
-  background: #edf7ef;
-  border: 1px solid #c5e5cc;
-  border-radius: 4px;
-  font-size: 13px;
-  line-height: 1.7;
+/* Floating WhatsApp Button */
+.floating-whatsapp {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #25d366;
+  box-shadow: 0 0 0 7px rgba(37, 211, 102, 0.22),
+    0 8px 20px rgba(31, 29, 26, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  transition: transform 0.2s ease;
 }
 
-/* ==========================================
-   ERROR MESSAGE
-========================================== */
-
-.form-error {
-  padding: 14px 16px;
-  margin-bottom: 20px;
-  color: #a83232;
-  background: #fff1ef;
-  border: 1px solid #edc4bf;
-  border-radius: 4px;
-  font-size: 13px;
-  line-height: 1.7;
+.floating-whatsapp:hover {
+  transform: scale(1.06);
 }
 
-/* ==========================================
-   FORM NOTE
-========================================== */
-
-.form-note {
-  text-align: center;
-  color: #99948b;
-  font-size: 11px;
-  line-height: 1.7;
-  margin: 17px 0 0;
-}
-
-/* ==========================================
-   TABLET RESPONSIVE
-========================================== */
-
-@media (max-width: 992px) {
-  .contact-section {
-    padding: 75px 5%;
-  }
-
-  .contact-container {
+/* Responsive Breakpoint */
+@media (max-width: 900px) {
+  .contact-grid {
     grid-template-columns: 1fr;
-    gap: 25px;
+    gap: 28px;
   }
 
-  .contact-info {
-    padding: 42px 35px;
+  .camel-artwork {
+    width: 115px;
+    top: -68px;
   }
 
-  .contact-form-wrapper {
-    padding: 40px 35px;
-  }
-}
-
-/* ==========================================
-   MOBILE RESPONSIVE
-========================================== */
-
-@media (max-width: 600px) {
-  .contact-section {
-    padding: 55px 5%;
-  }
-
-  .contact-heading {
-    margin-bottom: 35px;
-  }
-
-  .contact-heading > span {
-    font-size: 10px;
-    letter-spacing: 2px;
-  }
-
-  .contact-heading h2 {
-    font-size: 29px;
-  }
-
-  .contact-heading p {
-    font-size: 12px;
-  }
-
-  .contact-info {
-    padding: 35px 23px;
-  }
-
-  .contact-info h2 {
-    font-size: 27px;
-  }
-
-  .contact-info > p {
-    font-size: 12px;
-  }
-
-  .contact-info-item {
-    gap: 13px;
-    margin-bottom: 23px;
-  }
-
-  .contact-icon {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    font-size: 17px;
-  }
-
-  .contact-info-item h4 {
-    font-size: 13px;
-  }
-
-  .contact-info-item p {
-    font-size: 11px;
-  }
-
-  .contact-form-wrapper {
-    padding: 30px 20px;
-  }
-
-  .contact-form-heading h2 {
-    font-size: 26px;
-  }
-
-  .contact-form-heading p {
-    font-size: 12px;
-  }
-
-  .contact-form-row {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .form-group {
-    margin-bottom: 18px;
-  }
-
-  .contact-submit-btn {
-    font-size: 12px;
+  .contact-card {
+    padding: 28px 24px;
   }
 }
+/* Validation Error States */
+.form-group input.input-error,
+.form-group textarea.input-error {
+  border-color: #c83228;
+  background-color: #fff8f7;
+}
 
-/* ==========================================
-   SMALL MOBILE
-========================================== */
+.form-group input.input-error:focus,
+.form-group textarea.input-error:focus {
+  border-color: #c83228;
+  box-shadow: 0 0 0 3px rgba(200, 50, 40, 0.14);
+}
 
-@media (max-width: 380px) {
-  .contact-section {
-    padding: 45px 4%;
-  }
-
-  .contact-info {
-    padding: 30px 18px;
-  }
-
-  .contact-form-wrapper {
-    padding: 25px 15px;
-  }
-
-  .contact-heading h2 {
-    font-size: 26px;
-  }
-
-  .contact-info h2 {
-    font-size: 24px;
-  }
+.field-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #c83228;
+  margin-top: 2px;
 }

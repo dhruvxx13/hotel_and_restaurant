@@ -1,6 +1,62 @@
-
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./Menu.css";
+
+const MENU_STOCK_API_URL = "http://localhost/elite_escape/api/menu_stock.php";
+const WEBSITE_SUBMIT_API_URL = "http://localhost/elite_escape/api/website_submit.php";
+const TABLES_API_URL = "http://localhost/elite_escape/api/get_tables.php";
+const ROOMS_API_URL = "http://localhost/elite_escape/api/get_rooms.php";
+
+const PHONE_REGEX = /^[6-9]\d{9}$/;
+
+const DEFAULT_ROOMS = [
+  "Room 101",
+  "Room 102",
+  "Room 103",
+  "Room 104",
+  "Room 105",
+  "Room 106",
+  "Room 107",
+  "Room 108",
+  "Room 109",
+  "Room 110",
+];
+
+const DEFAULT_TABLES = [
+  "Table 01",
+  "Table 02",
+  "Table 03",
+  "Table 04",
+  "Table 05",
+  "Table 06",
+  "Table 07",
+  "Table 08",
+  "Table 09",
+  "Table 10",
+];
+
+const normalizePhone = (rawPhone) => {
+  const digits = String(rawPhone || "").replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
+  if (digits.length === 11 && digits.startsWith("0")) return digits.slice(1);
+  return digits.slice(0, 10);
+};
+
+const validatePhoneNumber = (rawPhone) => {
+  const cleanDigits = normalizePhone(rawPhone);
+  if (!cleanDigits) return "Mobile number is required (10 digits).";
+  if (cleanDigits.length < 10) {
+    return `${10 - cleanDigits.length} more digit(s) required (enter 10-digit Indian mobile number).`;
+  }
+  if (!PHONE_REGEX.test(cleanDigits)) {
+    return "Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.";
+  }
+  return "";
+};
+
+const parsePrice = (priceVal) => {
+  const num = parseFloat(String(priceVal || "0").replace(/[^\d.]/g, ""));
+  return Number.isFinite(num) ? num : 0;
+};
 
 const menuData = [
   {
@@ -286,6 +342,23 @@ export default function Menu() {
   const [isOpening, setIsOpening] = useState(false);
   const [flipDirection, setFlipDirection] = useState("next");
 
+  const [dbMenuMap, setDbMenuMap] = useState({});
+  const [roomList, setRoomList] = useState(DEFAULT_ROOMS);
+  const [tableList, setTableList] = useState(DEFAULT_TABLES);
+  const [cart, setCart] = useState({});
+
+  const [orderModalOpen, setOrderModalOpen] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [orderFeedback, setOrderFeedback] = useState(null);
+  const [phoneError, setPhoneError] = useState("");
+  const [phoneTouched, setPhoneTouched] = useState(false);
+  const [orderForm, setOrderForm] = useState({
+    order_type: "Room Service",
+    target_number: DEFAULT_ROOMS[0],
+    guest_name: "",
+    guest_phone: "",
+  });
+
   const touchStart = useRef({ x: 0, y: 0 });
   const didSwipe = useRef(false);
   const flipTimer = useRef(null);
@@ -293,28 +366,233 @@ export default function Menu() {
 
   const currentMenu = menuData[currentIndex];
 
-  // OPEN BOOK
+  useEffect(() => {
+    const loadMenuStock = async () => {
+      try {
+        const res = await fetch(MENU_STOCK_API_URL);
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          const map = {};
+          data.forEach((row) => {
+            if (row?.item_name) {
+              map[row.item_name.trim().toLowerCase()] = {
+                id: Number(row.id),
+                price: Number(row.price),
+                is_available: Number(row.is_available) === 1,
+              };
+            }
+          });
+          setDbMenuMap(map);
+        }
+      } catch (err) {
+        console.error("Failed to load menu stock:", err);
+      }
+    };
+
+    const loadRooms = async () => {
+      try {
+        const res = await fetch(ROOMS_API_URL);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          const parsed = data
+            .map((r) => (r.room_no ? `Room ${r.room_no}` : r.room_name || r.room_type || ""))
+            .filter(Boolean);
+          if (parsed.length > 0) setRoomList(parsed);
+        }
+      } catch {}
+    };
+
+    const loadTables = async () => {
+      try {
+        const res = await fetch(TABLES_API_URL);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          const parsed = data
+            .map((t) => t.table_name || t.table_no || t.name || "")
+            .filter(Boolean);
+          if (parsed.length > 0) setTableList(parsed);
+        }
+      } catch {}
+    };
+
+    loadMenuStock();
+    loadRooms();
+    loadTables();
+  }, []);
+
+  const getItemMeta = (item, categoryName) => {
+    const normName = item.name.trim().toLowerCase();
+    const dbMatch = dbMenuMap[normName];
+    const fallbackPrice = parsePrice(item.price);
+    const price = dbMatch && Number.isFinite(dbMatch.price) && dbMatch.price > 0
+      ? dbMatch.price
+      : fallbackPrice;
+    const isAvailable = dbMatch ? dbMatch.is_available : true;
+    const key = `${categoryName}::${item.name}`;
+
+    return {
+      key,
+      menu_id: dbMatch?.id || null,
+      name: item.name,
+      price,
+      isAvailable,
+    };
+  };
+
+  const addToCart = (meta) => {
+    if (!meta.isAvailable) return;
+    setCart((prev) => {
+      const existing = prev[meta.key];
+      return {
+        ...prev,
+        [meta.key]: {
+          key: meta.key,
+          menu_id: meta.menu_id,
+          name: meta.name,
+          price: meta.price,
+          qty: (existing?.qty || 0) + 1,
+        },
+      };
+    });
+  };
+
+  const decreaseCartItem = (key) => {
+    setCart((prev) => {
+      const existing = prev[key];
+      if (!existing || existing.qty <= 1) {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      }
+      return {
+        ...prev,
+        [key]: {
+          ...existing,
+          qty: existing.qty - 1,
+        },
+      };
+    });
+  };
+
+  const handlePhoneChange = (e) => {
+    const nextValue = normalizePhone(e.target.value);
+    setOrderForm((prev) => ({ ...prev, guest_phone: nextValue }));
+    setPhoneTouched(true);
+    setPhoneError(validatePhoneNumber(nextValue));
+  };
+
+  const handlePhoneBlur = (e) => {
+    const nextValue = normalizePhone(e.target.value);
+    setOrderForm((prev) => ({ ...prev, guest_phone: nextValue }));
+    setPhoneTouched(true);
+    setPhoneError(validatePhoneNumber(nextValue));
+  };
+
+  const cartList = Object.values(cart);
+  const totalItemsCount = cartList.reduce((sum, item) => sum + item.qty, 0);
+  const totalBill = cartList.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  const handleConfirmOrder = async (e) => {
+    e.preventDefault();
+    if (cartList.length === 0) return;
+
+    if (!orderForm.target_number.trim()) {
+      setOrderFeedback({
+        type: "error",
+        message:
+          orderForm.order_type === "Table Order"
+            ? "Please select a Table from the list."
+            : "Please select a Room from the list.",
+      });
+      return;
+    }
+
+    if (!orderForm.guest_name.trim()) {
+      setOrderFeedback({ type: "error", message: "Please enter your name." });
+      return;
+    }
+
+    const cleanPhone = normalizePhone(orderForm.guest_phone);
+    const pError = validatePhoneNumber(cleanPhone);
+    setPhoneTouched(true);
+    setPhoneError(pError);
+    if (pError) {
+      setOrderFeedback({ type: "error", message: pError });
+      return;
+    }
+
+    setSubmitting(true);
+    setOrderFeedback(null);
+
+    try {
+      const response = await fetch(WEBSITE_SUBMIT_API_URL, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          form_type: "food_order",
+          order_target: `${orderForm.order_type}: ${orderForm.target_number.trim()} (${orderForm.guest_name.trim()})`,
+          guest_name: orderForm.guest_name.trim(),
+          phone: cleanPhone,
+          items: cartList.map((item) => ({
+            menu_id: item.menu_id,
+            item_name: item.name,
+            price: item.price,
+            qty: item.qty,
+          })),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success === true) {
+        setOrderFeedback({
+          type: "success",
+          message: data.message || "Food order placed successfully!",
+        });
+        setCart({});
+        setOrderForm({
+          order_type: "Room Service",
+          target_number: roomList[0] || "",
+          guest_name: "",
+          guest_phone: "",
+        });
+        setPhoneError("");
+        setPhoneTouched(false);
+      } else {
+        setOrderFeedback({
+          type: "error",
+          message: data.message || "Order place nahi ho saka.",
+        });
+      }
+    } catch {
+      setOrderFeedback({
+        type: "error",
+        message: "XAMPP server se connect nahi ho pa raha. Apache aur MySQL check karein.",
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const openBook = (index = 0) => {
     if (isOpening) return;
-
     if (isBookOpen) {
       setCurrentIndex(index);
       return;
     }
-
     setCurrentIndex(index);
     setIsOpening(true);
-
     window.setTimeout(() => {
       setIsBookOpen(true);
       setIsOpening(false);
     }, 750);
   };
 
-  // CHANGE CATEGORY
   const changePage = (direction) => {
     if (isFlipping) return;
-
     const newIndex =
       direction === "next"
         ? (currentIndex + 1) % menuData.length
@@ -322,7 +600,6 @@ export default function Menu() {
 
     setFlipDirection(direction);
     setIsFlipping(true);
-
     window.clearTimeout(flipTimer.current);
 
     flipTimer.current = window.setTimeout(() => {
@@ -334,35 +611,21 @@ export default function Menu() {
   const handlePrev = () => changePage("prev");
   const handleNext = () => changePage("next");
 
-  // START SWIPE ON SUB PAGE
   const handleSwipeStart = (e) => {
     if (e.pointerType !== "touch") return;
-
-    touchStart.current = {
-      x: e.clientX,
-      y: e.clientY
-    };
-
+    touchStart.current = { x: e.clientX, y: e.clientY };
     didSwipe.current = false;
   };
 
-  // END SWIPE ON SUB PAGE
   const handleSwipeEnd = (e) => {
     if (e.pointerType !== "touch") return;
-
     const dx = e.clientX - touchStart.current.x;
     const dy = e.clientY - touchStart.current.y;
-
-    if (Math.abs(dx) < 40) return;
-    if (Math.abs(dx) < Math.abs(dy)) return;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
 
     didSwipe.current = true;
-
-    if (dx < 0) {
-      handleNext();
-    } else {
-      handlePrev();
-    }
+    if (dx < 0) handleNext();
+    else handlePrev();
 
     window.clearTimeout(clickTimer.current);
     clickTimer.current = window.setTimeout(() => {
@@ -370,58 +633,36 @@ export default function Menu() {
     }, 500);
   };
 
-  // PREVENT DOUBLE NAVIGATION AFTER SWIPE
   const handlePageClick = (direction) => {
     if (didSwipe.current) {
       didSwipe.current = false;
       window.clearTimeout(clickTimer.current);
       return;
     }
-
-    if (direction === "next") {
-      handleNext();
-    } else {
-      handlePrev();
-    }
+    if (direction === "next") handleNext();
+    else handlePrev();
   };
 
   return (
     <main className="menu-page">
-
-      {/* INTRO */}
       <section className="menu-intro">
         <span className="menu-eyebrow">ELITE ESCAPE</span>
         <h1>Our Food Menu</h1>
         <p>Discover delicious flavours in every page.</p>
       </section>
 
-      {/* CLOSED BOOK */}
       {!isBookOpen && (
         <section className="closed-book-area">
-
-          <div
-            className={`closed-book ${isOpening ? "cover-opening" : ""}`}
-            onClick={() => openBook(0)}
-          >
+          <div className={`closed-book ${isOpening ? "cover-opening" : ""}`} onClick={() => openBook(0)}>
             <div className="closed-book-cover">
-
               <div className="cover-decoration cover-decoration-top">✦</div>
-
               <div className="cover-logo">ELITE ESCAPE</div>
-
               <div className="cover-line"></div>
-
               <h2>OUR FOOD MENU</h2>
               <p>A Taste of Excellence</p>
-
               <div className="cover-food-icon">🍽️</div>
-
-              <div className="cover-bottom">
-                HOTEL &amp; RESTAURANT
-              </div>
-
+              <div className="cover-bottom">HOTEL &amp; RESTAURANT</div>
               <div className="cover-decoration cover-decoration-bottom">✦</div>
-
             </div>
           </div>
 
@@ -436,26 +677,14 @@ export default function Menu() {
             OPEN MENU <span className="open-arrow">→</span>
           </button>
 
-          <p className="cover-hint">
-            Click the book to explore our delicious menu
-          </p>
-
+          <p className="cover-hint">Click the book to explore our delicious menu</p>
         </section>
       )}
 
-      {/* OPEN BOOK */}
       {isBookOpen && (
         <section className="flipbook-wrapper">
-
           <div className="book-shell">
-
-            <div
-              className={`book-container ${
-                isFlipping ? `flip-${flipDirection}` : ""
-              }`}
-            >
-
-              {/* LEFT SUB PAGE */}
+            <div className={`book-container ${isFlipping ? `flip-${flipDirection}` : ""}`}>
               <div
                 className="book-left"
                 onPointerDown={handleSwipeStart}
@@ -466,7 +695,6 @@ export default function Menu() {
                 onClick={() => handlePageClick("prev")}
                 title="Swipe right for previous category"
               >
-
                 <img
                   key={currentMenu.category}
                   src={currentMenu.image}
@@ -476,22 +704,15 @@ export default function Menu() {
                     event.currentTarget.style.display = "none";
                   }}
                 />
-
                 <div className="left-overlay"></div>
-
                 <div className="left-content">
                   <span>ELITE ESCAPE</span>
                   <h2>{currentMenu.category}</h2>
                   <p>Fresh • Delicious • Special</p>
                 </div>
-
-                <div className="left-page-number">
-                  {String(currentIndex * 2 + 1).padStart(2, "0")}
-                </div>
-
+                <div className="left-page-number">{String(currentIndex * 2 + 1).padStart(2, "0")}</div>
               </div>
 
-              {/* RIGHT SUB PAGE */}
               <div
                 className="book-right"
                 onPointerDown={handleSwipeStart}
@@ -502,78 +723,115 @@ export default function Menu() {
                 onClick={() => handlePageClick("next")}
                 title="Swipe left for next category"
               >
-
                 <div className="right-page-content">
-
-                  <span className="page-label">
-                    OUR SPECIAL SELECTION
-                  </span>
-
-                  <h2 className="menu-category-title">
-                    {currentMenu.category}
-                  </h2>
-
+                  <span className="page-label">OUR SPECIAL SELECTION</span>
+                  <h2 className="menu-category-title">{currentMenu.category}</h2>
                   <div className="menu-title-line"></div>
 
                   <ul className="menu-list">
-                    {currentMenu.items.map((item, idx) => (
-                      <li
-                        className="menu-item"
-                        key={`${item.name}-${idx}`}
-                      >
-                        <span className="item-name">
-                          {item.name}
-                        </span>
+                    {currentMenu.items.map((item, idx) => {
+                      const meta = getItemMeta(item, currentMenu.category);
+                      const inCartQty = cart[meta.key]?.qty || 0;
 
-                        <span className="item-dots"></span>
+                      return (
+                        <li className="menu-item" key={`${item.name}-${idx}`}>
+                          <span className="item-name">{item.name}</span>
+                          <span className="item-dots"></span>
+                          <span className="item-price">₹{meta.price.toFixed(2)}</span>
 
-                        <span className="item-price">
-                          {item.price}
-                        </span>
-                      </li>
-                    ))}
+                          <span
+                            style={{ marginLeft: "10px", display: "inline-flex", alignItems: "center", gap: "6px" }}
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            {!meta.isAvailable ? (
+                              <span style={{ fontSize: "11px", color: "#c62828", fontWeight: 600 }}>
+                                Out of Stock
+                              </span>
+                            ) : inCartQty === 0 ? (
+                              <button
+                                type="button"
+                                onClick={() => addToCart(meta)}
+                                style={{
+                                  padding: "3px 9px",
+                                  fontSize: "12px",
+                                  borderRadius: "6px",
+                                  border: "1px solid #8c6239",
+                                  background: "#fcf9f2",
+                                  color: "#2c1e16",
+                                  fontWeight: 600,
+                                  cursor: "pointer",
+                                }}
+                              >
+                                + Add
+                              </button>
+                            ) : (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() => decreaseCartItem(meta.key)}
+                                  style={{
+                                    padding: "2px 7px",
+                                    fontSize: "12px",
+                                    borderRadius: "5px",
+                                    border: "1px solid #8c6239",
+                                    background: "#fff",
+                                    color: "#2c1e16",
+                                    cursor: "pointer",
+                                  }}
+                                >
+                                  -
+                                </button>
+                                <strong style={{ fontSize: "12px" }}>{inCartQty}</strong>
+                                <button
+                                  type="button"
+                                  onClick={() => addToCart(meta)}
+                                  style={{
+                                    padding: "2px 7px",
+                                    fontSize: "12px",
+                                    borderRadius: "5px",
+                                    border: "1px solid #8c6239",
+                                    background: "#2c1e16",
+                                    color: "#fcf9f2",
+                                    cursor: "pointer",
+                                  }}
+                                >
+                                  +
+                                </button>
+                              </>
+                            )}
+                          </span>
+                        </li>
+                      );
+                    })}
                   </ul>
 
                   <div className="page-footer">
                     <span>Thank you for dining with us</span>
-                    <span>
-                      {String(currentIndex * 2 + 2).padStart(2, "0")}
-                    </span>
+                    <span>{String(currentIndex * 2 + 2).padStart(2, "0")}</span>
                   </div>
-
                 </div>
-
               </div>
 
               <div className="book-spine"></div>
-
             </div>
-
           </div>
 
           <p className="book-instruction">
-            Swipe left or right on any page to turn the menu.
+            Swipe left or right on any page to turn the menu. Click + Add on dishes to order.
           </p>
-
         </section>
       )}
 
-      {/* BOTTOM MENU CATEGORY CARDS */}
       <section className="bottom-menu-section">
-
         <div className="bottom-menu-heading">
           <span>ELITE ESCAPE</span>
           <h2>Explore Our Menu</h2>
-          <p>
-            Discover delicious food from all our special categories.
-          </p>
+          <p>Discover delicious food from all our special categories.</p>
         </div>
 
         <div className="bottom-menu-grid">
-
           {menuData.map((category, index) => (
             <div className="bottom-menu-card" key={category.category}>
-
               <img
                 src={category.image}
                 alt={category.category}
@@ -582,33 +840,246 @@ export default function Menu() {
                   event.currentTarget.style.display = "none";
                 }}
               />
-
               <div className="bottom-menu-card-content">
                 <h3>{category.category}</h3>
-
                 <p>{category.items.length} Delicious Items</p>
-
                 <button
                   type="button"
                   onClick={() => {
                     openBook(index);
-
-                    window.scrollTo({
-                      top: 0,
-                      behavior: "smooth"
-                    });
+                    window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
                 >
                   VIEW MENU →
                 </button>
               </div>
-
             </div>
           ))}
-
         </div>
       </section>
 
+      {totalItemsCount > 0 && (
+        <div
+          style={{
+            position: "fixed",
+            bottom: "20px",
+            left: "50%",
+            transform: "translateX(-50%)",
+            background: "#2c1e16",
+            color: "#fcf9f2",
+            padding: "12px 22px",
+            borderRadius: "40px",
+            boxShadow: "0 8px 24px rgba(0,0,0,0.28)",
+            display: "flex",
+            alignItems: "center",
+            gap: "18px",
+            zIndex: 999,
+          }}
+        >
+          <span>
+            <strong>{totalItemsCount} Item(s)</strong> • Bill: <strong>₹{totalBill.toFixed(2)}</strong>
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setOrderFeedback(null);
+              setOrderModalOpen(true);
+            }}
+            style={{
+              padding: "8px 16px",
+              borderRadius: "20px",
+              border: "none",
+              background: "#e5b567",
+              color: "#2c1e16",
+              fontWeight: 700,
+              cursor: "pointer",
+            }}
+          >
+            Order Now →
+          </button>
+        </div>
+      )}
+
+      {orderModalOpen && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0,0,0,0.6)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "16px",
+            zIndex: 1000,
+          }}
+          onClick={() => setOrderModalOpen(false)}
+        >
+          <div
+            style={{
+              background: "#fcf9f2",
+              color: "#2c1e16",
+              width: "100%",
+              maxWidth: "460px",
+              borderRadius: "14px",
+              padding: "22px",
+              border: "1px solid #dfcfae",
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
+              <div>
+                <small style={{ color: "#8c6239", fontWeight: 700 }}>WEBSITE FOOD ORDER</small>
+                <h3 style={{ margin: "2px 0 0" }}>Total Bill: ₹{totalBill.toFixed(2)}</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOrderModalOpen(false)}
+                style={{ background: "none", border: "none", fontSize: "24px", cursor: "pointer", color: "#2c1e16" }}
+              >
+                &times;
+              </button>
+            </div>
+
+            {orderFeedback && (
+              <div
+                style={{
+                  padding: "10px 12px",
+                  borderRadius: "8px",
+                  marginBottom: "12px",
+                  fontSize: "14px",
+                  background: orderFeedback.type === "success" ? "#e8f5e9" : "#ffebee",
+                  color: orderFeedback.type === "success" ? "#2e7d32" : "#c62828",
+                }}
+              >
+                {orderFeedback.message}
+              </div>
+            )}
+
+            {cartList.length > 0 && (
+              <div
+                style={{
+                  background: "#f5ebd9",
+                  padding: "10px 12px",
+                  borderRadius: "8px",
+                  marginBottom: "14px",
+                  maxHeight: "140px",
+                  overflowY: "auto",
+                  fontSize: "14px",
+                }}
+              >
+                {cartList.map((item) => (
+                  <div
+                    key={item.key}
+                    style={{ display: "flex", justifyContent: "space-between", marginBottom: "6px" }}
+                  >
+                    <span>{item.qty}x {item.name}</span>
+                    <strong>₹{(item.price * item.qty).toFixed(2)}</strong>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <form onSubmit={handleConfirmOrder} noValidate style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              <label style={{ display: "flex", flexDirection: "column", gap: "4px", fontSize: "14px" }}>
+                Order Type
+                <select
+                  value={orderForm.order_type}
+                  onChange={(e) => {
+                    const nextType = e.target.value;
+                    setOrderForm({
+                      ...orderForm,
+                      order_type: nextType,
+                      target_number:
+                        nextType === "Table Order"
+                          ? (tableList[0] || "")
+                          : (roomList[0] || ""),
+                    });
+                  }}
+                  style={{ padding: "9px", borderRadius: "6px", border: "1px solid #c9b99a", background: "#fff" }}
+                >
+                  <option value="Room Service">Room Service</option>
+                  <option value="Table Order">Table Order</option>
+                </select>
+              </label>
+
+              <label style={{ display: "flex", flexDirection: "column", gap: "4px", fontSize: "14px" }}>
+                {orderForm.order_type === "Room Service" ? "Room Number" : "Table Number"}
+                <select
+                  value={orderForm.target_number}
+                  onChange={(e) => setOrderForm({ ...orderForm, target_number: e.target.value })}
+                  style={{ padding: "9px", borderRadius: "6px", border: "1px solid #c9b99a", background: "#fff" }}
+                  required
+                >
+                  <option value="">
+                    {orderForm.order_type === "Room Service" ? "-- Select Room --" : "-- Select Table --"}
+                  </option>
+                  {(orderForm.order_type === "Room Service" ? roomList : tableList).map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label style={{ display: "flex", flexDirection: "column", gap: "4px", fontSize: "14px" }}>
+                Your Name
+                <input
+                  type="text"
+                  placeholder="Enter your full name"
+                  value={orderForm.guest_name}
+                  onChange={(e) => setOrderForm({ ...orderForm, guest_name: e.target.value })}
+                  style={{ padding: "9px", borderRadius: "6px", border: "1px solid #c9b99a", background: "#fff" }}
+                  required
+                />
+              </label>
+
+              <label style={{ display: "flex", flexDirection: "column", gap: "4px", fontSize: "14px" }}>
+                Phone Number
+                <input
+                  type="tel"
+                  name="guest_phone"
+                  inputMode="numeric"
+                  maxLength={10}
+                  placeholder="9876543210"
+                  value={orderForm.guest_phone}
+                  onChange={handlePhoneChange}
+                  onBlur={handlePhoneBlur}
+                  aria-invalid={Boolean(phoneError)}
+                  style={{
+                    padding: "9px",
+                    borderRadius: "6px",
+                    border: phoneError ? "1.5px solid #c62828" : "1px solid #c9b99a",
+                    background: "#fff",
+                  }}
+                  required
+                />
+                {phoneTouched && phoneError && (
+                  <small style={{ color: "#c62828", fontSize: "12px", fontWeight: 500 }}>
+                    {phoneError}
+                  </small>
+                )}
+              </label>
+
+              <button
+                type="submit"
+                disabled={submitting || cartList.length === 0}
+                style={{
+                  marginTop: "6px",
+                  padding: "11px",
+                  borderRadius: "8px",
+                  border: "none",
+                  background: "#2c1e16",
+                  color: "#fcf9f2",
+                  fontWeight: 700,
+                  cursor: submitting ? "not-allowed" : "pointer",
+                }}
+              >
+                {submitting ? "Placing Order..." : "Confirm Food Order"}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

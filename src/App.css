@@ -1,347 +1,49 @@
+
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: #0f172a;
-  color: #f8fafc;
-  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: #f6f4ef;
+  color: #29251f;
 }
 
-.app-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 24px;
-}
-
-/* Navbar */
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 24px;
-  border-bottom: 1px solid #1e293b;
-  margin-bottom: 28px;
-}
-
-.logo {
-  font-size: 1.6rem;
-  font-weight: 800;
-  background: linear-gradient(90deg, #f59e0b, #fbbf24);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.tagline {
-  color: #94a3b8;
-  font-size: 0.9rem;
-}
-
-/* Main Layout */
-.main-grid {
-  display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: 24px;
-}
-
-@media (max-width: 850px) {
-  .main-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.card {
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 16px;
-  padding: 24px;
-  margin-bottom: 24px;
-}
-
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 18px;
-}
-
-.section-header h2 {
-  font-size: 1.2rem;
-  font-weight: 700;
-}
-
-.badge {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-/* Room Grid */
-.room-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-.room-card {
-  background: #0f172a;
-  border: 2px solid #334155;
-  border-radius: 12px;
-  padding: 16px;
-  text-align: left;
-  color: #f8fafc;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.room-card:hover:not(.disabled) {
-  border-color: #f59e0b;
-  transform: translateY(-2px);
-}
-
-.room-card.selected {
-  border-color: #f59e0b;
-  background: rgba(245, 158, 11, 0.1);
-}
-
-.room-card.disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.room-top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.8rem;
-  margin-bottom: 8px;
-}
-
-.room-id {
-  font-weight: 700;
-  color: #94a3b8;
-}
-
-.status-dot.available {
-  color: #34d399;
-}
-
-.status-dot.booked {
-  color: #f87171;
-}
-
-.room-card h3 {
-  font-size: 1.05rem;
-  margin-bottom: 4px;
-}
-
-.room-view {
-  font-size: 0.85rem;
-  color: #94a3b8;
-  margin-bottom: 12px;
-}
-
-.room-price {
-  font-weight: 700;
-  color: #fbbf24;
-}
-
-/* Floor Plan */
-.legend {
-  display: flex;
-  gap: 12px;
-  font-size: 0.8rem;
-  color: #cbd5e1;
-}
-
-.dot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  margin-right: 4px;
-}
-
-.dot.available { background: #10b981; }
-.dot.selected { background: #f59e0b; }
-.dot.occupied { background: #475569; }
-
-.floor-plan {
-  background: #0f172a;
-  border: 1px dashed #475569;
-  border-radius: 12px;
-  padding: 16px;
-}
-
-.floor-label {
-  text-align: center;
-  font-size: 0.8rem;
-  color: #34d399;
-  background: rgba(16, 185, 129, 0.1);
-  padding: 6px;
-  border-radius: 8px;
-  margin-bottom: 16px;
-}
-
-.table-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-
-.table-node {
-  background: #1e293b;
-  border: 2px solid #10b981;
-  border-radius: 12px;
-  padding: 14px 10px;
-  color: #f8fafc;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.table-node:hover:not(.occupied) {
-  transform: scale(1.03);
-}
-
-.table-node.selected {
-  background: rgba(245, 158, 11, 0.15);
-  border-color: #f59e0b;
-}
-
-.table-node.occupied {
-  border-color: #475569;
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.table-id {
-  font-weight: 800;
-  font-size: 1rem;
-}
-
-.table-zone {
-  font-size: 0.75rem;
-  color: #cbd5e1;
-  margin: 4px 0;
-}
-
-.table-seats {
-  font-size: 0.7rem;
-  background: #0f172a;
-  padding: 2px 8px;
-  border-radius: 999px;
-  color: #94a3b8;
-}
-
-/* Sticky Cart */
-.sticky-cart {
-  position: sticky;
-  top: 24px;
-}
-
-.cart-subtitle {
-  font-size: 0.85rem;
-  color: #94a3b8;
-  margin-bottom: 18px;
-}
-
-.summary-box {
-  background: #0f172a;
-  border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 18px;
-}
-
-.summary-item {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.9rem;
-  margin-bottom: 10px;
-}
-
-.addon-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  color: #fbbf24;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #1e293b;
-  cursor: pointer;
-}
-
-.discount-banner {
-  margin-top: 12px;
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-  font-size: 0.8rem;
-  padding: 8px;
-  border-radius: 8px;
-  text-align: center;
-  font-weight: 600;
-}
-
-.total-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin-bottom: 16px;
-}
-
-.total-price {
-  font-size: 1.4rem;
-  color: #fbbf24;
-}
-
-.confirm-btn {
+#root {
+  min-height: 100vh;
   width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 10px;
-  background: linear-gradient(90deg, #f59e0b, #d97706);
-  color: #0f172a;
-  font-weight: 800;
-  font-size: 1rem;
+}
+
+main {
+  min-height: 60vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
   cursor: pointer;
-  transition: opacity 0.2s;
 }
 
-.confirm-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
+img {
+  max-width: 100%;
 }
 
-.qr-confirmation {
-  margin-top: 16px;
-  text-align: center;
-  background: #0f172a;
-  padding: 14px;
-  border-radius: 10px;
-  border: 1px solid #34d399;
+a {
+  text-decoration: none;
 }
 
-.qr-placeholder {
-  font-family: monospace;
-  font-weight: 700;
-  color: #34d399;
-  background: rgba(16, 185, 129, 0.1);
-  padding: 10px;
-  border-radius: 6px;
-  margin-bottom: 6px;
-}
-
-.qr-confirmation p {
-  font-size: 0.8rem;
-  color: #cbd5e1;
+::selection {
+  background: #c49a52;
+  color: #ffffff;
 }

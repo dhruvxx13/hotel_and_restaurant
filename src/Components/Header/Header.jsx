@@ -44,6 +44,7 @@ export default function Header({ t }) {
           <Navbar t={t} onNavigate={closeMenu} />
         </div>
 
+        {/* MOBILE MENU */}
         <button
           className={`menu-toggle ${menuOpen ? 'active' : ''}`}
           type="button"

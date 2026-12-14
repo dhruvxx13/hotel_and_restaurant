@@ -1,169 +1,138 @@
-
-import React, { useEffect } from 'react';
+import React, { useEffect } from "react";
 import {
   HashRouter,
-  Route,
   Routes,
-  useLocation
-} from 'react-router-dom';
+  Route,
+  useLocation,
+} from "react-router-dom";
 
-import { siteData } from './Pages/Data/siteData';
+// Global CSS
+import "./App.css";
 
-// Components
-import Header from './Components/Header/Header';
-import Footer from './Components/Footer/Footer';
-import ScrollToTopButton from './Components/ScrollToTopButton/ScrollToTopButton';
+// Header and Footer
+import Header from "./Components/Header/Header";
+import Footer from "./Components/Footer/Footer";
+import FoodOrdersSection from "./Components/FoodOrdersSection/FoodOrdersSection";
 
-// Pages
-import Home from './Pages/Home/Home';
-import About from './Pages/About/About';
-import WhyChooseUs from './Pages/Why Choose As/WhyChooseUsPage';
-import Rooms from './Pages/Rooms/Rooms';
-import Menu from './Pages/Menu/Menu';
-import Facilities from './Pages/Facilities/Facilities';
-import Gallary from './Pages/Gallary/Gallary';
-import Testimonial from './Pages/Testimonial/Testimonial';
-import Faqs from './Pages/Faq/Faqs';
-import Contact from './Pages/Contact/Contact';
-import Booking from './Pages/Booking/Booking';
+// Website Pages
 
+import Home from "./Pages/Home/Home";
+import About from "./Pages/About/About";
+import WhyChooseUs from "./Pages/Why Choose As/WhyChooseUsPage";
+import Rooms from "./Pages/Rooms/Rooms";
+import Menu from "./Pages/Menu/Menu";
+import Facilities from "./Pages/Facilities/Facilities";
+import Gallary from "./Pages/Gallary/Gallary";
+import Testimonial from "./Pages/Testimonial/Testimonial";
+import Faqs from "./Pages/Faq/Faqs";
+import Contact from "./Pages/Contact/Contact";
 
-function AppShell() {
-  const language = 'en';
-  const t = siteData[language];
-  const location = useLocation();
+// Scroll To Top Component
+function ScrollToTop() {
+  const { pathname } = useLocation();
 
-  // Set website language
   useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+  }, [pathname]);
 
-  // Scroll to top when route changes
-  useEffect(() => {
-    if (location.hash) {
-      const targetId = location.hash.replace('#', '');
-      const el = document.getElementById(targetId);
+  return null;
+}
 
-      if (el) {
-        setTimeout(() => {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }, 60);
-
-        return;
-      }
-    }
-
-    window.scrollTo(0, 0);
-  }, [location.pathname, location.hash]);
-
+// Main Website Layout
+function AppLayout() {
   return (
     <>
-      <Header language={language} t={t} />
+      <ScrollToTop />
 
-      <main id="main">
+      {/* Website Header */}
+      <Header />
+
+      {/* Website Pages */}
+      <main>
         <Routes>
-
-          {/* HOME */}
           <Route
             path="/"
-            element={<Home t={t} language={language} />}
+            element={<Home />}
           />
 
-          {/* ABOUT */}
           <Route
             path="/about"
-            element={<About t={t} standalone />}
+            element={<About />}
           />
 
-          {/* WHY CHOOSE US */}
           <Route
             path="/why-choose-us"
-            element={<WhyChooseUs t={t} standalone />}
+            element={<WhyChooseUs />}
           />
 
-          {/* ROOMS */}
           <Route
             path="/rooms"
-            element={<Rooms t={t} language={language} standalone />}
+            element={<Rooms />}
           />
 
           <Route
-            path="/hotel"
-            element={<Rooms t={t} language={language} standalone />}
+            path="/rooms/:roomId"
+            element={<Rooms />}
           />
 
-          {/* MENU */}
           <Route
             path="/menu"
-            element={<Menu t={t} language={language} standalone />}
+            element={<Menu />}
           />
 
-          <Route
-            path="/dining"
-            element={<Menu t={t} language={language} standalone />}
-          />
-
-          {/* FACILITIES */}
           <Route
             path="/facilities"
-            element={<Facilities t={t} standalone />}
-          />
-
-          {/* GALLERY */}
-          <Route
-            path="/gallary"
-            element={<Gallary t={t} language={language} standalone />}
+            element={<Facilities />}
           />
 
           <Route
             path="/gallery"
-            element={<Gallary t={t} language={language} standalone />}
+            element={<Gallary />}
           />
 
-          {/* BOOKING */}
-          <Route
-            path="/booking"
-            element={<Booking t={t} standalone />}
-          />
-
-          {/* TESTIMONIAL */}
           <Route
             path="/testimonials"
-            element={<Testimonial t={t} standalone />}
+            element={<Testimonial />}
           />
 
-          {/* FAQ */}
           <Route
             path="/faq"
-            element={<Faqs t={t} standalone />}
+            element={<Faqs />}
           />
 
-          {/* CONTACT */}
           <Route
             path="/contact"
-            element={<Contact t={t} standalone />}
+            element={<Contact />}
           />
 
-          {/* PAGE NOT FOUND */}
+          <Route
+            path="/food-orders"
+            element={<FoodOrdersSection />}
+          />
+
+          {/* Unknown URL - Home Page */}
           <Route
             path="*"
-            element={<Home t={t} language={language} />}
+            element={<Home />}
           />
-
         </Routes>
       </main>
 
-      <Footer t={t} />
-
-      <ScrollToTopButton />
+      {/* Website Footer */}
+      <Footer />
     </>
   );
 }
 
+// Main App
 export default function App() {
   return (
     <HashRouter>
-      <AppShell />
+      <AppLayout />
     </HashRouter>
   );
 }

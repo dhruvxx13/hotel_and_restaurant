@@ -1,8 +1,4 @@
-
-/* =========================================
-   ROOMS PAGE
-========================================= */
-
+/* Room Cards Grid */
 .rooms-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -10,65 +6,56 @@
   align-items: stretch;
 }
 
-/* =========================================
-   ROOM CARD
-========================================= */
-
 .suite-card {
-  background: var(--surface);
+  background: #ffffff;
   border-radius: 14px;
   overflow: hidden;
+  border: 1px solid rgba(31, 29, 26, 0.08);
+  box-shadow: 0 10px 28px rgba(31, 29, 26, 0.06);
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(167, 130, 50, 0.16);
-  box-shadow: var(--shadow-md);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .suite-card:hover {
-  transform: translateY(-7px);
-  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(31, 29, 26, 0.1);
 }
 
-/* ROOM IMAGE */
-
 .suite-thumb {
-  height: 245px;
-  overflow: hidden;
   position: relative;
-  background: #211914;
+  height: 230px;
+  overflow: hidden;
 }
 
 .suite-thumb img {
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  display: block;
+  transition: transform 0.35s ease;
 }
 
 .suite-card:hover .suite-thumb img {
-  transform: scale(1.06);
+  transform: scale(1.04);
 }
 
 .room-image-label {
   position: absolute;
-  left: 16px;
-  bottom: 16px;
-  padding: 7px 13px;
-  background: rgba(33, 25, 20, 0.85);
-  color: #ffffff;
-  border-radius: 30px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.7px;
-  text-transform: uppercase;
+  left: 14px;
+  bottom: 14px;
+  background: rgba(24, 22, 19, 0.78);
+  color: #fcf9f2;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 5px 11px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
 }
 
-/* ROOM CONTENT */
-
 .suite-body {
-  padding: 24px;
+  padding: 22px 24px 24px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -77,81 +64,63 @@
 .suite-meta {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.72rem;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  color: #a78232;
-  font-weight: 700;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: #7a7267;
+  margin-bottom: 8px;
 }
 
 .suite-body h3 {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--secondary);
-  margin: 12px 0 10px;
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: #1f1d1a;
 }
 
 .suite-body p {
+  margin: 0 0 16px;
   font-size: 0.92rem;
-  line-height: 1.7;
-  color: var(--text-muted);
-  margin: 0 0 18px;
+  line-height: 1.6;
+  color: #554f47;
 }
-
-/* =========================================
-   AMENITIES
-========================================= */
 
 .amenity-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .amenity-pills span {
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 7px 12px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #3a342c;
+  background: #fcf9f2;
+  border: 1px solid #e8dfd1;
+  padding: 5px 10px;
   border-radius: 999px;
-  background: var(--accent-light);
-  color: var(--secondary);
-  border: 1px solid rgba(167, 130, 50, 0.12);
 }
-
-/* =========================================
-   ROOM PRICE AND BUTTONS
-========================================= */
 
 .suite-footer {
   margin-top: auto;
-  padding-top: 18px;
-  border-top: 1px solid #eee5d8;
+  padding-top: 16px;
+  border-top: 1px solid #f0eae0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
-.suite-price {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
 .suite-price strong {
+  display: block;
   font-size: 1.05rem;
-  font-weight: 800;
-  color: #a78232;
+  color: #1f1d1a;
 }
 
 .suite-price small {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  font-weight: 600;
+  font-size: 0.78rem;
+  color: #7a7267;
 }
 
 .suite-actions {
@@ -160,310 +129,263 @@
   gap: 8px;
 }
 
-.suite-actions .btn {
-  white-space: nowrap;
-}
-
-/* =========================================
-   BOOKING SECTION
-========================================= */
-
-.rooms-booking-band {
-  padding: 64px 0 80px;
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  scroll-margin-top: 100px;
-}
-
-/* =========================================
-   ROOM DETAIL PAGE
-========================================= */
-
-.room-detail-section {
-  padding-top: 55px;
-}
-
+/* Room Detail Page */
 .room-detail-back {
-  margin-bottom: 26px;
+  margin-bottom: 22px;
 }
 
 .back-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 700;
-  color: var(--primary);
   font-size: 0.92rem;
+  font-weight: 600;
+  color: #8f241e;
   text-decoration: none;
-  transition: color 0.25s ease;
 }
 
 .back-link:hover {
-  color: #a78232;
+  text-decoration: underline;
 }
-
-/* DETAIL GRID */
 
 .room-detail-grid {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 42px;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 36px;
   align-items: start;
 }
 
-/* DETAIL IMAGE */
-
 .room-main-photo {
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  background: #211914;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(31, 29, 26, 0.08);
+  aspect-ratio: 16 / 10;
 }
 
 .room-main-photo img {
   width: 100%;
-  height: 460px;
-  display: block;
+  height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .room-thumbs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
   gap: 12px;
   margin-top: 14px;
+  flex-wrap: wrap;
 }
 
 .room-thumb-btn {
+  width: 84px;
+  height: 60px;
   padding: 0;
-  border: 2px solid transparent;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
-  background: none;
-  height: 100px;
+  border: 2px solid transparent;
+  background: #ffffff;
   cursor: pointer;
-  transition: border-color 0.25s ease;
-}
-
-.room-thumb-btn:hover,
-.room-thumb-btn.active {
-  border-color: #C49A45;
+  opacity: 0.72;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
 }
 
 .room-thumb-btn img {
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: cover;
+  display: block;
 }
 
-/* DETAIL INFORMATION */
+.room-thumb-btn.active,
+.room-thumb-btn:hover {
+  opacity: 1;
+  border-color: #d98218;
+}
 
 .room-info-card {
-  background: var(--surface);
-  padding: 36px;
-  border-radius: 16px;
-  box-shadow: var(--shadow-md);
-  border: 1px solid var(--border);
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 32px;
+  border: 1px solid rgba(31, 29, 26, 0.08);
+  box-shadow: 0 12px 30px rgba(31, 29, 26, 0.06);
 }
 
 .room-info-card h2 {
-  font-size: clamp(1.7rem, 3vw, 2.2rem);
-  color: var(--secondary);
-  margin: 10px 0 12px;
-  line-height: 1.2;
+  margin: 6px 0 10px;
+  font-size: 1.9rem;
+  color: #1f1d1a;
 }
 
 .room-detail-price {
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: #a78232;
-  margin: 18px 0 14px;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #8f241e;
+  margin: 14px 0 16px;
 }
 
 .room-detail-price span {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #7a7267;
+  margin-left: 6px;
 }
-
-.room-info-card .body-copy {
-  font-size: 0.95rem;
-  line-height: 1.8;
-  color: var(--text-muted);
-}
-
-/* ROOM SPECIFICATIONS */
 
 .room-specs {
   display: flex;
-  gap: 14px;
   flex-wrap: wrap;
-  margin: 20px 0 24px;
-  padding: 15px;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  gap: 18px;
+  padding: 14px 16px;
+  background: #fcf9f2;
+  border: 1px solid #ece4d6;
   border-radius: 10px;
-  font-size: 0.88rem;
-  color: var(--secondary);
+  margin: 18px 0 22px;
+  font-size: 0.9rem;
+  color: #3a342c;
 }
 
 .room-info-card h3 {
-  font-size: 1.15rem;
-  color: var(--secondary);
-  margin-bottom: 14px;
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  color: #1f1d1a;
 }
-
-/* DETAIL BUTTONS */
 
 .room-detail-actions {
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
-  margin-top: 26px;
+  gap: 12px;
+  margin-top: 24px;
 }
 
-.room-detail-actions .btn {
-  text-align: center;
+/* Direct Booking Modal */
+.room-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 15, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 999;
 }
 
-/* =========================================
-   TABLET
-========================================= */
+.room-modal-card {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 26px 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  border: 1px solid #ece4d6;
+}
 
-@media (max-width: 1100px) {
+.room-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.room-modal-header h3 {
+  margin: 4px 0 0;
+  font-size: 1.35rem;
+  color: #1f1d1a;
+}
+
+.room-modal-close {
+  background: #fcf9f2;
+  border: 1px solid #e5dccb;
+  color: #1f1d1a;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.room-booking-alert {
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+}
+
+.room-booking-alert.success {
+  background: #edf9f1;
+  color: #176636;
+  border: 1px solid #b8e6c8;
+}
+
+.room-booking-alert.error {
+  background: #fdf0ef;
+  color: #9e1f19;
+  border: 1px solid #f4c2be;
+}
+
+.room-booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.room-booking-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #2b2620;
+}
+
+.room-booking-form input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d8cebe;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: #1f1d1a;
+  background: #fcf9f2;
+}
+
+.room-booking-form input:focus {
+  outline: none;
+  border-color: #d98218;
+  background: #ffffff;
+}
+
+.room-booking-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
   .rooms-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
   }
 
-  .room-detail-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-  }
-
-  .room-info-card {
-    padding: 25px;
-  }
-
-  .room-main-photo img {
-    height: 380px;
-  }
-}
-
-/* =========================================
-   SMALL TABLET
-========================================= */
-
-@media (max-width: 850px) {
   .room-detail-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .room-main-photo img {
-    height: 400px;
   }
 }
 
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .rooms-cards {
     grid-template-columns: 1fr;
-    gap: 22px;
   }
 
-  .suite-thumb {
-    height: 230px;
-  }
-
-  .suite-body {
-    padding: 20px;
-  }
-
-  .suite-body h3 {
-    font-size: 1.25rem;
-  }
-
-  .suite-footer {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .suite-actions {
-    width: 100%;
-  }
-
-  .suite-actions .btn {
-    flex: 1;
-    justify-content: center;
-    text-align: center;
-  }
-
-  .room-detail-section {
-    padding-top: 35px;
-  }
-
-  .room-info-card {
+  .room-info-card,
+  .room-modal-card {
     padding: 22px 18px;
   }
 
-  .room-main-photo img {
-    height: 280px;
-  }
-
-  .room-thumbs {
-    gap: 8px;
-  }
-
-  .room-thumb-btn {
-    height: 75px;
-  }
-
-  .room-detail-price {
-    font-size: 1.4rem;
-  }
-
-  .room-specs {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .room-detail-actions {
-    flex-direction: column;
-  }
-
-  .room-detail-actions .btn {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .rooms-booking-band {
-    padding: 40px 0 50px;
-  }
-}
-
-/* =========================================
-   VERY SMALL MOBILE
-========================================= */
-
-@media (max-width: 380px) {
-  .suite-body {
-    padding: 16px;
-  }
-
-  .suite-actions {
-    flex-direction: column;
-  }
-
-  .suite-actions .btn {
-    width: 100%;
-  }
-
-  .room-main-photo img {
-    height: 240px;
+  .room-booking-dates {
+    grid-template-columns: 1fr;
   }
 }
