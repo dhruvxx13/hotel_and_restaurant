@@ -1,68 +1,65 @@
+<<<<<<< Updated upstream
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import PageHero from "../../Components/PageHero/PageHero";
 import { images } from "../Data/siteData";
+=======
+
+import React from "react";
+import { Link } from "react-router-dom";
+import {
+  Award,
+  Heart,
+  Coffee,
+  ShieldCheck,
+  Sparkles,
+  Headset,
+  ArrowRight,
+  CheckCircle2
+} from "lucide-react";
+>>>>>>> Stashed changes
 import "./WhyChooseUsPage.css";
 
-const defaultItems = [
+const features = [
   {
-    num: "01",
-    icon: "✧",
-    title: "Luxury Accommodation",
-    desc: "Relax in beautifully designed rooms with elegant interiors, comfortable bedding and modern amenities.",
-    detail: "COMFORT & ELEGANCE"
+    icon: <Award />,
+    number: "01",
+    title: "Premium Comfort",
+    text: "Relax in thoughtfully designed spaces with comfort and peaceful surroundings."
   },
   {
-    num: "02",
-    icon: "◇",
+    icon: <Heart />,
+    number: "02",
     title: "Warm Hospitality",
-    desc: "Experience friendly service, personal attention and a welcoming atmosphere throughout your visit.",
-    detail: "PERSONAL ATTENTION"
+    text: "Friendly service and personal attention make every guest feel welcome."
   },
   {
-    num: "03",
-    icon: "✦",
-    title: "Exceptional Dining",
-    desc: "Enjoy delicious food prepared with quality ingredients, delightful flavours and beautiful presentation.",
-    detail: "TASTE & QUALITY"
+    icon: <Coffee />,
+    number: "03",
+    title: "Quality Dining",
+    text: "Enjoy delicious flavours, freshly prepared food and a delightful dining experience."
   },
   {
-    num: "04",
-    icon: "♧",
-    title: "Modern Facilities",
-    desc: "Enjoy convenient facilities and thoughtfully designed spaces that make every visit comfortable.",
-    detail: "MODERN AMENITIES"
+    icon: <ShieldCheck />,
+    number: "04",
+    title: "Clean & Safe",
+    text: "Clean and welcoming spaces help you enjoy a comfortable and worry-free stay."
   },
   {
-    num: "05",
-    icon: "☆",
-    title: "Beautiful Interiors",
-    desc: "Discover elegant interiors and welcoming spaces created to make you feel relaxed and comfortable.",
-    detail: "STYLE & DESIGN"
+    icon: <Sparkles />,
+    number: "05",
+    title: "Thoughtful Details",
+    text: "Every little detail is carefully considered to make your visit special."
   },
   {
-    num: "06",
-    icon: "❖",
-    title: "Perfect Celebrations",
-    desc: "Make family gatherings and special occasions more memorable in our welcoming surroundings.",
-    detail: "SPECIAL MOMENTS"
-  },
-  {
-    num: "07",
-    icon: "♢",
-    title: "Quality & Cleanliness",
-    desc: "We value clean surroundings, well-maintained spaces and attention to every little detail.",
-    detail: "CARE & HYGIENE"
-  },
-  {
-    num: "08",
-    icon: "✺",
-    title: "Memorable Experiences",
-    desc: "From relaxing stays to delightful dining, every visit is an opportunity to create beautiful memories.",
-    detail: "EVERY VISIT MATTERS"
+    icon: <Headset />,
+    number: "06",
+    title: "Guest Assistance",
+    text: "Our helpful team is always ready to make your experience smooth and easy."
   }
 ];
 
+<<<<<<< Updated upstream
 export default function WhyChooseUs({ t, standalone = false }) {
   const [activeCard, setActiveCard] = useState(null);
 
@@ -76,23 +73,20 @@ export default function WhyChooseUs({ t, standalone = false }) {
     { number: "04", title: "Special Moments", desc: "Memories that last", icon: "☆" }
   ];
 
+=======
+export default function WhyChooseUsPage() {
+>>>>>>> Stashed changes
   return (
-    <>
-      {standalone && (
-        <PageHero
-          tag={w.tag || "WHY CHOOSE US"}
-          title={w.title || "The Elite Escape Experience"}
-          subtitle={
-            w.subtitle ||
-            "Discover the difference of comfort, care and warm hospitality."
-          }
-          image={images.lounge}
-        />
-      )}
+    <main className="luxury-why-page">
 
-      <section id="why-choose-us" className="section why-section">
-        <div className="wrap">
+      {/* HERO */}
+      <section className="luxury-why-hero">
+        <div className="luxury-hero-content">
+          <span className="luxury-eyebrow">
+            THE ELITE ESCAPE EXPERIENCE
+          </span>
 
+<<<<<<< Updated upstream
           {/* TOP INTRODUCTION (ROYAL CREST + EDITORIAL QUOTE) */}
           <div className="why-heading">
             <div className="why-heading-card">
@@ -343,9 +337,92 @@ export default function WhyChooseUs({ t, standalone = false }) {
             <div className="why-banner-watermark" aria-hidden="true">E</div>
             <div className="why-banner-corner" aria-hidden="true">✧</div>
           </div>
+=======
+          <h1>
+            Discover Comfort.
+            <br />
+            <span>Experience Excellence.</span>
+          </h1>
 
+          <p>
+            A perfect blend of relaxing comfort, warm hospitality
+            and delightful dining — created to make every visit memorable.
+          </p>
+>>>>>>> Stashed changes
+
+          <Link to="/rooms" className="luxury-hero-btn">
+            Explore Our Rooms <ArrowRight size={16} />
+          </Link>
         </div>
       </section>
-    </>
+
+      {/* INTRO */}
+      <section className="luxury-why-intro">
+        <span className="luxury-section-label">WHY CHOOSE US</span>
+        <h2>A Stay That Feels Special</h2>
+        <p>
+          We believe great hospitality is found in the little things.
+          Discover what makes every experience at Elite Escape special.
+        </p>
+      </section>
+
+      {/* FEATURES */}
+      <section className="luxury-feature-section">
+        <div className="luxury-feature-grid">
+          {features.map((item) => (
+            <article className="luxury-feature-card" key={item.number}>
+              <div className="luxury-feature-top">
+                <div className="luxury-feature-icon">
+                  {item.icon}
+                </div>
+                <span>{item.number}</span>
+              </div>
+
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+
+              <div className="luxury-feature-bottom">
+                <span></span>
+                <CheckCircle2 size={17} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* PROMISE */}
+      <section className="luxury-promise">
+        <div className="luxury-promise-content">
+          <span className="luxury-section-label">OUR PROMISE</span>
+          <h2>Hospitality With Heart.</h2>
+          <p>
+            Your comfort and satisfaction matter to us.
+            From the welcoming atmosphere to thoughtful service,
+            we aim to make every moment enjoyable.
+          </p>
+        </div>
+
+        <div className="luxury-promise-list">
+          <div><CheckCircle2 /> Comfortable surroundings</div>
+          <div><CheckCircle2 /> Friendly guest service</div>
+          <div><CheckCircle2 /> Quality dining experience</div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="luxury-why-cta">
+        <span>YOUR NEXT EXPERIENCE AWAITS</span>
+        <h2>Make Beautiful Memories.</h2>
+        <p>
+          Discover the comfort and warmth of Elite Escape.
+          We look forward to welcoming you.
+        </p>
+
+        <Link to="/rooms" className="luxury-cta-btn">
+          Discover Our Rooms <ArrowRight size={17} />
+        </Link>
+      </section>
+
+    </main>
   );
 }

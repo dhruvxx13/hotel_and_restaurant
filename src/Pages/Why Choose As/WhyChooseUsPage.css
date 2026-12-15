@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 /* =====================================
    WHY CHOOSE US PAGE — EXACT WEBSITE COLOR SYSTEM
    Base Cream: #fcf9f2 | Champagne: #f5ebd9
@@ -684,10 +685,62 @@
   align-items: center;
   gap: 10px;
   color: #e3bd78;
+=======
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+.luxury-why-page {
+  --green: #64765a;
+  --dark: #344532;
+  --sage: #edf1e9;
+  --beige: #f7f5ef;
+  --gold: #b49a69;
+  --text: #687064;
+  --border: #e4e8df;
+
+  background: #fff;
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+}
+
+/* HERO */
+
+.luxury-why-hero {
+  min-height: 430px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 65px 20px;
+  position: relative;
+
+  background:
+    linear-gradient(
+      rgba(31, 43, 30, 0.57),
+      rgba(31, 43, 30, 0.72)
+    ),
+    url("https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1800&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+.luxury-hero-content {
+  max-width: 760px;
+  position: relative;
+  z-index: 1;
+}
+
+.luxury-eyebrow {
+  color: #e6d2aa;
+  font-size: 10px;
+>>>>>>> Stashed changes
   font-weight: 700;
   letter-spacing: 3px;
 }
 
+<<<<<<< Updated upstream
 .why-banner-side-line {
   width: 1.5px;
   height: 44px;
@@ -797,3 +850,314 @@
     height: 1.5px;
   }
 }
+=======
+.luxury-why-hero h1 {
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 49px);
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 20px 0 0;
+}
+
+.luxury-why-hero h1 span {
+  color: #e6d4ae;
+}
+
+.luxury-why-hero p {
+  max-width: 590px;
+  margin: 18px auto 0;
+  color: #f1f0e9;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.luxury-hero-btn,
+.luxury-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 25px;
+  padding: 13px 23px;
+  background: #e5d6b8;
+  color: #354532;
+  text-decoration: none;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.luxury-hero-btn:hover,
+.luxury-cta-btn:hover {
+  background: #fff;
+  transform: translateY(-3px);
+}
+
+/* INTRO */
+
+.luxury-why-intro {
+  text-align: center;
+  max-width: 720px;
+  margin: auto;
+  padding: 75px 20px 35px;
+}
+
+.luxury-section-label {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.luxury-why-intro h2,
+.luxury-promise h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 3vw, 37px);
+  font-weight: 600;
+  margin: 12px 0;
+  color: var(--dark);
+}
+
+.luxury-why-intro p {
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* FEATURES */
+
+.luxury-feature-section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px 25px 75px;
+}
+
+.luxury-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.luxury-feature-card {
+  padding: 27px;
+  background: #fbfcf9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-height: 215px;
+  transition: 0.3s ease;
+}
+
+.luxury-feature-card:hover {
+  transform: translateY(-6px);
+  background: #fff;
+  border-color: #aab89f;
+  box-shadow: 0 12px 30px rgba(52, 69, 50, 0.09);
+}
+
+.luxury-feature-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 23px;
+}
+
+.luxury-feature-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sage);
+  color: var(--green);
+  border-radius: 9px;
+}
+
+.luxury-feature-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.7;
+}
+
+.luxury-feature-top > span {
+  color: #a9b3a1;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.luxury-feature-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: var(--dark);
+}
+
+.luxury-feature-card p {
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.85;
+  margin: 0;
+}
+
+.luxury-feature-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  color: var(--gold);
+}
+
+.luxury-feature-bottom span {
+  width: 32px;
+  height: 2px;
+  background: var(--gold);
+}
+
+/* PROMISE */
+
+.luxury-promise {
+  max-width: 1150px;
+  margin: 0 auto 75px;
+  padding: 42px;
+  background: var(--sage);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.luxury-promise-content {
+  max-width: 580px;
+}
+
+.luxury-promise h2 {
+  font-size: 32px;
+}
+
+.luxury-promise-content p {
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.luxury-promise-list {
+  display: grid;
+  gap: 16px;
+  min-width: 240px;
+}
+
+.luxury-promise-list div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.luxury-promise-list svg {
+  width: 18px;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+/* CTA */
+
+.luxury-why-cta {
+  background: var(--dark);
+  color: #fff;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.luxury-why-cta > span {
+  color: #d9c69d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.luxury-why-cta h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 3.5vw, 39px);
+  font-weight: 500;
+  margin: 14px 0;
+}
+
+.luxury-why-cta p {
+  max-width: 550px;
+  margin: auto;
+  color: #e2e7de;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.luxury-cta-btn {
+  margin-top: 25px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .luxury-feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .luxury-promise {
+    margin-left: 25px;
+    margin-right: 25px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .luxury-why-hero {
+    min-height: 370px;
+    padding: 55px 18px;
+  }
+
+  .luxury-why-hero h1 {
+    font-size: 32px;
+  }
+
+  .luxury-why-hero p {
+    font-size: 12px;
+  }
+
+  .luxury-why-intro {
+    padding-top: 55px;
+  }
+
+  .luxury-feature-section {
+    padding: 15px 18px 55px;
+  }
+
+  .luxury-feature-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .luxury-feature-card {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .luxury-promise {
+    margin: 0 18px 55px;
+    padding: 28px 22px;
+  }
+
+  .luxury-promise h2 {
+    font-size: 27px;
+  }
+
+  .luxury-why-cta {
+    padding: 48px 18px;
+  }
+}
+>>>>>>> Stashed changes
