@@ -797,3 +797,225 @@
     height: 1.5px;
   }
 }
+
+
+/* =====================================
+   TYPOGRAPHY SIZE INCREASE
+   Added overrides for all text content
+===================================== */
+
+.why-section {
+  font-size: 16px;
+}
+
+/* Main headings */
+.why-heading h2 {
+  font-size: clamp(38px, 4.5vw, 54px);
+}
+
+.why-feature-heading h3 {
+  font-size: clamp(28px, 3.2vw, 38px);
+}
+
+.why-experience-content h3 {
+  font-size: clamp(34px, 3.8vw, 46px);
+}
+
+.why-banner-content h3 {
+  font-size: clamp(36px, 4.2vw, 50px);
+}
+
+/* Paragraphs and descriptive text */
+.why-intro-text p,
+.why-experience-content > p,
+.why-banner-content p,
+.why-feature-heading > p {
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.why-highlight p,
+.why-card-content p {
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Card and highlight titles */
+.why-highlight h4 {
+  font-size: 18px;
+}
+
+.why-card-content h3 {
+  font-size: 20px;
+}
+
+/* Small labels, captions and supporting text */
+.why-eyebrow,
+.why-heading-note,
+.why-intro-bottom small,
+.why-highlight-number,
+.why-divider-center span,
+.why-small-label,
+.why-card-detail,
+.why-image-caption span,
+.why-image-number,
+.why-experience-sign,
+.why-message-strip > div:nth-child(2) > span,
+.why-banner-eyebrow,
+.why-banner-side {
+  font-size: 12px;
+}
+
+.why-image-caption p {
+  font-size: 23px;
+}
+
+.why-experience-points p {
+  font-size: 15px;
+}
+
+.why-message-strip h4 {
+  font-size: 20px;
+}
+
+.why-banner-button {
+  font-size: 12px;
+  padding: 14px 25px;
+}
+
+/* Mobile: keep text readable without breaking layout */
+@media (max-width: 650px) {
+  .why-heading h2 {
+    font-size: 36px;
+  }
+
+  .why-feature-heading h3 {
+    font-size: 29px;
+  }
+
+  .why-experience-content h3 {
+    font-size: 32px;
+  }
+
+  .why-banner-content h3 {
+    font-size: 32px;
+  }
+
+  .why-intro-text p,
+  .why-experience-content > p,
+  .why-banner-content p,
+  .why-feature-heading > p {
+    font-size: 15px;
+  }
+
+  .why-highlight h4 {
+    font-size: 16px;
+  }
+
+  .why-highlight p {
+    font-size: 13px;
+  }
+
+  .why-card-content h3 {
+    font-size: 17px;
+  }
+
+  .why-card-content p {
+    font-size: 13px;
+  }
+
+  .why-experience-points p {
+    font-size: 14px;
+  }
+
+  .why-message-strip h4 {
+    font-size: 16px;
+  }
+
+  .why-banner-button {
+    font-size: 11px;
+  }
+
+  .why-eyebrow,
+  .why-heading-note,
+  .why-intro-bottom small,
+  .why-highlight-number,
+  .why-divider-center span,
+  .why-small-label,
+  .why-card-detail,
+  .why-image-caption span,
+  .why-image-number,
+  .why-experience-sign,
+  .why-message-strip > div:nth-child(2) > span,
+  .why-banner-eyebrow {
+    font-size: 11px;
+  }
+}
+
+/* =====================================
+   EXTRA FONT SIZE INCREASE
+   Stronger final overrides
+===================================== */
+.why-heading h2 { font-size: clamp(42px, 5vw, 60px) !important; }
+.why-feature-heading h3 { font-size: clamp(32px, 3.6vw, 43px) !important; }
+.why-experience-content h3 { font-size: clamp(38px, 4.2vw, 52px) !important; }
+.why-banner-content h3 { font-size: clamp(40px, 4.8vw, 56px) !important; }
+
+.why-intro-text p,
+.why-experience-content > p,
+.why-banner-content p,
+.why-feature-heading > p { font-size: 18px !important; line-height: 1.9; }
+
+.why-highlight h4 { font-size: 20px !important; }
+.why-highlight p,
+.why-card-content p { font-size: 16px !important; line-height: 1.8; }
+.why-card-content h3 { font-size: 22px !important; }
+.why-experience-points p { font-size: 17px !important; }
+.why-message-strip h4 { font-size: 23px !important; }
+.why-image-caption p { font-size: 26px !important; }
+.why-banner-button { font-size: 14px !important; }
+
+.why-eyebrow,
+.why-heading-note,
+.why-intro-bottom small,
+.why-highlight-number,
+.why-divider-center span,
+.why-small-label,
+.why-card-detail,
+.why-image-caption span,
+.why-image-number,
+.why-experience-sign,
+.why-message-strip > div:nth-child(2) > span,
+.why-banner-eyebrow,
+.why-banner-side { font-size: 14px !important; }
+
+@media (max-width: 650px) {
+  .why-heading h2 { font-size: 39px !important; }
+  .why-feature-heading h3 { font-size: 32px !important; }
+  .why-experience-content h3 { font-size: 36px !important; }
+  .why-banner-content h3 { font-size: 36px !important; }
+  .why-intro-text p,
+  .why-experience-content > p,
+  .why-banner-content p,
+  .why-feature-heading > p { font-size: 17px !important; }
+  .why-highlight h4 { font-size: 18px !important; }
+  .why-highlight p,
+  .why-card-content p { font-size: 15px !important; }
+  .why-card-content h3 { font-size: 19px !important; }
+  .why-experience-points p { font-size: 16px !important; }
+  .why-message-strip h4 { font-size: 18px !important; }
+  .why-image-caption p { font-size: 23px !important; }
+  .why-banner-button { font-size: 13px !important; }
+  .why-eyebrow,
+  .why-heading-note,
+  .why-intro-bottom small,
+  .why-highlight-number,
+  .why-divider-center span,
+  .why-small-label,
+  .why-card-detail,
+  .why-image-caption span,
+  .why-image-number,
+  .why-experience-sign,
+  .why-message-strip > div:nth-child(2) > span,
+  .why-banner-eyebrow { font-size: 12px !important; }
+}

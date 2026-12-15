@@ -1,4 +1,3 @@
-
 import React, {
   useEffect,
   useState,
@@ -9,6 +8,25 @@ import React, {
 import PageHero from "../../Components/PageHero/PageHero";
 import { galleryItems, images } from "../Data/siteData";
 import "./Gallary.css";
+
+// Unsplash URLs ko fast grid thumbnails ke liye optimize karne ka helper
+const optimizeGalleryUrl = (url, width = 800, quality = 75) => {
+  if (!url || typeof url !== "string" || !url.includes("images.unsplash.com")) {
+    return url;
+  }
+
+  try {
+    const parsed = new URL(url);
+    parsed.searchParams.set("auto", "format");
+    parsed.searchParams.set("fit", "crop");
+    parsed.searchParams.set("w", String(width));
+    parsed.searchParams.set("q", String(quality));
+    return parsed.toString();
+  } catch {
+    const separator = url.includes("?") ? "&" : "?";
+    return `${url}${separator}auto=format&fit=crop&w=${width}&q=${quality}`;
+  }
+};
 
 // PREMIUM HOTEL & RESTAURANT PHOTOS
 const extraGalleryItems = [
@@ -299,7 +317,7 @@ export default function Gallary({
           tag={g.tag || "Our Gallery"}
           title={g.title || "Explore Our Gallery"}
           subtitle={g.subtitle || "Discover the Elite Escape experience."}
-          image={images.pool}
+          image={optimizeGalleryUrl(images.pool, 1200, 75)}
         />
       )}
 
@@ -389,9 +407,10 @@ export default function Gallary({
                   >
                     <div className="gallery-image-wrap">
                       <img
-                        src={item.image}
+                        src={optimizeGalleryUrl(item.image, 700, 75)}
                         alt={meta.title}
                         loading="lazy"
+                        decoding="async"
                       />
 
                       <span
@@ -464,8 +483,9 @@ export default function Gallary({
               )}
 
               <img
-                src={activeItem.image}
+                src={optimizeGalleryUrl(activeItem.image, 1200, 80)}
                 alt={getMeta(activeItem).title}
+                decoding="async"
               />
 
               <div className="lightbox-meta">
