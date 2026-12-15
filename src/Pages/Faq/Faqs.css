@@ -5,7 +5,7 @@
 
 .faqs-page {
   width: 100%;
-  background: #fbf9f4;
+  background: #f3f7f5;
   color: #211812;
   overflow: hidden;
   font-family: Arial, sans-serif;
@@ -40,7 +40,7 @@
   position: relative;
   z-index: 2;
   max-width: 750px;
-  color: white;
+  color: rgb(239, 238, 238);
 }
 
 .faq-tag {
