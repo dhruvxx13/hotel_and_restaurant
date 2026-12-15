@@ -1,105 +1,132 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import PageHero from "../../Components/PageHero/PageHero";
-import { images } from "../Data/siteData";
 import "./WhyChooseUsPage.css";
 
-const defaultItems = [
+const DEFAULT_HIGHLIGHTS = [
+  {
+    number: "01",
+    title: "Thoughtful Service",
+    desc: "Care in every detail",
+    icon: "✧",
+  },
+  {
+    number: "02",
+    title: "Elegant Spaces",
+    desc: "Comfort with style",
+    icon: "◇",
+  },
+  {
+    number: "03",
+    title: "Quality Dining",
+    desc: "Flavours to remember",
+    icon: "✦",
+  },
+  {
+    number: "04",
+    title: "Special Moments",
+    desc: "Memories that last",
+    icon: "☆",
+  },
+];
+
+const DEFAULT_FEATURES = [
   {
     num: "01",
+    detail: "THE ELITE EXPERIENCE",
+    title: "Premium Comfort",
+    desc: "Relax in thoughtfully designed spaces with comfort and peaceful surroundings.",
     icon: "✧",
-    title: "Luxury Accommodation",
-    desc: "Relax in beautifully designed rooms with elegant interiors, comfortable bedding and modern amenities.",
-    detail: "COMFORT & ELEGANCE"
   },
   {
     num: "02",
-    icon: "◇",
+    detail: "THE ELITE EXPERIENCE",
     title: "Warm Hospitality",
-    desc: "Experience friendly service, personal attention and a welcoming atmosphere throughout your visit.",
-    detail: "PERSONAL ATTENTION"
+    desc: "Friendly service and personal attention make every guest feel welcome.",
+    icon: "◇",
   },
   {
     num: "03",
+    detail: "THE ELITE EXPERIENCE",
+    title: "Quality Dining",
+    desc: "Enjoy delicious flavours, freshly prepared food and a delightful dining experience.",
     icon: "✦",
-    title: "Exceptional Dining",
-    desc: "Enjoy delicious food prepared with quality ingredients, delightful flavours and beautiful presentation.",
-    detail: "TASTE & QUALITY"
   },
   {
     num: "04",
-    icon: "♧",
-    title: "Modern Facilities",
-    desc: "Enjoy convenient facilities and thoughtfully designed spaces that make every visit comfortable.",
-    detail: "MODERN AMENITIES"
+    detail: "THE ELITE EXPERIENCE",
+    title: "Clean & Safe",
+    desc: "Clean and welcoming spaces help you enjoy a comfortable and worry-free stay.",
+    icon: "☆",
   },
   {
     num: "05",
-    icon: "☆",
-    title: "Beautiful Interiors",
-    desc: "Discover elegant interiors and welcoming spaces created to make you feel relaxed and comfortable.",
-    detail: "STYLE & DESIGN"
+    detail: "THE ELITE EXPERIENCE",
+    title: "Thoughtful Details",
+    desc: "Every little detail is carefully considered to make your visit special.",
+    icon: "✧",
   },
   {
     num: "06",
-    icon: "❖",
-    title: "Perfect Celebrations",
-    desc: "Make family gatherings and special occasions more memorable in our welcoming surroundings.",
-    detail: "SPECIAL MOMENTS"
+    detail: "THE ELITE EXPERIENCE",
+    title: "Guest Assistance",
+    desc: "Our helpful team is always ready to make your experience smooth and easy.",
+    icon: "◇",
   },
   {
     num: "07",
-    icon: "♢",
-    title: "Quality & Cleanliness",
-    desc: "We value clean surroundings, well-maintained spaces and attention to every little detail.",
-    detail: "CARE & HYGIENE"
+    detail: "THE ELITE EXPERIENCE",
+    title: "Serene Ambience",
+    desc: "A calm escape from everyday rush with soothing interiors and warm tones.",
+    icon: "✦",
   },
   {
     num: "08",
-    icon: "✺",
-    title: "Memorable Experiences",
-    desc: "From relaxing stays to delightful dining, every visit is an opportunity to create beautiful memories.",
-    detail: "EVERY VISIT MATTERS"
-  }
+    detail: "THE ELITE EXPERIENCE",
+    title: "Memorable Stays",
+    desc: "Every visit is crafted to leave lasting impressions for families, couples, and guests.",
+    icon: "☆",
+  },
 ];
 
-export default function WhyChooseUs({ t, standalone = false }) {
+export default function WhyChooseUsPage({ t = {}, standalone = false }) {
   const [activeCard, setActiveCard] = useState(null);
 
   const w = t?.whyChooseUs || {};
-  const items = w.items?.length ? w.items : defaultItems;
-
-  const highlights = [
-    { number: "01", title: "Thoughtful Service", desc: "Care in every detail", icon: "✧" },
-    { number: "02", title: "Elegant Spaces", desc: "Comfort with style", icon: "◇" },
-    { number: "03", title: "Quality Dining", desc: "Flavours to remember", icon: "✦" },
-    { number: "04", title: "Special Moments", desc: "Memories that last", icon: "☆" }
-  ];
+  const highlights =
+    Array.isArray(w.highlights) && w.highlights.length > 0
+      ? w.highlights
+      : DEFAULT_HIGHLIGHTS;
+  const items =
+    Array.isArray(w.items) && w.items.length > 0
+      ? w.items
+      : DEFAULT_FEATURES;
 
   return (
-    <>
+    <main className="why-page">
       {standalone && (
         <PageHero
-          tag={w.tag || "WHY CHOOSE US"}
-          title={w.title || "The Elite Escape Experience"}
+          tag={w.tag || "THE ELITE DIFFERENCE"}
+          title={w.heroTitle || "Why Choose Elite Escape?"}
           subtitle={
-            w.subtitle ||
-            "Discover the difference of comfort, care and warm hospitality."
+            w.heroSubtitle ||
+            "Comfort, care, fine dining and thoughtful hospitality crafted for every guest."
           }
-          image={images.lounge}
+          image="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&fm=webp&q=75"
         />
       )}
 
-      <section id="why-choose-us" className="section why-section">
+      <section className="why-section" id="why-choose-us">
         <div className="wrap">
-
-          {/* TOP INTRODUCTION (ROYAL CREST + EDITORIAL QUOTE) */}
+          {/* TOP INTRODUCTION: CREST CARD + QUOTE BOX */}
           <div className="why-heading">
             <div className="why-heading-card">
               <div className="why-heading-content">
                 <div className="why-top-decoration">
                   <span className="why-top-line" />
-                  <span className="why-top-star">✦</span>
+                  <span className="why-top-star" aria-hidden="true">
+                    ✦
+                  </span>
                   <span className="why-top-line" />
                 </div>
 
@@ -110,39 +137,44 @@ export default function WhyChooseUs({ t, standalone = false }) {
                 </span>
 
                 <h2>
-                  {w.title || "Why Choose"} <em>Us?</em>
+                  {w.title || "Why Choose"} <em>{w.emphasis || "Us?"}</em>
                 </h2>
 
                 <div className="why-title-decoration">
                   <span />
-                  <i>✦</i>
+                  <i aria-hidden="true">✦</i>
                   <span />
                 </div>
 
                 <span className="why-heading-note">
-                  COMFORT · CARE · EXPERIENCE
+                  {w.note || "COMFORT · CARE · EXPERIENCE"}
                 </span>
               </div>
             </div>
 
             <div className="why-intro-text">
-              <span className="why-intro-mark" aria-hidden="true">“</span>
+              <span className="why-intro-mark" aria-hidden="true">
+                “
+              </span>
+
               <p>
                 {w.subtitle ||
                   "At Elite Escape, we believe a great hotel experience is about more than just a place to stay. It is about comfort, thoughtful service, delicious dining and the little details that make every visit special."}
               </p>
+
               <p>
-                Our aim is to bring together elegant surroundings, quality
-                hospitality and welcoming experiences for every guest.
+                {w.secondaryText ||
+                  "Our aim is to bring together elegant surroundings, quality hospitality and welcoming experiences for every guest."}
               </p>
+
               <div className="why-intro-bottom">
                 <span />
-                <small>THE ELITE EXPERIENCE</small>
+                <small>{w.bottomLabel || "THE ELITE EXPERIENCE"}</small>
               </div>
             </div>
           </div>
 
-          {/* 4 CORE PILLARS / HIGHLIGHTS */}
+          {/* 4 CORE HIGHLIGHTS ROW */}
           <div className="why-highlights">
             {highlights.map((item) => (
               <div className="why-highlight" key={item.number}>
@@ -152,6 +184,7 @@ export default function WhyChooseUs({ t, standalone = false }) {
                   </span>
                   <span className="why-highlight-number">{item.number}</span>
                 </div>
+
                 <div>
                   <h4>{item.title}</h4>
                   <p>{item.desc}</p>
@@ -160,13 +193,13 @@ export default function WhyChooseUs({ t, standalone = false }) {
             ))}
           </div>
 
-          {/* MIDDLE DECORATIVE DIVIDER */}
+          {/* MIDDLE DIVIDER */}
           <div className="why-middle-divider">
             <span />
             <div className="why-divider-center">
-              <i>✧</i>
+              <i aria-hidden="true">✧</i>
               <span>THE EXPERIENCE</span>
-              <i>✧</i>
+              <i aria-hidden="true">✧</i>
             </div>
             <span />
           </div>
@@ -186,7 +219,7 @@ export default function WhyChooseUs({ t, standalone = false }) {
             </p>
           </div>
 
-          {/* 8 FEATURE CARDS */}
+          {/* 8 FEATURE CARDS GRID */}
           <div className="why-grid">
             {items.map((item, index) => {
               const isSelected = activeCard === index;
@@ -194,7 +227,6 @@ export default function WhyChooseUs({ t, standalone = false }) {
                 <article
                   className={`why-card ${isSelected ? "is-active" : ""}`}
                   key={item.num || index}
-                  style={{ "--card-index": index }}
                   onMouseEnter={() => setActiveCard(index)}
                   onMouseLeave={() => setActiveCard(null)}
                   onClick={() => setActiveCard(index)}
@@ -218,100 +250,17 @@ export default function WhyChooseUs({ t, standalone = false }) {
 
                   <div className="why-card-bottom">
                     <span className="why-card-line" />
-                    <span className="why-card-arrow" aria-hidden="true">↗</span>
+                    <span className="why-card-arrow" aria-hidden="true">
+                      ↗
+                    </span>
                   </div>
                 </article>
               );
             })}
           </div>
 
-          {/* MIDDLE IMAGE EXPERIENCE */}
-          <section className="why-experience">
-            <div className="why-experience-image">
-              <img
-                src={
-                  images.lounge ||
-                  "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85"
-                }
-                alt="Elegant hotel interior"
-              />
-
-              <div className="why-image-overlay" />
-
-              <div className="why-image-caption">
-                <span>THE ELITE ESCAPE</span>
-                <p>A place to feel at home.</p>
-              </div>
-
-              <div className="why-image-number">01 / 04</div>
-              <div className="why-image-frame" />
-            </div>
-
-            <div className="why-experience-content">
-              <span className="why-small-label">
-                <i /> A DIFFERENT KIND OF EXPERIENCE
-              </span>
-
-              <h3>
-                Where Every
-                <br />
-                Moment Feels <em>Special.</em>
-              </h3>
-
-              <div className="why-experience-divider">
-                <span />
-                <i>✦</i>
-                <span />
-              </div>
-
-              <p>
-                We believe the best experiences are created through thoughtful
-                hospitality, beautiful surroundings and attention to the
-                smallest details.
-              </p>
-
-              <p>
-                Whether you visit for a relaxing stay, a delicious meal or a
-                special celebration, we look forward to making your time
-                memorable.
-              </p>
-
-              <div className="why-experience-points">
-                <div>
-                  <span>✦</span>
-                  <p>Comfortable & welcoming atmosphere</p>
-                </div>
-                <div>
-                  <span>✦</span>
-                  <p>Thoughtful service at every step</p>
-                </div>
-                <div>
-                  <span>✦</span>
-                  <p>Experiences worth remembering</p>
-                </div>
-              </div>
-
-              <div className="why-experience-sign">
-                <span className="why-sign-line" />
-                <span>THE ART OF HOSPITALITY</span>
-              </div>
-            </div>
-          </section>
-
-          {/* BOTTOM DECORATIVE MESSAGE */}
-          <div className="why-message-strip">
-            <div className="why-message-icon" aria-hidden="true">✧</div>
-            <div>
-              <span>A WARM WELCOME AWAITS</span>
-              <h4>Beautiful moments begin with a wonderful experience.</h4>
-            </div>
-            <div className="why-message-star" aria-hidden="true">✦</div>
-          </div>
-
-          {/* FINAL LUXURY BANNER */}
+          {/* BOTTOM LUXURY BANNER */}
           <div className="why-bottom-banner">
-            <div className="why-banner-decoration" aria-hidden="true">✦</div>
-
             <div className="why-banner-content">
               <span className="why-banner-eyebrow">
                 WELCOME TO ELITE ESCAPE
@@ -328,8 +277,8 @@ export default function WhyChooseUs({ t, standalone = false }) {
                 care and moments you will always remember.
               </p>
 
-              <Link to="/contact" className="why-banner-button">
-                DISCOVER MORE <span>↗</span>
+              <Link to="/rooms" className="why-banner-button">
+                EXPLORE ROOMS <span aria-hidden="true">↗</span>
               </Link>
             </div>
 
@@ -337,15 +286,11 @@ export default function WhyChooseUs({ t, standalone = false }) {
               <span>ELITE</span>
               <span className="why-banner-side-line" />
               <span>ESCAPE</span>
-              <i>✧</i>
+              <i aria-hidden="true">✧</i>
             </div>
-
-            <div className="why-banner-watermark" aria-hidden="true">E</div>
-            <div className="why-banner-corner" aria-hidden="true">✧</div>
           </div>
-
         </div>
       </section>
-    </>
+    </main>
   );
 }
